@@ -1,0 +1,46 @@
+name: Auto-maintain generated files
+
+# After any page change, regenerates assets/css/icons.css (the self-hosted
+# icon subset) so a newly used icon never shows up blank, and commits it if
+# it changed. Fails (and GitHub notifies the owner) if a page uses an icon
+# name that does not exist in Font Awesome 6.4.0.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: repo-autocommit
+  cancel-in-progress: false
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Regenerate icon subset
+        run: |
+          npm i --no-save --no-package-lock @fortawesome/fontawesome-free@6.4.0
+          node .github/scripts/build-icons.js
+      - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- assets/css/icons.css; then echo "icons.css already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/css/icons.css
+          git commit -m "Regenerate icons.css for newly used icons"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

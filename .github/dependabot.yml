@@ -1,0 +1,8 @@
+# Keeps the GitHub Actions used by the workflows (checkout, setup-node) on
+# current versions. Dependabot opens a small pull request when one updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,45 @@
+name: Sync Google Reviews
+
+# Weekly: reads the rating and review count from the Google Business Profile
+# and, if they changed, updates _data/reviews.yml (site badges + structured
+# data) and redeploys. Needs the GOOGLE_API_KEY secret; skips without it.
+on:
+  schedule:
+    - cron: "47 2 * * 4"     # Thursdays, 08:17 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: repo-autocommit
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Read Google Business Profile
+        id: sync
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
+        run: node .github/scripts/sync-reviews.mjs
+      - name: Commit and redeploy
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/reviews.yml
+          git commit -m "Update Google reviews: ${{ steps.sync.outputs.summary }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
