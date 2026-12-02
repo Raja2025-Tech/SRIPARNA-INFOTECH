@@ -10,6 +10,8 @@
 //   GITHUB_TOKEN       + GITHUB_REPOSITORY: open/close alert issues, read the
 //                      Pages build status, post the weekly report. Without
 //                      them the script only prints its report (local runs).
+//   WAIT_FOR_DEPLOY    commit SHA; first wait (up to 12 min) for GitHub Pages
+//                      to finish building that commit, then check. Set on push.
 //   GOOGLE_API_KEY     optional; PageSpeed Insights API key. Without it the
 //                      weekly speed test uses Google's shared anonymous quota,
 //                      which often refuses requests.
@@ -229,7 +231,24 @@ async function weeklyReport(speed) {
   await gh(`/issues/${issue.number}/comments`, { method: "POST", body: JSON.stringify({ body: `### Week of ${new Date().toISOString().slice(0, 10)}\n\n${sp}\n\n${summary}` }) });
 }
 
+async function waitForDeploy(sha) {
+  if (!GH || !sha) return;
+  const until = Date.now() + 12 * 60 * 1000;
+  while (Date.now() < until) {
+    const r = await gh("/pages/builds/latest");
+    const b = r.json || {};
+    if (r.status === 200 && b.commit === sha && ["built", "errored"].includes(b.status)) {
+      console.log(`Pages build for ${sha.slice(0, 7)}: ${b.status}`);
+      if (b.status === "built") await sleep(60000); // let the CDN pick it up
+      return;
+    }
+    await sleep(20000);
+  }
+  add("GitHub Pages build", false, `no finished build for ${sha.slice(0, 7)} after 12 minutes`, "warn");
+}
+
 // ---------- main ----------
+await waitForDeploy(process.env.WAIT_FOR_DEPLOY);
 await checkPages();
 await checkTls();
 await checkPagesBuild();

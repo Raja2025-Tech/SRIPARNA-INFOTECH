@@ -1,6 +1,6 @@
 name: Website Autopilot
 
-# Checks the live site every day and after every deploy; once a week it also
+# Checks the live site every day and after every push (once it is deployed); once a week it also
 # records PageSpeed scores. Problems open a GitHub issue assigned to the owner
 # (so GitHub emails / notifies them) and the issue closes itself when fixed.
 # Logic lives in .github/scripts/site-health.mjs.
@@ -8,9 +8,10 @@ on:
   schedule:
     - cron: "37 1 * * *"     # daily, 07:07 IST
     - cron: "13 3 * * 1"     # Mondays, 08:43 IST: weekly report + PageSpeed
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  # GitHub Pages' own deploy workflow does not fire workflow_run events, so
+  # run on every push and let the script wait for that commit's Pages build.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       weekly:
@@ -37,13 +38,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Wait for the new version to reach the CDN
-        if: github.event_name == 'workflow_run'
-        run: sleep 90
       - name: Run checks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          WAIT_FOR_DEPLOY: ${{ github.event_name == 'push' && github.sha || '' }}
         run: |
           if [ "${{ github.event.schedule }}" = "13 3 * * 1" ] || [ "${{ inputs.weekly }}" = "true" ]; then
             node .github/scripts/site-health.mjs --weekly
