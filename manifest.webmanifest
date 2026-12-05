@@ -1,6 +1,7 @@
 {
-  "name": "Sriparna Infotech — Computer, Laptop & CCTV Service, Barasat",
-  "short_name": "Sriparna",
+  "id": "/",
+  "name": "SRIPARNA INFOTECH",
+  "short_name": "SRIPARNA INFOTECH",
   "description": "Computer, laptop, CCTV, printer and mobile hardware service in Barasat. Free diagnosis, open 8 AM–10 PM all 7 days.",
   "start_url": "/?source=pwa",
   "scope": "/",
