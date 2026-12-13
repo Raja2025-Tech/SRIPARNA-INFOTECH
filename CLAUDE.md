@@ -107,7 +107,7 @@ The `/*-repair` -> `/*-service` rename is the existing example.
 Reused verbatim across pages — keep consistent if changed. Everything except the two Google Business Profile links (address, phone, geo) originates in `_includes/schema-business.html`, so update it there and every page inherits the change automatically:
 - Phone: `+917003872122` (displayed `+91 70038 72122`)
 - WhatsApp: `https://wa.me/917003872122`
-- Address: 05 No. Suryasenpally, Shastriji Road, Nabapally, Barasat, West Bengal 700126, IN
+- Address: 05 No, Suryasenpally, Shastriji Road, Nabapally, Barasat, Kolkata-700126 (owner's exact wording, 13 Dec 2026; keep it identical on the Google Business Profile). Schema: streetAddress "05 No, Suryasenpally, Shastriji Road, Nabapally", Barasat, West Bengal 700126, IN
 - Geo: `22.7253453, 88.4560981` — the real coordinates from the business's own Google Business Profile (resolved from the `hasMap` / footer `maps.app.goo.gl` link), not an approximation
 - GA4 measurement ID: `G-LKGQF83WF9`
 - Share image: `og-image.jpg` (1200×630, used by every page's `og:image`/`twitter:image` and the schema `image`). The old `hero-bg.webp` was portrait 800×1067 and WebP, which WhatsApp/Facebook previews crop badly or skip.
