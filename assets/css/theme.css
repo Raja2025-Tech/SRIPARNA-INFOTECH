@@ -1677,3 +1677,5 @@ a.chip { text-decoration:none; }
    (layout shift). Reserve its line instead. */
 .hero-badges .open-status, .page-hero .open-status { min-height:31px; }
 .hero-badges .open-status:empty, .page-hero .open-status:empty { display:inline-flex; visibility:hidden; }
+
+.page-hero .area-bn { margin-top:12px; font-size:1rem; }

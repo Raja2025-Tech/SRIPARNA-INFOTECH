@@ -1,11 +1,11 @@
 name: Sync Google Reviews
 
-# Weekly: reads the rating and review count from the Google Business Profile
+# Daily: reads the rating and review count from the Google Business Profile
 # and, if they changed, updates _data/reviews.yml (site badges + structured
 # data) and redeploys. Needs the GOOGLE_API_KEY secret; skips without it.
 on:
   schedule:
-    - cron: "47 2 * * 4"     # Thursdays, 08:17 IST
+    - cron: "47 2 * * *"     # daily, 08:17 IST
   workflow_dispatch:
 
 permissions:

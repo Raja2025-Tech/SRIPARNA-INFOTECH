@@ -52,6 +52,9 @@ async function get(url, { tries = 3, timeout = 20000 } = {}) {
         headers: { "user-agent": "SriparnaInfotech-SiteHealth/1.0 (+github actions)" },
       });
       const body = await res.text();
+      // GitHub Pages occasionally answers a single request with 5xx; retry
+      // before reporting, so a momentary blip does not open an alert issue.
+      if (res.status >= 500 && i < tries - 1) { last = new Error(`HTTP ${res.status}`); await sleep(15000 * (i + 1)); continue; }
       return { status: res.status, body, ms: Date.now() - t0, type: res.headers.get("content-type") || "" };
     } catch (e) {
       last = e;

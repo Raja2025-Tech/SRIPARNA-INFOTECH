@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Keeps _data/reviews.yml (the Google rating + review count shown on the site
 // and in its structured data) in step with the live Google Business Profile.
-// No dependencies (Node 20+). Run weekly by .github/workflows/reviews-sync.yml.
+// No dependencies (Node 20+). Run daily by .github/workflows/reviews-sync.yml.
 //
 // Needs the secret GOOGLE_API_KEY: a Google Cloud API key with "Places API
-// (New)" enabled (4 lookups a month, well inside Google's free monthly usage).
+// (New)" enabled (about 30 lookups a month, well inside Google's free monthly usage).
 // Without the key it exits cleanly and changes nothing.
 //
 // Optional repo variable GOOGLE_PLACE_ID pins the exact listing; otherwise it
