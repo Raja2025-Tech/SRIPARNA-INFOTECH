@@ -7,13 +7,15 @@ sitemap: false
   automatically and nothing here needs editing by hand. Leave a page out with
   `sitemap: false` in its front matter (404, offline and thank-you do, and the
   jekyll-redirect-from stubs set it themselves). URLs are extensionless to
-  match each page's canonical. Add `last_modified_at: YYYY-MM-DD` to a page's
-  front matter to publish a lastmod for it; Google ignores lastmod values that
-  aren't real edit dates, so none is invented.
+  match each page's canonical. Each page's `last_modified_at: YYYY-MM-DD`
+  front matter becomes its <lastmod>; auto-maintain.yml stamps it with the
+  real edit date whenever a push changes the page. Google ignores lastmod
+  values that aren't real edit dates, so never bump it by hand without an edit.
 {%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ site.url }}/</loc></url>
+{%- assign home = site.pages | where: "url", "/" | first %}
+  <url><loc>{{ site.url }}/</loc>{% if home.last_modified_at %}<lastmod>{{ home.last_modified_at | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
 {%- for p in site.pages %}
 {%- if p.sitemap == false %}{% continue %}{% endif %}
 {%- unless p.url contains ".html" %}{% continue %}{% endunless %}
