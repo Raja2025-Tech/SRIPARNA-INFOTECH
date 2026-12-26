@@ -1,0 +1,51 @@
+---
+layout: tool
+slug: ip-scanner
+title: IP Scanner – Find All Devices on Your Wi-Fi, CCTV, Printer, Unknown Devices | Sriparna Infotech
+description: 'Scan your own home or office network from a Windows PC and see every device with its IP, MAC, maker, type and open ports. Find CCTV DVR/NVR and printer IPs, spot unknown devices on your Wi-Fi and pick free fixed IPs.'
+eyebrow: IP Advance Scanner
+h1: IP Scanner for Your Own Network
+subtitle: Find the IP of your DVR, NVR, camera or printer, see who is connected to your Wi-Fi, and catch unknown devices — with a one-click scan from your Windows PC.
+bn: নিজের Wi-Fi/নেটওয়ার্কে কোন কোন ডিভাইস আছে — IP, কোম্পানি, CCTV, প্রিন্টার, অচেনা ডিভাইস।
+cta_title: Need CCTV or office network set up properly?
+cta_text: We set fixed IPs, configure DVR/NVR remote viewing and secure routers for homes and shops in Barasat.
+wa_text: Hi Sriparna Infotech, I need help with my network or CCTV IP setup.
+scripts:
+  - /assets/js/tools/ip-scanner.js
+faqs:
+  - q: Why do I need to run a command? Can't the website scan by itself?
+    a: Browsers block websites from scanning your local network, for your safety, so no honest website can do it alone. The short PowerShell command runs on your own PC, only looks at your own network, and copies the result for you to paste here. You can read every line of it on this page.
+  - q: How do I find my CCTV DVR or NVR's IP address?
+    a: Run the scan with the DVR connected to the router. Devices made by Hikvision, Dahua, CP Plus and similar brands, or with ports 554, 8000 or 37777 open, are shown as CCTV. Type that IP in a browser or the camera app.
+  - q: How do I know if a stranger is using my Wi-Fi?
+    a: Save a scan when only your own devices are on. Later scans highlight any device that was not in the saved list. If you find one you don't know, change the Wi-Fi password and turn off WPS in the router.
+  - q: Should I scan networks that are not mine?
+    a: No. Only scan your own network or one you manage with permission. Scanning other people's networks can be against the rules of that network and the law.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <h2>1. Run the scan on your Windows PC</h2>
+        <ol class="t-steps-n">
+            <li>Connect the PC to the same router or Wi-Fi as the devices.</li>
+            <li>Press the Windows key, type <b>PowerShell</b> and open it (no admin needed).</li>
+            <li>Copy the command below, right-click in PowerShell to paste it, and press Enter. It takes about 10–20 seconds.</li>
+        </ol>
+        <pre class="is-cmd t-gap" id="isCmd" aria-label="PowerShell scan command"></pre>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="isCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy command</button></div>
+        <p class="t-note">The command only pings addresses on your own network (x.x.x.1–254), reads your PC's list of nearby devices and tries a few common ports. It changes nothing and sends nothing anywhere; the result goes to your clipboard.</p>
+        <h3>On a phone?</h3>
+        <p class="t-note">Open your router's page (often 192.168.0.1, 192.168.1.1 or 192.168.29.1 for JioFiber) and look for "Connected devices" or "DHCP clients". You can paste that list here too, one device per line as <span class="t-mono">IP, MAC</span>.</p>
+        <h3>Look up one MAC address</h3>
+        <div class="t-field"><label for="isMac">MAC address</label><input class="f-input t-mono" id="isMac" placeholder="e.g. C0:56:E3:12:34:56" spellcheck="false"></div>
+        <p class="t-note" id="isMacOut" aria-live="polite"></p>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>2. Paste the result</h2>
+        <label class="sr-only" for="isPaste">Scan result</label>
+        <textarea class="f-input t-mono" id="isPaste" rows="6" placeholder="Paste here (Ctrl+V)"></textarea>
+        <div class="t-actions"><button type="button" class="t-btn" id="isSave" disabled><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save as my normal devices</button><button type="button" class="t-btn" id="isCsv" disabled><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Download CSV</button></div>
+        <p class="t-note" id="isMsg" aria-live="polite"></p>
+        <div id="isOut" aria-live="polite"></div>
+    </div>
+</div>

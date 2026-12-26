@@ -389,3 +389,19 @@ input[type="date"].f-input { min-height:48px; }
     .hub-cat .tool-card .c-icon { margin-bottom:10px; }
     .hub-cat .tool-card .c-desc { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 }
+.is-cmd { font-family:var(--f-mono); font-size:0.74rem; line-height:1.55; background:#0f172a; color:#e2e8f0; border-radius:var(--r-s); padding:14px; max-height:220px; overflow:auto; white-space:pre; }
+tr.is-new td { background:#fff7ed; }
+.t-steps-n { counter-reset:s; list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+.t-steps-n li { counter-increment:s; position:relative; padding-left:36px; color:var(--t300); font-size:0.92rem; line-height:1.6; }
+.t-steps-n li::before { content:counter(s); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:var(--sky); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:0.8rem; }
+.ft-code { font-family:var(--f-mono); font-size:2.2rem; font-weight:800; letter-spacing:.12em; color:var(--sky); text-align:center; }
+.ft-qr { width:220px; max-width:70%; margin:10px auto; background:#fff; padding:6px; border-radius:var(--r-s); border:1px solid var(--border); }
+.ft-qr svg { width:100%; height:auto; display:block; }
+.ft-row { background:#fff; border:1px solid var(--border); border-radius:var(--r-s); padding:12px; margin-bottom:10px; display:flex; flex-direction:column; gap:6px; }
+.ft-row.done { border-color:var(--em); }
+.ft-top { display:flex; justify-content:space-between; gap:10px; } .ft-top b { word-break:break-all; font-size:0.9rem; } .ft-top span, .ft-st { color:var(--t500); font-size:0.78rem; }
+.ft-text { margin:0; white-space:pre-wrap; word-break:break-word; } .ft-img { max-width:160px; border-radius:6px; }
+.ft-route { font-weight:700; color:var(--em); }
+.hub-h a { color:inherit; text-decoration:none; } .hub-h a:hover { color:var(--sky); }
+.hub-all { font-size:0.85rem; }
+.t-catchip.on { border-color:var(--sky); color:var(--sky); background:var(--bg-alt); }

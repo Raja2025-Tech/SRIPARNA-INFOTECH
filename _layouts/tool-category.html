@@ -1,0 +1,128 @@
+---
+# Category landing page for the Digital Tools. Front matter: cat (a key of
+# _data/tool_cats.yml). Title, description, heading, intro and FAQs come
+# from _data/tool_cats.yml so the hub, the pages and the breadcrumbs agree.
+---
+{%- assign c = site.data.tool_cats | where: "key", page.cat | first -%}
+{%- assign list = site.data.tools | where: "cat", c.key -%}
+{%- capture canon %}https://sriparnainfotech.com/{{ c.slug }}{% endcapture -%}
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+    <link rel="stylesheet" href="/assets/css/tools.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    <title>{{ c.title }}</title>
+    <meta name="description" content="{{ c.description }}">
+    <link rel="canonical" href="{{ canon }}">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canon }}">
+    <meta property="og:title" content="{{ c.title }}">
+    <meta property="og:description" content="{{ c.description }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ c.title }}">
+    <meta name="twitter:description" content="{{ c.description }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ canon }}#page",
+      "url": "{{ canon }}",
+      "name": {{ c.h1 | jsonify }},
+      "description": {{ c.description | jsonify }},
+      "isPartOf": {"@id": "https://sriparnainfotech.com/#website"},
+      "publisher": {"@id": "https://sriparnainfotech.com/#business"},
+      "inLanguage": "en-IN",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ list | size }},
+        "itemListElement": [{% for t in list %}
+          {"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ t.name | jsonify }}, "url": "https://sriparnainfotech.com/tools/{{ t.slug }}"}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Digital Tools", "item": "https://sriparnainfotech.com/digital-tools"},
+        {"@type": "ListItem", "position": 3, "name": {{ c.name | jsonify }}, "item": "{{ canon }}"}
+      ]
+    }{% if c.faqs %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canon }}#faq",
+      "mainEntity": [{% for f in c.faqs %}
+        {"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>
+</head>
+<body class="tool-page">
+{% include ambient.html %}
+{% include site-nav.html %}
+<main id="main-content">
+    <section class="page-hero tool-hero">
+        <div class="container">
+            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/digital-tools">Digital Tools</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.name }}</span></nav>
+            <p class="eyebrow">{{ list | size }} free tools</p>
+            <h1>{{ c.h1 }}</h1>
+            <p class="subtitle">{{ c.intro }}</p>
+            <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Free · No sign-up · Works on your phone · Files stay on your device</p>
+        </div>
+    </section>
+    <section class="section tool-section hub-top">
+        <div class="container">
+            <nav class="t-catnav" aria-label="Other tool categories">
+                {%- for o in site.data.tool_cats -%}
+                {%- assign n = site.data.tools | where: "cat", o.key | size %}
+                <a href="/{{ o.slug }}" class="t-catchip{% if o.key == c.key %} on{% endif %}"{% if o.key == c.key %} aria-current="page"{% endif %}><i class="fa-solid fa-{{ o.icon }}" aria-hidden="true"></i> {{ o.name }} <span>{{ n }}</span></a>
+                {%- endfor %}
+            </nav>
+        </div>
+    </section>
+    <section class="section hub-cat" aria-labelledby="h-list">
+        <div class="container">
+            <h2 id="h-list" class="sr-only">{{ c.name }}</h2>
+            <div class="tools-grid">
+                {%- for t in list %}
+                <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}">
+                    {% if t.group == "solver" %}<span class="t-unique t-onlyhere"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span>{% else %}<span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>{% endif %}
+                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
+                    <span class="tool-card-name">{{ t.name }}</span>
+                    <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
+                    <span class="c-desc">{{ t.desc }}</span>
+                    <span class="t-open">Open tool <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                {%- endfor %}
+            </div>
+            <p class="t-center t-gap"><a class="t-btn" href="/digital-tools"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> See all {{ site.data.tools | size }} tools</a></p>
+        </div>
+    </section>
+    {% include tool-cta.html title="Need a hand instead?" text="Sriparna Infotech in Nabapally, Barasat repairs and sets up computers, laptops, CCTV, printers and mobiles. Call or WhatsApp, open every day 8 AM to 10 PM." %}
+    {% if c.faqs %}
+    <section class="section" aria-labelledby="faq-heading">
+        <div class="container">
+            <div class="section-header centered"><h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2></div>
+            <div class="faq-list">
+                {%- for f in c.faqs %}
+                <details class="faq-item"><summary class="faq-q">{{ f.q }}</summary><div class="faq-a">{{ f.a }}</div></details>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</main>
+{% include site-footer.html %}
+<script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+</body>
+</html>

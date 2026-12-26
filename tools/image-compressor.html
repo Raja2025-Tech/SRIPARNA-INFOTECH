@@ -1,8 +1,8 @@
 ---
 layout: tool
 slug: image-compressor
-title: Image Compressor & Resizer – Reduce Photo to Exact KB, JPG/PNG/WebP | Sriparna Infotech
-description: Free image compressor and resizer. Reduce photos to an exact KB size, resize by pixels or percentage, and convert JPG, PNG and WebP. Many photos at once, no upload.
+title: Resize Image in KB – Compress Photo to 20KB, 50KB, 100KB, Change DPI | Sriparna Infotech
+description: 'Reduce photo size to 20 KB, 50 KB, 100 KB or any exact KB, set a minimum size, resize by pixels, percentage or print size in cm, change DPI to 200 or 300, add a watermark and convert JPG, PNG, WebP. Many photos at once, ZIP, no upload.'
 eyebrow: Image Tools
 h1: Resize, Compress & Convert Images
 subtitle: Make photos small enough to send or upload, at the size you need. Choose many at once and download them all.
@@ -16,6 +16,10 @@ scripts:
 faqs:
   - q: How do I reduce a photo to under 100 KB?
     a: Choose the photo, set "Target size" to 100 KB and press Compress. The tool lowers the JPG quality step by step until the file is just under 100 KB, keeping it as sharp as possible.
+  - q: How do I change a photo to 200 or 300 DPI for a form?
+    a: Choose 200 or 300 under "DPI written in the file", or choose Print size and type the size in cm, so the picture gets exactly the right pixels for that DPI. The DPI value is saved inside the JPG, which is what form checkers and printers read.
+  - q: The form says the photo must be between 20 KB and 50 KB. How?
+    a: Type 50 in Target size and 20 in Minimum size. The tool picks a quality that lands inside the range, and if the photo is too simple to reach 20 KB, it safely pads the file without changing the picture.
   - q: Will compressing make my photo blurry?
     a: Some detail is always lost when a file gets much smaller, but the tool keeps the highest quality that fits your limit. For very small limits, also reduce the pixel size, which keeps the picture cleaner.
   - q: Can I convert PNG to JPG or WebP?
@@ -34,16 +38,21 @@ last_modified_at: 2026-12-26
         <span>or drop them here · JPG, PNG, WebP</span>
         <input type="file" accept="image/*" multiple id="icFile">
     </label>
+    <div class="t-actions t-gap ic-presets" aria-label="Quick presets">
+        <button type="button" class="t-btn" data-ic="20">Under 20 KB</button><button type="button" class="t-btn" data-ic="50">Under 50 KB</button><button type="button" class="t-btn" data-ic="100">Under 100 KB</button><button type="button" class="t-btn" data-ic="200">Under 200 KB</button><button type="button" class="t-btn" data-ic="500">Under 500 KB</button><button type="button" class="t-btn" data-ic="1000">Under 1 MB</button>
+        <button type="button" class="t-btn" data-ic=",long,1600">WhatsApp HD</button><button type="button" class="t-btn" data-ic=",exact,1080,1080">Instagram square</button><button type="button" class="t-btn" data-ic=",exact,1280,720">YouTube thumbnail</button><button type="button" class="t-btn" data-ic="300,long,1920">Website (1920 px)</button>
+    </div>
     <div class="t-grid three t-gap">
         <div class="t-field">
             <label for="icMode">Resize</label>
             <select class="f-select" id="icMode">
-                <option value="none">Keep pixel size</option><option value="long">Longest side</option><option value="exact">Exact width × height</option><option value="pct">Percentage</option>
+                <option value="none">Keep pixel size</option><option value="long">Longest side</option><option value="exact">Exact width × height</option><option value="pct">Percentage</option><option value="print">Print size (cm / inch)</option>
             </select>
         </div>
         <div class="t-field" id="icLongW" hidden><label for="icLong">Longest side (px)</label><input class="f-input" type="number" id="icLong" value="1280" min="50" max="8000" inputmode="numeric"></div>
         <div class="t-field" id="icPctW" hidden><label for="icPct">Percentage</label><input class="f-input" type="number" id="icPct" value="50" min="5" max="200" inputmode="numeric"></div>
         <div class="t-field" id="icExW" hidden><label for="icW">Width × height (px)</label><div class="t-inline"><input class="f-input" type="number" id="icW" value="600" min="10" inputmode="numeric" aria-label="Width"><span class="t-unit">×</span><input class="f-input" type="number" id="icH" value="800" min="10" inputmode="numeric" aria-label="Height"></div></div>
+        <div class="t-field span-all" id="icPrW" hidden><label for="icPrW2">Print size</label><div class="t-inline"><input class="f-input" type="number" id="icPrW2" value="3.5" step="0.1" min="0.5" aria-label="Width"><span class="t-unit">×</span><input class="f-input" type="number" id="icPrH" value="4.5" step="0.1" min="0.5" aria-label="Height"><select class="f-select" id="icPrU" aria-label="Unit"><option value="cm">cm</option><option value="in">inch</option></select></div></div>
         <div class="t-field">
             <label for="icFmt">Output format</label>
             <select class="f-select" id="icFmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
@@ -53,6 +62,8 @@ last_modified_at: 2026-12-26
             <input class="f-input" type="number" id="icTarget" value="100" min="5" max="20000" inputmode="numeric">
             <small>Leave empty to use quality instead</small>
         </div>
+        <div class="t-field"><label for="icMin">Minimum size (KB, optional)</label><input class="f-input" type="number" id="icMin" min="0" max="20000" inputmode="numeric" placeholder="e.g. 20"><small>For forms that say "between 20 and 50 KB"</small></div>
+        <div class="t-field"><label for="icDpi">DPI written in the file</label><select class="f-select" id="icDpi"><option value="">Leave as is</option><option value="72">72</option><option value="96">96</option><option value="150">150</option><option value="200">200</option><option value="300">300</option><option value="600">600</option></select><small>Some forms and printers check this</small></div>
         <div class="t-field">
             <label for="icQ">Quality <span id="icQv">80</span>%</label>
             <input type="range" class="t-range" id="icQ" min="10" max="100" value="80">

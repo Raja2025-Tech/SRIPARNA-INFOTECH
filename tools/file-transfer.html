@@ -1,0 +1,60 @@
+---
+layout: tool
+slug: file-transfer
+title: Transfer Files from Phone to Computer – Fast, No Cable, No App, Any Size | Sriparna Infotech
+description: 'Send photos, videos, PDFs and any files between your phone and computer at Wi-Fi speed, both ways, with no cable, app, login or size limit. Scan a QR code, files go straight from device to device, encrypted.'
+eyebrow: Phone ↔ PC Transfer
+h1: Send Files from Phone to Computer — Fast, No Cable
+subtitle: Open this page on both devices, scan the QR code, and send photos, videos and documents directly — no WhatsApp compression, no email limits, no app to install.
+bn: কেবল ছাড়া মোবাইল থেকে কম্পিউটারে (আর উল্টোটাও) দ্রুত ফাইল পাঠান — QR স্ক্যান করুন, অ্যাপ লাগবে না।
+cta_title: Phone not connecting to your PC, or need data moved?
+cta_text: We transfer data from old phones and computers, recover files and set up backups at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help moving data from my phone or computer.
+scripts:
+  - /assets/js/tools/file-transfer.js
+faqs:
+  - q: How fast is it?
+    a: When both devices are on the same Wi-Fi, files go directly over your local network, usually many megabytes per second — much faster than WhatsApp or email, and in full quality. The page shows the live speed and whether the connection is direct on your Wi-Fi.
+  - q: Are my files uploaded to a server?
+    a: No. A free public connection service (PeerJS) only introduces the two devices to each other. The files then travel directly between your phone and computer, encrypted by the browser. Nothing is stored anywhere.
+  - q: Is there a size limit?
+    a: There is no limit set by us. Very large files (several GB) are held in the receiving device's memory until saved, so a computer is best for receiving them.
+  - q: It does not connect. What can I do?
+    a: Keep both pages open and the screens on, use the same Wi-Fi if you can, and check the internet works on both. Some office and mobile networks block direct connections; switching the phone to the home Wi-Fi usually fixes it.
+---
+
+<div class="t-split" id="ftSetup">
+    <div class="t-panel">
+        <h2>On the first device</h2>
+        <p class="t-note">Usually your computer.</p>
+        <div id="ftStartW"><button type="button" class="t-btn primary" id="ftStart"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Start and show QR code</button></div>
+        <div id="ftWait" hidden>
+            <div class="ft-qr" id="ftQr" role="img" aria-label="QR code to connect"></div>
+            <p class="t-center t-note">or type this code on the other device</p>
+            <div class="ft-code" id="ftCode" aria-live="polite"></div>
+            <div class="t-actions t-center"><button type="button" class="t-btn" id="ftLink"><i class="fa-solid fa-link" aria-hidden="true"></i> Copy link</button></div>
+        </div>
+    </div>
+    <div class="t-panel">
+        <h2>On the second device</h2>
+        <p class="t-note">Scan the QR code with the phone camera, or open this page and type the code.</p>
+        <div class="t-field"><label for="ftIn">Code</label><input class="f-input ft-code" id="ftIn" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC 123"></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="ftJoin"><i class="fa-solid fa-plug" aria-hidden="true"></i> Connect</button></div>
+    </div>
+</div>
+<p class="t-note t-center" id="ftMsg" aria-live="polite"></p>
+<div class="t-split" id="ftConn" hidden>
+    <div class="t-panel">
+        <h2>Send</h2>
+        <p class="ft-route" id="ftRoute" aria-live="polite"></p>
+        <label class="t-drop" id="ftDrop"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><strong>Choose files to send</strong><span>photos, videos, PDFs — any type, many at once</span><input type="file" id="ftFiles" multiple></label>
+        <div class="t-field t-gap"><label for="ftText">Or send text / a link</label><textarea class="f-input" id="ftText" rows="2"></textarea></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="ftSendText"><i class="fa-solid fa-message" aria-hidden="true"></i> Send text</button><button type="button" class="t-btn" id="ftEnd"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Disconnect</button></div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Transfers</h2>
+        <label class="t-check"><input type="checkbox" id="ftAuto" checked> Save received files automatically</label>
+        <div class="t-actions"><button type="button" class="t-btn" id="ftZip" disabled><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Save all received (ZIP)</button></div>
+        <div id="ftList" class="t-gap"></div>
+    </div>
+</div>

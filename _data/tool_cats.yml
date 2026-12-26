@@ -1,26 +1,96 @@
 # Hub sections for the Digital Tools, in display order. Each tool in
-# _data/tools.yml names one of these keys as its `cat`.
+# _data/tools.yml names one of these keys as its `cat`. Each category also
+# has its own landing page at /<slug> (see _layouts/tool-category.html),
+# which is what search engines index for category searches.
 - key: pdf
+  slug: free-pdf-tools
   name: PDF Tools
   icon: file-pdf
+  title: "Free PDF Tools – Unlock, Protect, Convert to Word & JPG, Merge, Sign | Sriparna Infotech"
+  description: "Free PDF tools that work on your phone: remove a PDF password you know, lock a PDF, convert PDF to Word or JPG, merge, compress, sign and fill forms. Nothing is uploaded."
+  h1: Free PDF Tools
+  intro: "Bank statements that ask for a password every time, a form that must be under 200 KB, a scanned page that needs to go into Word — these are the PDF jobs people bring to our shop every day. Each tool here does one of them properly, right in your browser, so your documents never leave your phone or computer."
+  faqs:
+    - q: Are these PDF tools really free and safe?
+      a: Yes. They are free with no sign-up, and every PDF is processed inside your own browser. Nothing is uploaded to us or anyone else.
+    - q: Can I remove a password from a PDF without knowing it?
+      a: No. The PDF Password Remover saves a copy without the password only after you type the correct password once. It cannot guess or break passwords.
 - key: photo
+  slug: free-photo-tools
   name: Photo & Image
   icon: image
+  title: "Free Photo Tools – Passport Photo, Resize in KB, Background Remover, Upscale | Sriparna Infotech"
+  description: "Free photo tools: passport size photo with white or blue background, resize photo to 20 KB or 50 KB, exam photo and signature, background remover, upscale to 4K/16K, remove date stamps, collage, HEIC to JPG."
+  h1: Free Photo and Image Tools
+  intro: "Online forms reject photos for being a few KB too big, the wrong pixel size or the wrong background. These tools fix that in seconds, and go further: passport photos with background change, enlarging for prints, cleaning date stamps from your own old photos and hiding Aadhaar numbers before you share a picture."
+  faqs:
+    - q: How do I make a passport size photo with a white background on my phone?
+      a: Open the Passport Photo Maker, choose a photo, pick White, position the face in the oval and download. It also makes a 4×6 inch sheet of 8 photos for printing.
+    - q: How do I reduce a photo to 20 KB or 50 KB?
+      a: Use Resize Image in KB and tap the Under 20 KB or Under 50 KB preset, or type any size. You can also set a minimum size and the DPI forms ask for.
 - key: forms
+  slug: free-form-cv-letter-tools
   name: Forms, CV & Letters
   icon: id-card
+  title: "Free CV Maker, Biodata, Application Letters (Bengali & English), Signature Maker | Sriparna Infotech"
+  description: "Make a CV or marriage biodata with photo, write leave, bank, police and electricity applications in English or Bengali, create a digital signature and practise typing tests. Free and printable."
+  h1: Free Form, CV and Letter Tools
+  intro: "From a job CV to a police GD for a lost phone, the paperwork usually takes longer than it should. Fill in a few details and these tools give you a neat, correctly formatted document in English or Bengali, ready to print, sign and submit."
+  faqs:
+    - q: Can I write an application in Bengali?
+      a: Yes. The Letter Writer has every template in English and Bengali. Fill in the details, edit the text if you want, then print or save it as a Word file.
 - key: money
+  slug: free-business-calculators
   name: Business & Money
   icon: indian-rupee-sign
+  title: "Free GST Bill Maker, Income Tax, EMI, FD/SIP, Profit Calculator, Barcode & Visiting Card | Sriparna Infotech"
+  description: "Free tools for shops and families: GST calculator and bill maker, income tax FY 2026-27 new vs old regime, EMI, FD, RD and SIP, profit and discount, barcode labels, visiting cards and amount in words."
+  h1: Free Business and Money Calculators
+  intro: "Small shops in Barasat run on quick sums: the right selling price after GST, what a 10% discount really costs, how much tax is due this year, a bill for a customer, a label for new stock. These tools give exact answers with the working shown, and print-ready bills, cards and labels."
+  faqs:
+    - q: Which income tax regime is better for FY 2026-27?
+      a: For most people the new regime, since income up to ₹12 lakh (₹12.75 lakh of salary) is tax-free. The Income Tax Calculator compares both with your own numbers.
 - key: tech
+  slug: free-cctv-computer-tools
   name: CCTV, Computer & Power
   icon: video
+  title: "Free CCTV Planner, Lens & Storage Calculator, PC Buying Guide, Inverter Backup | Sriparna Infotech"
+  description: "Plan a CCTV system, check if faces will be clear at a distance, work out DVR/NVR hard disk size, choose the right laptop or PC, compare printer costs and size an inverter or UPS. Free, from a local CCTV and computer shop."
+  h1: Free CCTV, Computer and Power Tools
+  intro: "These are the questions we answer at the counter every day: how many cameras, which lens, how big a hard disk, which laptop, will the inverter last the power cut. The tools use the same sums our technicians use, so you can plan before you spend."
+  faqs:
+    - q: How do I know if my CCTV camera will show faces clearly?
+      a: Use the CCTV Lens & Face Detail calculator. Enter the camera's resolution, lens and the distance to where people stand, and it tells you whether faces can be identified there and which lens you need.
 - key: test
+  slug: free-device-network-tools
   name: Device, Network & Security
   icon: stethoscope
+  title: "Free IP Scanner, Internet Speed Check, Keyboard, Screen, Mic & Speaker Test | Sriparna Infotech"
+  description: "Find every device on your Wi-Fi, check internet speed, test keyboard, screen dead pixels, webcam, microphone and speakers, calculate subnets, verify file checksums and fix common computer problems step by step."
+  h1: Free Device, Network and Security Tools
+  intro: "Before you call a technician, find out what is really wrong. Test a laptop's keyboard and screen before buying it second-hand, check the webcam before an interview, see which devices are on your Wi-Fi, and follow step-by-step fixes for the problems we see most."
+  faqs:
+    - q: How can I see who is connected to my Wi-Fi?
+      a: Use the IP Scanner from a Windows PC on your network, or open your router's connected devices page. Save a scan of your own devices, and later scans highlight anything new.
 - key: text
+  slug: free-wishes-text-tools
   name: Wishes, Text & Voice
   icon: gift
+  title: "Free Greeting Card Maker in Bengali, Hindi & English, Word Counter, Voice Typing | Sriparna Infotech"
+  description: "Ready wishes and greeting cards for birthday, Durga Puja, Bijoya, Diwali, Poila Baisakh, Eid and more in Bengali, Hindi and English; Bengali voice typing; and word counter and text tools."
+  h1: Free Wishes, Text and Voice Tools
+  intro: "Send festival wishes in the language your family and customers read, type Bengali by speaking instead of hunting for letters, and count words the way forms count them."
+  faqs:
+    - q: Can I send greeting cards with my shop's name to customers?
+      a: Yes. The Greeting Card Maker can add your shop name, logo, phone and address to every card, ready to send on WhatsApp or post as your status.
 - key: daily
+  slug: free-everyday-tools
   name: Everyday Utilities
   icon: calculator
+  title: "Free Phone to PC File Transfer, Age, Percentage, Unit Converter, QR, Timer & More | Sriparna Infotech"
+  description: "Everyday free tools: send files from phone to computer without a cable, age on a cut-off date, percentage and CGPA, unit converter, QR codes, password generator, lucky draw, stopwatch and notepad."
+  h1: Free Everyday Utilities
+  intro: "Small jobs that come up every day: moving photos from a phone to a computer, working out your age for an exam notice, converting units, making a QR code for your shop. Fast, free and private."
+  faqs:
+    - q: How can I send files from my phone to my computer without a cable?
+      a: Open Phone to PC Transfer on both devices and scan the QR code. Files go straight from one device to the other over your Wi-Fi, in full quality.

@@ -1,0 +1,54 @@
+---
+layout: tool
+slug: photo-eraser
+title: Remove Date Stamp, Text or Objects from Photo – Photo Eraser | Sriparna Infotech
+description: 'Remove date and time stamps, text, logos you own, stray objects, wires or blemishes from your own photos. Paint over them or tap a colour to select a date stamp, and the gap is filled from the surroundings. Free, on your device.'
+eyebrow: Photo Eraser
+h1: Remove Date Stamp, Text and Objects from Your Photos
+subtitle: Old camera date stamps, a dustbin in the background, a wire across the sky, your own old shop logo — paint over it and it disappears, filled in from the surroundings.
+bn: নিজের ছবি থেকে তারিখ, লেখা বা অবাঞ্ছিত জিনিস মুছে ফেলুন — চারপাশের মতো করে ভরাট হয়ে যাবে।
+cta_title: Need old photos restored?
+cta_text: We scan, restore and print old family photos at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I want an old photo cleaned up or restored.
+scripts:
+  - /assets/js/tools/inpaint.js
+  - /assets/js/tools/photo-eraser.js
+faqs:
+  - q: How do I remove the orange date stamp from an old photo?
+    a: Choose Pick a colour, tap on the date digits, and all pixels of that colour near it are marked. Adjust the colour range if needed, then press Erase. Repeat once more for any leftover edges.
+  - q: Can I remove a watermark from a stock photo or someone else's picture?
+    a: Please don't. This tool is for photos you took or own, or have the right to edit. Removing a photographer's or company's watermark from their picture is against their rights and usually the law. For a stock photo, buy a licence and you will get it without the watermark.
+  - q: Why does a large area look smudged?
+    a: The gap is rebuilt from patterns around it, which works best on skies, walls, grass, floors and small objects. Large areas with complex detail, like faces or text behind the object, cannot be truly recovered. Erase in smaller parts for better results.
+  - q: Is my photo uploaded?
+    a: No. All the work is done on your phone or computer.
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="peDrop"><i class="fa-solid fa-eraser" aria-hidden="true"></i><strong>Choose your photo</strong><span>or drop it here · JPG, PNG</span><input type="file" accept="image/*"></label>
+    <p class="t-note" id="peMsg" aria-live="polite"></p>
+    <p class="t-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> For photos you own or have the right to edit. Please don't use it to remove other people's watermarks or copyright marks.</p>
+</div>
+<div class="t-split t-gap" id="peWork" hidden>
+    <div class="t-panel">
+        <div class="t-seg" role="radiogroup" aria-label="Tool">
+            <input type="radio" name="peTool" id="pe1" value="brush" checked><label for="pe1">Paint to remove</label>
+            <input type="radio" name="peTool" id="pe2" value="color"><label for="pe2">Pick a colour</label>
+            <input type="radio" name="peTool" id="pe3" value="unbrush"><label for="pe3">Un-paint</label>
+        </div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="peSize">Brush size</label><input type="range" class="t-range" id="peSize" min="3" max="100" value="25"></div>
+            <div class="t-field"><label for="peTol">Colour range (Pick a colour)</label><input type="range" class="t-range" id="peTol" min="5" max="90" value="35"></div>
+            <label class="t-check"><input type="checkbox" id="peLocal" checked> Only near where I tap</label>
+            <div class="t-field"><label for="peQ">Quality</label><select class="f-select" id="peQ"><option value="3">Fast</option><option value="5" selected>Better</option><option value="8">Best (slower)</option></select></div>
+        </div>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="peGo" disabled><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Erase</button>
+            <button type="button" class="t-btn" id="peUndo" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button>
+            <button type="button" class="t-btn" id="peClear">Clear marks</button>
+            <button type="button" class="t-btn" id="peCmp"><i class="fa-solid fa-eye" aria-hidden="true"></i> Hold to see original</button>
+            <button type="button" class="t-btn" id="peSave" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button>
+        </div>
+    </div>
+    <div class="t-panel t-sticky"><div class="t-canvas-wrap"><canvas id="peView" aria-label="Photo — paint over what to remove"></canvas></div></div>
+</div>

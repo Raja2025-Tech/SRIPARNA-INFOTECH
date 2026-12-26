@@ -15,6 +15,7 @@
   Everything runs in the visitor's browser; nothing is uploaded.
 {%- endcomment -%}
 {%- assign tool = site.data.tools | where: "slug", page.slug | first -%}
+{%- assign tcat = site.data.tool_cats | where: "key", tool.cat | first -%}
 {%- assign canon = site.url | append: "/tools/" | append: page.slug -%}
 {%- assign v = site.time | date: '%Y%m%d%H%M%S' -%}
 <html lang="en-IN">
@@ -66,7 +67,8 @@
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
         {"@type": "ListItem", "position": 2, "name": "Digital Tools", "item": "https://sriparnainfotech.com/digital-tools"},
-        {"@type": "ListItem", "position": 3, "name": {{ tool.name | jsonify }}, "item": "{{ canon }}"}
+        {"@type": "ListItem", "position": 3, "name": {{ tcat.name | jsonify }}, "item": "https://sriparnainfotech.com/{{ tcat.slug }}"},
+        {"@type": "ListItem", "position": 4, "name": {{ tool.name | jsonify }}, "item": "{{ canon }}"}
       ]
     }{% if page.faqs %},
     {
@@ -90,7 +92,7 @@
 
     <section class="page-hero tool-hero">
         <div class="container">
-            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/digital-tools">Digital Tools</a></nav>
+            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/digital-tools">Digital Tools</a><span aria-hidden="true">/</span><a href="/{{ tcat.slug }}">{{ tcat.name }}</a></nav>
             <p class="eyebrow">{{ page.eyebrow }}</p>
             <h1>{{ page.h1 }}</h1>
             <p class="subtitle">{{ page.subtitle }}</p>
@@ -128,12 +130,12 @@
         <div class="container">
             <div class="section-header centered reveal">
                 <div class="eyebrow">Free Tools</div>
-                <h2 id="more-tools-heading" class="section-title">More Digital Tools</h2>
+                <h2 id="more-tools-heading" class="section-title">More {{ tcat.name }}</h2>
             </div>
             <div class="tools-grid compact">
                 {%- assign shown = 0 -%}
                 {%- for t in site.data.tools -%}
-                {%- if t.slug != page.slug and t.cat == tool.cat and shown < 4 -%}
+                {%- if t.slug != page.slug and t.cat == tool.cat and shown < 8 -%}
                 {%- assign shown = shown | plus: 1 -%}
                 <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}">
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
@@ -143,7 +145,7 @@
                 {%- endif -%}
                 {%- endfor %}
             </div>
-            <p class="t-center"><a class="btn btn-ghost" href="/digital-tools"><i class="fa-solid fa-grip" aria-hidden="true"></i> See all tools</a></p>
+            <p class="t-center"><a class="btn btn-ghost" href="/{{ tcat.slug }}"><i class="fa-solid fa-{{ tcat.icon }}" aria-hidden="true"></i> All {{ tcat.name }}</a> <a class="btn btn-ghost" href="/digital-tools"><i class="fa-solid fa-grip" aria-hidden="true"></i> See all {{ site.data.tools | size }} tools</a></p>
         </div>
     </section>
 

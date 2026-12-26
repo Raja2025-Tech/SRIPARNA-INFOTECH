@@ -87,13 +87,13 @@
 - slug: image-compressor
   cat: photo
   group: everyday
-  name: Image Resize, Compress & Convert
-  bn: ছবি ছোট করুন
+  name: Resize Image in KB & Compress
+  bn: ছবি KB-তে ছোট করুন
   icon: image
   accent: sky
   tag: IMAGE
-  desc: "Shrink many photos to an exact KB size, resize, convert JPG/PNG/WebP, add a watermark and download all as one ZIP. Removes hidden location data."
-  keys: compress resize kb jpg png webp watermark zip batch
+  desc: "Reduce photos to 20 KB, 50 KB or any exact size with a minimum, resize by pixels or print size in cm, set 200/300 DPI, watermark, convert and ZIP many at once."
+  keys: compress resize kb 20kb 50kb 100kb dpi 200 300 cm jpg png webp watermark zip batch
 - slug: pdf-tools
   cat: pdf
   group: everyday
@@ -566,3 +566,33 @@
   tag: NOTES
   desc: "Quick notes that save on your device automatically, with several notes, search and download as text."
   keys: notepad notes write save offline text
+- slug: ip-scanner
+  cat: test
+  group: solver
+  name: IP Scanner (Your Network)
+  bn: নেটওয়ার্ক আইপি স্ক্যানার
+  icon: network-wired
+  accent: sky
+  tag: LAN
+  desc: "See every device on your own Wi-Fi with IP, maker and open ports. Find your DVR, NVR or printer IP, spot unknown devices and pick free fixed IPs."
+  keys: ip scanner lan wifi devices connected who is using my wifi dvr nvr ip address mac vendor printer ip angry advanced
+- slug: file-transfer
+  cat: daily
+  group: everyday
+  name: Phone to PC Transfer
+  bn: মোবাইল থেকে কম্পিউটারে ফাইল
+  icon: right-left
+  accent: em
+  tag: FAST
+  desc: "Send photos, videos and files between phone and computer at Wi-Fi speed, both ways — scan a QR code, no cable, no app, full quality."
+  keys: transfer phone to pc mobile to computer send files share wifi no cable airdrop shareit snapdrop
+- slug: photo-eraser
+  cat: photo
+  group: everyday
+  name: Remove Date Stamp & Objects
+  bn: ছবি থেকে লেখা মুছুন
+  icon: eraser
+  accent: vio
+  tag: CLEAN
+  desc: "Remove date stamps, text, wires and unwanted objects from your own photos. Paint over them or tap a colour, and the gap is filled from around it."
+  keys: remove date stamp text object eraser inpaint clean photo retouch blemish

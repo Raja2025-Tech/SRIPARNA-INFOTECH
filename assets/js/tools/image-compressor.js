@@ -6,7 +6,12 @@
     let items = [];
     const ext = t => t === 'image/png' ? 'png' : t === 'image/webp' ? 'webp' : 'jpg';
     const mode = () => $('#icMode').value;
-    $('#icMode').addEventListener('input', () => { $('#icLongW').hidden = mode() !== 'long'; $('#icPctW').hidden = mode() !== 'pct'; $('#icExW').hidden = mode() !== 'exact'; $('#icFitW').hidden = mode() !== 'exact'; });
+    const modeUi = () => { const m = mode(); $('#icLongW').hidden = m !== 'long'; $('#icPctW').hidden = m !== 'pct'; $('#icExW').hidden = m !== 'exact'; $('#icFitW').hidden = m !== 'exact' && m !== 'print'; $('#icPrW').hidden = m !== 'print'; };
+    $('#icMode').addEventListener('input', modeUi);
+    /* one-tap presets: target KB and/or size */
+    document.querySelectorAll('[data-ic]').forEach(b => b.addEventListener('click', () => { const [k, m, a, c] = b.dataset.ic.split(','); $('#icTarget').value = k || ''; if (m) { $('#icMode').value = m; if (m === 'long') $('#icLong').value = a; if (m === 'exact') { $('#icW').value = a; $('#icH').value = c; } } $('#icFmt').value = 'image/jpeg'; modeUi(); document.querySelectorAll('[data-ic]').forEach(x => x.classList.toggle('primary', x === b)); if (items.length) $('#icGo').click(); }));
+    /* write DPI into the JPEG's JFIF header so print and form checks read it */
+    async function setDpi(blob, dpi) { if (!dpi || blob.type !== 'image/jpeg') return blob; const u = new Uint8Array(await blob.arrayBuffer()); let i = 2; while (i < u.length - 18 && u[i] === 0xFF && u[i + 1] !== 0xDA) { if (u[i + 1] === 0xE0 && u[i + 4] === 0x4A && u[i + 5] === 0x46 && u[i + 6] === 0x49 && u[i + 7] === 0x46) { u[i + 11] = 1; u[i + 12] = dpi >> 8; u[i + 13] = dpi & 255; u[i + 14] = dpi >> 8; u[i + 15] = dpi & 255; break; } i += 2 + (u[i + 2] << 8 | u[i + 3]); } return new Blob([u], { type: 'image/jpeg' }); }
     $('#icQ').addEventListener('input', e => { $('#icQv').textContent = e.target.value; });
     const btns = () => { const n = items.length; $('#icGo').disabled = !n; $('#icClear').disabled = !n; $('#icAll').disabled = $('#icZip').disabled = !items.some(i => i.out); };
 
@@ -28,6 +33,7 @@
         if (m === 'long') { const L = num($('#icLong').value, 1280), k = Math.min(1, L / Math.max(w0, h0)); return [w0 * k, h0 * k]; }
         if (m === 'pct') { const k = num($('#icPct').value, 50) / 100; return [w0 * k, h0 * k]; }
         if (m === 'exact') return [num($('#icW').value, w0), num($('#icH').value, h0)];
+        if (m === 'print') { const u = $('#icPrU').value === 'in' ? 25.4 : 10, d = num($('#icDpi').value, 300) || 300; return [num($('#icPrW2').value, 3.5) * u / 25.4 * d, num($('#icPrH').value, 4.5) * u / 25.4 * d]; }
         return [w0, h0];
     }
     $('#icGo').addEventListener('click', async () => {
@@ -38,10 +44,10 @@
             const [w, h] = size(it.img).map(v => Math.max(1, Math.round(v)));
             const c = document.createElement('canvas'); c.width = w; c.height = h;
             const x = c.getContext('2d');
-            if (fmt === 'image/jpeg' || mode() === 'exact') { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
+            if (fmt === 'image/jpeg' || mode() === 'exact' || mode() === 'print') { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
             x.imageSmoothingQuality = 'high';
             const iw = it.img.naturalWidth, ih = it.img.naturalHeight, fit = $('#icFit').value;
-            if (mode() === 'exact' && fit !== 'stretch') {
+            if ((mode() === 'exact' || mode() === 'print') && fit !== 'stretch') {
                 const k = fit === 'cover' ? Math.max(w / iw, h / ih) : Math.min(w / iw, h / ih);
                 x.drawImage(it.img, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
             } else x.drawImage(it.img, 0, 0, w, h);
@@ -55,7 +61,9 @@
                     else { const tw = x.measureText(wm).width + fs * 2; for (let yy = -h; yy < h; yy += fs * 3) for (let xx = -w; xx < w; xx += tw) { x.fillText(wm, xx, yy); x.strokeText(wm, xx, yy); } } }
                 x.restore();
             }
-            const blob = target && fmt !== 'image/png' ? (await encodeToRange(c, fmt, 0, target)).blob : await toBlob(c, fmt, q);
+            const minB = num($('#icMin').value, 0) * 1024;
+            let blob = target && fmt !== 'image/png' ? (await encodeToRange(c, fmt, minB, target)).blob : await toBlob(c, fmt, q);
+            blob = await setDpi(blob, num($('#icDpi').value, 0) || (mode() === 'print' ? 300 : 0));
             if (it.out) URL.revokeObjectURL(it.outUrl);
             it.out = blob; it.outUrl = URL.createObjectURL(blob); it.name = ($('#icName').value === 'seq' ? 'photo-' + String(i + 1).padStart(2, '0') : it.file.name.replace(/\.[^.]+$/, '') + '-' + w + 'x' + h) + '.' + ext(fmt);
             before += it.file.size; saved += it.file.size - blob.size;

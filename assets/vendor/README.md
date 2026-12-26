@@ -11,5 +11,7 @@ All run in the visitor's browser; nothing is uploaded. Loaded only on the tool p
 | `heic2any.min.js` | heic2any (libheif) | 0.0.4 | MIT (libheif LGPL-3.0) | HEIC to JPG |
 | `selfie/` | @mediapipe/selfie_segmentation | 0.1.1675465747 | Apache-2.0 | Passport photo, background remover |
 | `jsbarcode.min.js` | JsBarcode | 3.11.6 | MIT | Barcode generator |
+| `peerjs.min.js` | PeerJS | 1.5.5 | MIT | Phone to PC Transfer (the public PeerJS server only introduces the two devices; files go device to device over WebRTC) |
+| `oui-lite.json` | MAC maker list built from oui-data (IEEE registry), trimmed to makers seen in homes and shops, with a device-type hint | oui-data 1.1 | BSD-2-Clause | IP Scanner |
 
 Update by downloading the same package version from npm and replacing the files; keep the file names, since the tool scripts load them by path.
