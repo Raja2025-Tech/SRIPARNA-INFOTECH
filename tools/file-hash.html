@@ -1,0 +1,31 @@
+---
+layout: tool
+slug: file-hash
+title: File Checksum Checker – SHA-256, SHA-1, SHA-512, MD5 Verify Download | Sriparna Infotech
+description: 'Check that a downloaded file such as Windows ISO, a driver or software is genuine and not damaged by comparing its SHA-256, SHA-1, SHA-512 or MD5 checksum. Runs on your device; files of any size.'
+eyebrow: File Checksum
+h1: Check a Download is Genuine
+subtitle: Software sites publish a checksum next to the download. Compare it here to make sure the file was not damaged or swapped for malware.
+bn: ডাউনলোড করা ফাইল আসল ও সম্পূর্ণ কিনা — SHA-256 মিলিয়ে দেখুন।
+cta_title: Need Windows or software installed safely?
+cta_text: We install genuine Windows, drivers and software and remove viruses at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need software installed on my computer.
+scripts:
+  - /assets/js/tools/file-hash.js
+faqs:
+  - q: What is a checksum?
+    a: A long code calculated from every byte of a file. If even one byte changes, the code changes completely. When your code matches the one on the official site, you have exactly the same file.
+  - q: Which one should I use?
+    a: SHA-256 is the standard today. MD5 and SHA-1 are shown for older sites; they are fine for checking damage but not for proving a file is safe.
+  - q: Is the file uploaded?
+    a: No. The checksum is worked out by your browser, so even large ISO files stay on your device.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <label class="t-drop" id="fhDrop"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i><strong>Choose a file</strong><span>any type, any size</span><input type="file"></label>
+        <div class="t-field t-gap"><label for="fhCmp">Checksum from the website (optional)</label><input class="f-input t-mono" id="fhCmp" spellcheck="false" placeholder="Paste the SHA-256 shown on the download page"></div>
+        <div id="fhRes" aria-live="polite"></div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Checksums</h2><div id="fhOut"><p class="t-note">Choose a file to see its checksums.</p></div></div>
+</div>

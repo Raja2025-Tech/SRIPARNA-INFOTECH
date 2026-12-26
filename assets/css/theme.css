@@ -375,6 +375,13 @@ button { font-family: var(--f-body); }
     display:block;
 }
 .nav-menu a:hover { color:var(--t100); background:rgba(15,23,42,0.045); }
+.nav-menu a { white-space:nowrap; }
+/* Seven nav items (with "Tools") are tight just above the 900px hamburger
+   breakpoint: trim the link padding there so nothing wraps. */
+@media (min-width:901px) and (max-width:1080px) {
+    .nav-menu a { padding:9px 10px; }
+    .nav-menu .nav-cta { padding:11px 14px; }
+}
 .nav-menu .nav-cta {
     display:inline-flex; align-items:center; gap:8px;
     font-size:0.86rem; font-weight:700; color:#fff;

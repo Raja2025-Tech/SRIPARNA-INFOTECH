@@ -1,0 +1,45 @@
+---
+layout: tool
+slug: stopwatch-timer
+title: Online Stopwatch & Countdown Timer with Alarm – Laps, Full Screen | Sriparna Infotech
+description: 'Stopwatch with laps and best and worst lap, and a countdown timer with alarm, vibration and notification that keeps time even when you switch tabs or reload. Quick presets and full-screen view for exams and study.'
+eyebrow: Stopwatch & Timer
+h1: Stopwatch and Countdown Timer
+subtitle: Time a mock test, a study session, cooking or a game. The timer keeps going even if you switch apps or refresh the page.
+bn: স্টপওয়াচ ও অ্যালার্ম টাইমার — পড়া, পরীক্ষা, রান্নার জন্য।
+cta_title: Need a computer for study at home?
+cta_text: We sell and set up laptops and desktops for students in Barasat.
+wa_text: Hi Sriparna Infotech, I want a computer for studies.
+scripts:
+  - /assets/js/tools/stopwatch-timer.js
+faqs:
+  - q: Will the timer still ring if I switch to another app?
+    a: The timer keeps correct time in the background. Browsers may hold the sound until you come back, so allow notifications when asked to get an alert on your screen when time is up.
+  - q: What happens if I refresh the page?
+    a: A running countdown carries on from where it was, because the end time is saved on your device.
+  - q: How do I use it for a mock exam?
+    a: Pick a preset or set the time, press Start and tap Full screen so the countdown is easy to see from across the room.
+---
+
+<div class="t-split">
+    <div class="t-panel" id="tmCard">
+        <h2>Countdown timer</h2>
+        <div class="sw-time" id="tmTime" aria-live="off">05:00</div>
+        <div class="sw-bar"><span id="tmBar"></span></div>
+        <p class="t-verdict bad" id="tmMsg" hidden aria-live="assertive"></p>
+        <div class="t-grid three t-gap">
+            <div class="t-field"><label for="tmH">Hours</label><input class="f-input" type="number" id="tmH" value="0" min="0" max="23"></div>
+            <div class="t-field"><label for="tmM">Minutes</label><input class="f-input" type="number" id="tmM" value="5" min="0" max="59"></div>
+            <div class="t-field"><label for="tmS">Seconds</label><input class="f-input" type="number" id="tmS" value="0" min="0" max="59"></div>
+            <div class="t-field span-all"><label for="tmLabel">Label (optional)</label><input class="f-input" id="tmLabel" placeholder="e.g. Maths mock test"></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="tmGo"><i class="fa-solid fa-play" aria-hidden="true"></i> Start</button><button type="button" class="t-btn" id="tmReset"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Reset</button><button type="button" class="t-btn" id="swFull"><i class="fa-solid fa-expand" aria-hidden="true"></i> Full screen</button></div>
+        <div class="t-actions"><button type="button" class="t-btn" data-min="1">1 min</button><button type="button" class="t-btn" data-min="5">5 min</button><button type="button" class="t-btn" data-min="10">10 min</button><button type="button" class="t-btn" data-min="25">25 min focus</button><button type="button" class="t-btn" data-min="60">1 hour</button><button type="button" class="t-btn" data-min="120">2 hours</button></div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Stopwatch</h2>
+        <div class="sw-time" id="swTime">00:00.00</div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="swGo"><i class="fa-solid fa-play" aria-hidden="true"></i> Start</button><button type="button" class="t-btn" id="swLap"><i class="fa-solid fa-flag" aria-hidden="true"></i> Lap</button><button type="button" class="t-btn" id="swReset"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Reset</button><button type="button" class="t-btn" id="swCsv" hidden><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Laps CSV</button></div>
+        <div class="t-table-wrap" id="swLaps"></div>
+    </div>
+</div>

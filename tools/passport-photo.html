@@ -1,0 +1,90 @@
+---
+layout: tool
+slug: passport-photo
+title: Passport Size Photo Maker – Change Background to White or Blue, Print Sheet | Sriparna Infotech
+description: 'Make a passport, visa or stamp size photo from any picture. Change the background to white, blue or any colour automatically, add name and date, and print 8 or 30 photos on one sheet. Free, on your device.'
+eyebrow: Passport Photo Maker
+h1: Passport Size Photo with Background Change
+subtitle: Take a photo on your phone, change the background to white or blue, crop to the exact passport or visa size, and print a full sheet at any photo lab.
+bn: যেকোনো ছবি থেকে পাসপোর্ট সাইজ ছবি — সাদা বা নীল ব্যাকগ্রাউন্ড, প্রিন্ট শিট সহ।
+cta_title: Want it printed on photo paper?
+cta_text: Bring the sheet or send it on WhatsApp. We print passport photos on glossy photo paper at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I want passport size photos printed.
+scripts:
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/segment.js
+  - /assets/js/tools/passport-photo.js
+faqs:
+  - q: What is the size of an Indian passport photo?
+    a: 35 mm wide and 45 mm high with a plain white background, the face taking about 70 to 80 percent of the height. At 300 DPI that is 413 × 531 pixels. Choose India passport / visa and the tool sets this for you.
+  - q: How does the background change work?
+    a: An on-device AI model finds the person in the photo and replaces everything else with the colour you choose. Check the edges around hair and shoulders. If your photo was taken against a plain wall, the Plain wall method can give cleaner edges.
+  - q: How do I print the photos at the right size?
+    a: Download the 4×6 sheet as JPG for a photo lab, or the PDF for a home printer. Print at 100 percent or Actual size, never Fit to page. A 4×6 inch sheet holds 8 passport photos and an A4 sheet holds 30.
+  - q: Some exams want my name and date on the photo. Can I add them?
+    a: Yes. Tick Name and date below photo and type them. They are printed in a white strip at the bottom, as many recruitment notices ask.
+  - q: Is my photo uploaded?
+    a: No. The cut-out, cropping and sheet are all made on your device.
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="ppDrop">
+        <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+        <strong>Choose a photo</strong>
+        <span>Face the camera, good light, shoulders visible</span>
+        <input type="file" accept="image/*">
+    </label>
+    <p class="t-note" id="ppMsg" aria-live="polite"></p>
+</div>
+<form id="ppForm" onsubmit="return false" autocomplete="off">
+<div id="ppWork" class="t-split t-gap" hidden>
+    <div class="t-panel">
+        <h2>1. Size and background</h2>
+        <div class="t-grid">
+            <div class="t-field"><label for="ppSize">Photo size</label><select class="f-select" id="ppSize"><option value="in">India passport / visa · 35×45 mm</option><option value="us">US / OCI visa · 2×2 inch</option><option value="sch">Schengen / UK · 35×45 mm</option><option value="cn">China visa · 33×48 mm</option><option value="ca">Canada · 50×70 mm</option><option value="pan">Small / PAN · 25×35 mm</option><option value="st">Stamp size · 20×25 mm</option><option value="cu">Custom size…</option></select></div>
+            <div class="t-field" id="ppCustom" hidden><label for="ppW">Width × height (mm)</label><div class="t-inline"><input class="f-input" type="number" id="ppW" value="35" min="10" max="150" aria-label="Width in mm"><span class="t-unit">×</span><input class="f-input" type="number" id="ppH" value="45" min="10" max="150" aria-label="Height in mm"></div></div>
+            <div class="t-field span-all"><span class="t-label" id="lbl-bg">Background</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-bg">
+                <input type="radio" name="bg" id="bg1" value="#ffffff" checked><label for="bg1">White</label>
+                <input type="radio" name="bg" id="bg2" value="#dbeafe"><label for="bg2">Light blue</label>
+                <input type="radio" name="bg" id="bg3" value="#2563eb"><label for="bg3">Blue</label>
+                <input type="radio" name="bg" id="bg4" value="#c81e1e"><label for="bg4">Red</label>
+                <input type="radio" name="bg" id="bg5" value="custom"><label for="bg5">Other</label>
+                <input type="radio" name="bg" id="bg6" value="keep"><label for="bg6">Keep original</label>
+            </div></div>
+            <div class="t-field"><label for="ppBgC">Other colour</label><input class="f-input" type="color" id="ppBgC" value="#e5e7eb"></div>
+            <div class="t-field"><label for="ppMethod">Cut-out method</label><select class="f-select" id="ppMethod"><option value="auto">Automatic (AI, any background)</option><option value="wall">Plain wall (photo against a wall)</option></select></div>
+            <div class="t-field"><label for="ppTol">Plain wall strength</label><input type="range" class="t-range" id="ppTol" min="15" max="80" value="38"></div>
+        </div>
+        <h2 class="t-gap">2. Position the face</h2>
+        <p class="t-note">Drag the photo so the face sits inside the oval and the chin is near the dashed line. Zoom with the slider.</p>
+        <div class="t-canvas-wrap t-guide-wrap"><canvas id="ppCanvas" width="300" height="386" aria-label="Photo crop area, drag to move"></canvas><span class="t-guide" id="ppGuide" aria-hidden="true"></span></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="ppZoom">Zoom</label><input type="range" class="t-range" id="ppZoom" min="40" max="400" value="100"></div>
+            <div class="t-field"><label for="ppBr">Brightness</label><input type="range" class="t-range" id="ppBr" min="70" max="140" value="100"></div>
+            <div class="t-field"><label for="ppCt">Contrast</label><input type="range" class="t-range" id="ppCt" min="70" max="140" value="100"></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="ppRot"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Rotate</button></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>3. Download or print</h2>
+        <div id="ppInfo"></div>
+        <div class="t-canvas-wrap"><canvas id="ppOne" aria-label="Final photo preview"></canvas></div>
+        <div class="t-grid t-gap">
+            <label class="t-check span-all"><input type="checkbox" id="ppNameOn"> Name and date below photo</label>
+            <div class="t-field"><label for="ppName">Name</label><input class="f-input" id="ppName" maxlength="40"></div>
+            <div class="t-field"><label for="ppDate">Date</label><input class="f-input" type="date" id="ppDate"></div>
+            <label class="t-check span-all"><input type="checkbox" id="ppBorder"> Thin border</label>
+            <div class="t-field"><label for="ppDpi">Print quality</label><select class="f-select" id="ppDpi"><option value="300" selected>300 DPI (labs, forms)</option><option value="600">600 DPI (extra sharp)</option><option value="200">200 DPI (small files)</option></select></div>
+            <div class="t-field"><label for="ppKb">Max file size (KB, optional)</label><input class="f-input" type="number" id="ppKb" min="10" max="5000" placeholder="e.g. 50"></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="ppSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Download photo</button></div>
+        <h3>Print sheet</h3>
+        <div class="t-field"><label for="ppSheet">Sheet</label><select class="f-select" id="ppSheet"><option value="4x6">4×6 inch photo paper</option><option value="5x7">5×7 inch photo paper</option><option value="a4">A4 paper</option></select></div>
+        <div class="t-canvas-wrap t-gap"><canvas id="ppSheetPv" aria-label="Print sheet preview"></canvas></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn" id="ppSaveSheet"><i class="fa-solid fa-image" aria-hidden="true"></i> Sheet as JPG</button>
+            <button type="button" class="t-btn" id="ppSavePdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Sheet as PDF</button>
+        </div>
+    </div>
+</div>
+</form>

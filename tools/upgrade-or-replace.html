@@ -1,0 +1,65 @@
+---
+layout: tool
+slug: upgrade-or-replace
+title: Upgrade or Replace? Old Laptop & PC Advisor (SSD, RAM) | Sriparna Infotech
+description: Is your old laptop or PC worth upgrading with an SSD and more RAM, or should you buy new? Answer a few questions and get a clear verdict with the exact upgrades to ask for.
+eyebrow: Upgrade Advisor · Only at Sriparna
+h1: Upgrade It or Buy New?
+subtitle: Before spending on a new laptop or PC, find out if an SSD or RAM upgrade will make your old one feel new again. You get a clear verdict and the exact upgrades to ask for.
+bn: পুরনো ল্যাপটপ/কম্পিউটারে SSD বা RAM লাগালেই চলবে, নাকি নতুন কেনা ভালো — এখনই জানুন।
+cta_title: Want the upgrade done?
+cta_text: Bring your laptop or PC to our shop in Nabapally, Barasat. We check it, tell you what is worth doing, move your data, and upgrade it the same day where parts are in stock.
+wa_text: Hi Sriparna Infotech, I want to upgrade my laptop/PC (SSD/RAM).
+scripts:
+  - /assets/js/tools/upgrade.js
+faqs:
+  - q: Will an SSD really make my old laptop faster?
+    a: For a laptop or PC that still uses a hard disk (HDD), an SSD is the single biggest improvement. Start-up often drops from a few minutes to under a minute, and apps open several times faster. Your files and Windows can be moved across.
+  - q: How do I know if I have an HDD or SSD?
+    a: In Windows, press Ctrl + Shift + Esc, open Performance, and click Disk. The top right shows SSD or HDD. You can also search "Defragment" and look at the Media type column.
+  - q: Is 4 GB RAM enough today?
+    a: Not for Windows 10 or 11 with a modern browser. 8 GB is the comfortable minimum for office work and online classes, and 16 GB for editing or many open tabs.
+  - q: When is a laptop not worth upgrading?
+    a: When the processor itself is too old or slow, such as Celeron, Atom or very early Core i3/i5 models, or when it needs a new screen and battery and motherboard repair together. Then the money is better spent on a new machine.
+---
+
+<form id="upForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <div class="t-ok t-detect">
+            <p><strong>On the computer you want to check?</strong> Let the page read what your browser can see — processor cores, memory and graphics chip — and fill in the form for you.</p>
+            <div class="t-actions"><button type="button" class="t-btn primary" id="upDetect"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Detect this computer</button></div>
+            <p class="t-note" id="upDet" aria-live="polite"></p>
+        </div>
+        <div class="t-grid t-gap">
+            <div class="t-field span-all"><span class="t-label" id="lbl-dev">Device</span>
+                <div class="t-seg" role="radiogroup" aria-labelledby="lbl-dev">
+                    <input type="radio" name="dev" id="d-l" value="laptop" checked><label for="d-l"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Laptop</label>
+                    <input type="radio" name="dev" id="d-d" value="desktop"><label for="d-d"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Desktop PC</label>
+                </div></div>
+            <div class="t-field"><label for="age">How old is it?</label><select class="f-select" id="age" name="age"><option value="1">Under 2 years</option><option value="3" selected>2–4 years</option><option value="5">4–6 years</option><option value="7">6–8 years</option><option value="9">More than 8 years</option></select></div>
+            <div class="t-field"><label for="cpu">Processor</label><select class="f-select" id="cpu" name="cpu">
+                <option value="old">Core i3/i5/i7 – 1st to 3rd gen (about 2010–2013)</option>
+                <option value="mid1">Core i3/i5/i7 – 4th or 5th gen (2014–2015)</option>
+                <option value="mid2" selected>Core i3/i5/i7 – 6th or 7th gen (2016–2017)</option>
+                <option value="new">Core i3/i5/i7 – 8th gen or newer (2018+)</option>
+                <option value="ryzen">AMD Ryzen (any)</option>
+                <option value="low">Celeron, Pentium, Atom or AMD A-series</option>
+                <option value="unk">I don't know</option>
+            </select><small>Settings → System → About shows it. "i5-7200U" is 7th gen.</small></div>
+            <div class="t-field"><label for="ram">RAM</label><select class="f-select" id="ram" name="ram"><option value="2">2 GB</option><option value="4" selected>4 GB</option><option value="8">8 GB</option><option value="16">16 GB or more</option><option value="0">I don't know</option></select></div>
+            <div class="t-field"><label for="disk">Storage type</label><select class="f-select" id="disk" name="disk"><option value="hdd" selected>Hard disk (HDD)</option><option value="ssd">SSD</option><option value="unk">I don't know</option></select><small>Task Manager → Performance → Disk shows HDD or SSD</small></div>
+            <div class="t-field"><label for="use">Main use</label><select class="f-select" id="use" name="use"><option value="basic">Browsing, online classes, YouTube</option><option value="office" selected>Office, Tally, billing</option><option value="heavy">Photo/video editing, design</option><option value="game">Gaming</option></select></div>
+            <div class="t-field span-all"><span class="t-label">Problems you have</span></div>
+            <label class="t-check"><input type="checkbox" name="pSlow" checked> Slow to start and open apps</label>
+            <label class="t-check"><input type="checkbox" name="pHeat"> Heats up / fan noise</label>
+            <label class="t-check up-laptop"><input type="checkbox" name="pBatt"> Battery lasts very little</label>
+            <label class="t-check"><input type="checkbox" name="pBroken"> Screen, keyboard or hinge damaged</label>
+            <label class="t-check"><input type="checkbox" name="pWin"> Can't get Windows 11 / updates</label>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Our verdict</h2>
+        <div id="upOut"></div>
+        <div class="t-actions"><button type="button" class="t-btn wa" id="upWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for an upgrade quote</button><button type="button" class="t-btn" data-share="upForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button><button type="button" class="t-btn" data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button></div>
+    </div>
+</form>

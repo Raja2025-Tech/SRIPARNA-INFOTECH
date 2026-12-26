@@ -1,0 +1,76 @@
+---
+layout: tool
+slug: biodata-maker
+title: CV Maker & Marriage Biodata Maker – English and Bengali, With Photo, Print PDF | Sriparna Infotech
+description: 'Make a neat job CV / resume or a marriage biodata with photo in English or Bengali. Choose a design, see it live and print or save as PDF. Free, your details stay on your device.'
+eyebrow: CV & Biodata Maker
+h1: CV and Marriage Biodata Maker
+subtitle: Fill in your details once and get a clean, printable CV for jobs or a traditional marriage biodata with photo — in English or Bengali.
+bn: চাকরির CV বা বিয়ের বায়োডাটা — ছবি সহ, বাংলা বা ইংরেজিতে, প্রিন্ট-রেডি।
+cta_title: Want it printed on good paper?
+cta_text: We print CVs and biodata on quality paper and can type them for you at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I want my CV or biodata made and printed.
+scripts:
+  - /assets/js/tools/biodata-maker.js
+faqs:
+  - q: How do I save it as a PDF?
+    a: Press Print / Save as PDF. In the print window choose Save as PDF (on Android, the printer menu at the top) and save. Share the PDF on WhatsApp or email.
+  - q: How should I write work experience and education?
+    a: One line per item, with a | between the parts, for example "Sales Executive | ABC Mobiles, Barasat | 2021–2024" or "B.Com | WBSU | 2019 | 62%".
+  - q: Is my information stored online?
+    a: No. It is remembered only in this browser on your device, so you can come back and edit it.
+---
+
+<form id="bdForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field span-all"><span class="t-label" id="lbl-kind">Make a</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-kind">
+                <input type="radio" name="kind" id="k-cv" value="cv" checked><label for="k-cv">Job CV / Resume</label>
+                <input type="radio" name="kind" id="k-bio" value="bio"><label for="k-bio">Marriage Biodata</label>
+            </div></div>
+            <div class="t-field"><label for="bdTheme">Design</label><select class="f-select" id="bdTheme" name="theme"><option value="classic">Classic blue</option><option value="modern">Modern green</option><option value="elegant">Elegant maroon (border)</option><option value="mono">Simple black</option></select></div>
+            <div class="t-field"><label for="bdPhoto">Photo (optional)</label><input class="f-input" type="file" id="bdPhoto" accept="image/*" data-no-persist></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="bdPhotoX">Remove photo</button></div>
+        </div>
+        <div class="t-grid t-gap" data-k="cv">
+            <div class="t-field"><label for="cname">Full name</label><input class="f-input" id="cname" name="cname"></div>
+            <div class="t-field"><label for="crole">Job you want</label><input class="f-input" id="crole" name="crole" placeholder="e.g. Computer Operator"></div>
+            <div class="t-field"><label for="cphone">Phone</label><input class="f-input" id="cphone" name="cphone" inputmode="tel"></div>
+            <div class="t-field"><label for="cemail">Email</label><input class="f-input" id="cemail" name="cemail" type="email"></div>
+            <div class="t-field span-all"><label for="caddr">Address</label><input class="f-input" id="caddr" name="caddr"></div>
+            <div class="t-field span-all"><label for="cobj">Career objective</label><textarea class="f-input" id="cobj" name="cobj" rows="2" placeholder="Two lines about what you want to do and offer"></textarea></div>
+            <div class="t-field span-all"><label for="cexp">Work experience (one per line: Job | Company | Years)</label><textarea class="f-input" id="cexp" name="cexp" rows="3"></textarea></div>
+            <div class="t-field span-all"><label for="cedu">Education (one per line: Course | Board/University | Year | Marks)</label><textarea class="f-input" id="cedu" name="cedu" rows="3"></textarea></div>
+            <div class="t-field span-all"><label for="cskill">Skills (one per line)</label><textarea class="f-input" id="cskill" name="cskill" rows="3" placeholder="MS Excel and Tally&#10;Typing 35 words per minute"></textarea></div>
+            <div class="t-field"><label for="clang">Languages</label><input class="f-input" id="clang" name="clang" placeholder="Bengali, Hindi, English"></div>
+            <div class="t-field"><label for="cplace">Place</label><input class="f-input" id="cplace" name="cplace" placeholder="Barasat"></div>
+            <div class="t-field span-all"><label for="cpers">Personal details (one per line)</label><textarea class="f-input" id="cpers" name="cpers" rows="3" placeholder="Date of birth: 01/01/2000&#10;Father's name: …"></textarea></div>
+        </div>
+        <div class="t-grid t-gap" data-k="bio" hidden>
+            <div class="t-field"><label for="blang">Language</label><select class="f-select" id="blang" name="blang"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+            <div class="t-field"><label for="btop">Top line</label><input class="f-input" id="btop" name="btop" placeholder="|| শ্রী শ্রী গণেশায় নমঃ ||"></div>
+            <div class="t-field"><label for="bname">Name</label><input class="f-input" id="bname" name="bname"></div>
+            <div class="t-field"><label for="bdob">Date of birth</label><input class="f-input" id="bdob" name="bdob"></div>
+            <div class="t-field"><label for="btob">Time & place of birth</label><input class="f-input" id="btob" name="btob"></div>
+            <div class="t-field"><label for="bheight">Height</label><input class="f-input" id="bheight" name="bheight" placeholder="5 ft 4 in"></div>
+            <div class="t-field"><label for="breligion">Religion / caste</label><input class="f-input" id="breligion" name="breligion"></div>
+            <div class="t-field"><label for="bgotra">Gotra</label><input class="f-input" id="bgotra" name="bgotra"></div>
+            <div class="t-field"><label for="brashi">Rashi / nakshatra</label><input class="f-input" id="brashi" name="brashi"></div>
+            <div class="t-field"><label for="bedu">Education</label><input class="f-input" id="bedu" name="bedu"></div>
+            <div class="t-field"><label for="bjob">Occupation</label><input class="f-input" id="bjob" name="bjob"></div>
+            <div class="t-field"><label for="bincome">Income (optional)</label><input class="f-input" id="bincome" name="bincome"></div>
+            <div class="t-field"><label for="bfather">Father</label><input class="f-input" id="bfather" name="bfather"></div>
+            <div class="t-field"><label for="bmother">Mother</label><input class="f-input" id="bmother" name="bmother"></div>
+            <div class="t-field span-all"><label for="bsiblings">Brothers / sisters</label><input class="f-input" id="bsiblings" name="bsiblings"></div>
+            <div class="t-field span-all"><label for="baddress">Address</label><textarea class="f-input" id="baddress" name="baddress" rows="2"></textarea></div>
+            <div class="t-field span-all"><label for="bphone">Contact</label><input class="f-input" id="bphone" name="bphone"></div>
+            <div class="t-field span-all"><label for="babout">About (optional)</label><textarea class="f-input" id="babout" name="babout" rows="2"></textarea></div>
+            <div class="t-field span-all"><label for="bexpect">Expectations (optional)</label><textarea class="f-input" id="bexpect" name="bexpect" rows="2"></textarea></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Preview</h2>
+        <div class="bd-pv" id="bdPv"></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="bdPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save as PDF</button></div>
+    </div>
+</form>

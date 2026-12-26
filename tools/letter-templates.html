@@ -1,0 +1,62 @@
+---
+layout: tool
+slug: letter-templates
+title: Application & Letter Writer in English and Bengali – Leave, Bank, Police GD, Electricity | Sriparna Infotech
+description: 'Fill-in letter templates in English and Bengali: leave application, bank statement and mobile change, transfer certificate, lost document GD, electricity complaint, municipality complaint, job application, authorisation. Print or save as Word.'
+eyebrow: Letter Writer
+h1: Application and Letter Writer
+subtitle: Pick the letter you need, fill in a few details, and get a properly formatted application in English or Bengali, ready to print, sign and submit.
+bn: ছুটি, ব্যাংক, থানা, বিদ্যুৎ, পৌরসভা, চাকরির দরখাস্ত — বাংলা ও ইংরেজিতে।
+cta_title: Want it typed and printed?
+cta_text: We type, print and photocopy applications in English and Bengali at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need an application typed and printed.
+scripts:
+  - /assets/js/tools/docx.js
+  - /assets/js/tools/letter-data.js
+  - /assets/js/tools/letter-templates.js
+faqs:
+  - q: Which letters are included?
+    a: Leave application, bank account statement, change of mobile or address at the bank, school transfer certificate, police report for a lost document or mobile, electricity complaint, municipality complaint, job application and authorisation letter, each in English and Bengali.
+  - q: Can I change the wording?
+    a: Yes. The finished letter is in an editable box. Change anything, then print, copy or save it as a Word file. Press Rebuild from form to start again from your details.
+  - q: Do I need to sign it?
+    a: Yes. Print it, sign above your name and attach copies of any documents the letter mentions.
+---
+
+<form id="ltForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field span-all"><label for="ltType">Letter</label><select class="f-select" id="ltType" name="type"></select></div>
+            <div class="t-field span-all"><span class="t-label" id="lbl-ltl">Language</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-ltl">
+                <input type="radio" name="lang" id="lt-en" value="en" checked><label for="lt-en">English</label>
+                <input type="radio" name="lang" id="lt-bn" value="bn"><label for="lt-bn">বাংলা</label>
+            </div></div>
+        </div>
+        <h3>Details</h3>
+        <div class="t-grid" id="ltFields"></div>
+        <h3>To</h3>
+        <div class="t-grid">
+            <div class="t-field"><label for="ltTo">Designation</label><input class="f-input" id="ltTo" name="to" list="ltToList"><datalist id="ltToList"></datalist></div>
+            <div class="t-field"><label for="ltOrg">Office / school / bank</label><input class="f-input" id="ltOrg" name="org"></div>
+            <div class="t-field span-all"><label for="ltOaddr">Its address</label><input class="f-input" id="ltOaddr" name="oaddr"></div>
+        </div>
+        <h3>From</h3>
+        <div class="t-grid">
+            <div class="t-field"><label for="ltName">Your name</label><input class="f-input" id="ltName" name="name"></div>
+            <div class="t-field"><label for="ltPhone">Phone</label><input class="f-input" id="ltPhone" name="phone" inputmode="tel"></div>
+            <div class="t-field span-all"><label for="ltAddr">Your address</label><input class="f-input" id="ltAddr" name="addr"></div>
+            <div class="t-field"><label for="ltDate">Date</label><input class="f-input" type="date" id="ltDate" name="date" data-no-persist></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Your letter</h2>
+        <label class="sr-only" for="ltText">Letter text</label>
+        <textarea class="f-input t-letter" id="ltText" rows="22" data-no-persist></textarea>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="ltPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button>
+            <button type="button" class="t-btn" id="ltWord"><i class="fa-solid fa-file-word" aria-hidden="true"></i> Word file</button>
+            <button type="button" class="t-btn" id="ltCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button>
+            <button type="button" class="t-btn" id="ltReset" hidden><i class="fa-solid fa-rotate" aria-hidden="true"></i> Rebuild from form</button>
+        </div>
+    </div>
+</form>

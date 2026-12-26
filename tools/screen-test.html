@@ -1,0 +1,43 @@
+---
+layout: tool
+slug: screen-test
+title: Dead Pixel Test & Screen Test – Backlight Bleed, Colour, Refresh Rate | Sriparna Infotech
+description: 'Full-screen colours, gradients and patterns to find dead and stuck pixels, backlight bleed, uneven brightness and colour banding on a laptop, monitor, TV or phone. Shows resolution and refresh rate.'
+eyebrow: Screen Test
+h1: Dead Pixel and Screen Test
+subtitle: Buying a second-hand laptop or a new monitor? Check the screen in two minutes for dead pixels, light bleeding at the edges and patchy colours.
+bn: ডেড পিক্সেল, আলো লিক, রঙের সমস্যা — ল্যাপটপ, মনিটর, ফোনের স্ক্রিন পরীক্ষা।
+cta_title: Found a fault on your screen?
+cta_text: We replace laptop screens and repair monitors at our shop in Nabapally, Barasat.
+wa_text: Hi Sriparna Infotech, my laptop or monitor screen has a problem.
+scripts:
+  - /assets/js/tools/screen-test.js
+faqs:
+  - q: What is the difference between a dead and a stuck pixel?
+    a: A dead pixel stays black on every colour; it shows best on the white screen. A stuck pixel stays one bright colour (red, green or blue); it shows best on black. Stuck pixels can sometimes be fixed with the Pixel fixer pattern; dead pixels cannot.
+  - q: What is backlight bleed?
+    a: Light leaking around the edges or corners, seen on the black screen in a dark room. A little is normal on IPS screens; bright patches visible in normal light are a fault.
+  - q: How many dead pixels are acceptable?
+    a: Most brands accept a few dead pixels under warranty rules, but on a new screen even one in the middle is worth raising with the seller before you take it home.
+---
+
+<div class="t-panel">
+    <h2>Your screen</h2><div id="stInfo"></div>
+    <h3>Tap a test to open it full screen</h3>
+    <p class="t-note">Tap the right side of the screen or press → for the next test, the left side for the previous one, and Esc to leave. Clean the screen first so dust is not mistaken for a pixel.</p>
+    <div class="st-tiles">
+            <button type="button" class="st-tile st-t0" data-st="0">Black</button>
+            <button type="button" class="st-tile st-t1" data-st="1">White</button>
+            <button type="button" class="st-tile st-t2" data-st="2">Red</button>
+            <button type="button" class="st-tile st-t3" data-st="3">Green</button>
+            <button type="button" class="st-tile st-t4" data-st="4">Blue</button>
+            <button type="button" class="st-tile st-t5" data-st="5">Grey</button>
+            <button type="button" class="st-tile st-t6" data-st="6">Grey gradient</button>
+            <button type="button" class="st-tile st-t7" data-st="7">Colour gradient</button>
+            <button type="button" class="st-tile st-t8" data-st="8">Checkerboard</button>
+            <button type="button" class="st-tile st-t9" data-st="9">Fine lines</button>
+            <button type="button" class="st-tile st-t10" data-st="10">Grid</button>
+            <button type="button" class="st-tile st-t11" data-st="11">Pixel fixer</button>
+    </div>
+</div>
+<div class="st-ov" id="stOv" hidden></div><p class="st-label" id="stLabel" hidden aria-live="polite"></p>

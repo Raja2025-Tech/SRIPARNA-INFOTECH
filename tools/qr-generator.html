@@ -1,0 +1,94 @@
+---
+layout: tool
+slug: qr-generator
+title: QR Code Generator – UPI Payment, Wi-Fi, WhatsApp, Link | Sriparna Infotech
+description: Free QR code generator for UPI payments, Wi-Fi passwords, WhatsApp chat, website links, phone and contact cards. Download PNG or print a Scan & Pay card for your shop counter.
+eyebrow: QR Code Generator
+h1: QR Code Generator
+subtitle: Make QR codes for UPI payments, Wi-Fi, WhatsApp, links and contact cards. Download it, or print a ready "Scan & Pay" card for your shop counter.
+bn: UPI পেমেন্ট, Wi-Fi পাসওয়ার্ড, WhatsApp বা লিংকের জন্য QR কোড বানান।
+cta_title: Setting up a new shop?
+cta_text: We set up billing computers, printers, Wi-Fi and CCTV for shops in Barasat and nearby. Call or WhatsApp us.
+wa_text: Hi Sriparna Infotech, I am setting up a shop and need computer / printer / CCTV setup.
+scripts:
+  - /assets/vendor/qrcode.min.js
+  - /assets/js/tools/qr.js
+faqs:
+  - q: How do I make a UPI QR code for my shop?
+    a: Choose UPI, enter your UPI ID (for example yourname@okaxis) and the name to show. Leave the amount empty so customers can type any amount. Download it or press Print card for a counter display.
+  - q: Is a UPI QR made here safe?
+    a: The QR only contains your UPI ID, name and optional amount, the same as the one your bank app gives. Always scan it once with your own phone to check the name and ID before displaying it.
+  - q: How does a Wi-Fi QR code work?
+    a: Guests open the camera on their phone, scan the code and tap to join. They never have to type the password, and the password is not shown on the card.
+  - q: Can I put my shop logo in the QR code?
+    a: Yes. Add a logo and the tool places it in the centre and switches to the highest error correction, so the code still scans. Always test it with two or three phones before printing many copies.
+  - q: Do these QR codes expire?
+    a: No. These are static QR codes that contain the information directly, so they work forever and do not depend on any website.
+---
+
+<div class="t-split">
+    <form class="t-panel" id="qrForm" autocomplete="off" onsubmit="return false">
+        <div class="t-field">
+            <span class="t-label" id="lbl-type">QR type</span>
+            <div class="t-seg" role="radiogroup" aria-labelledby="lbl-type">
+                <input type="radio" name="type" id="q-upi" value="upi" checked><label for="q-upi"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> UPI</label>
+                <input type="radio" name="type" id="q-wifi" value="wifi"><label for="q-wifi"><i class="fa-solid fa-wifi" aria-hidden="true"></i> Wi-Fi</label>
+                <input type="radio" name="type" id="q-wa" value="wa"><label for="q-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</label>
+                <input type="radio" name="type" id="q-url" value="url"><label for="q-url"><i class="fa-solid fa-link" aria-hidden="true"></i> Link</label>
+                <input type="radio" name="type" id="q-tel" value="tel"><label for="q-tel"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone</label>
+                <input type="radio" name="type" id="q-vc" value="vcard"><label for="q-vc"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Contact</label>
+                <input type="radio" name="type" id="q-txt" value="text"><label for="q-txt"><i class="fa-solid fa-font" aria-hidden="true"></i> Text</label>
+            </div>
+        </div>
+        <div class="t-grid t-gap" data-for="upi">
+            <div class="t-field"><label for="upiId">UPI ID</label><input class="f-input" id="upiId" name="upiId" placeholder="yourname@okaxis" autocapitalize="off"></div>
+            <div class="t-field"><label for="upiName">Name to show</label><input class="f-input" id="upiName" name="upiName" placeholder="Shop or your name"></div>
+            <div class="t-field"><label for="upiAmt">Amount (₹, optional)</label><input class="f-input" type="number" id="upiAmt" name="upiAmt" min="0" step="0.01" inputmode="decimal"></div>
+            <div class="t-field"><label for="upiNote">Note (optional)</label><input class="f-input" id="upiNote" name="upiNote" maxlength="50"></div>
+        </div>
+        <div class="t-grid t-gap" data-for="wifi" hidden>
+            <div class="t-field"><label for="ssid">Wi-Fi name (SSID)</label><input class="f-input" id="ssid" name="ssid" autocapitalize="off"></div>
+            <div class="t-field"><label for="wpass">Password</label><input class="f-input" id="wpass" name="wpass" autocapitalize="off" data-no-persist></div>
+            <div class="t-field"><label for="wsec">Security</label><select class="f-select" id="wsec" name="wsec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None (open)</option></select></div>
+            <label class="t-check"><input type="checkbox" id="whid" name="whid"> Hidden network</label>
+        </div>
+        <div class="t-grid t-gap" data-for="wa" hidden>
+            <div class="t-field"><label for="waNum">WhatsApp number</label><input class="f-input" type="tel" id="waNum" name="waNum" placeholder="10-digit mobile" inputmode="tel"></div>
+            <div class="t-field"><label for="waMsg">Message (optional)</label><input class="f-input" id="waMsg" name="waMsg" placeholder="Hi, I saw your shop…"></div>
+        </div>
+        <div class="t-grid t-gap" data-for="url" hidden>
+            <div class="t-field span-all"><label for="url">Website or link</label><input class="f-input" type="url" id="url" name="url" placeholder="https://" autocapitalize="off"></div>
+        </div>
+        <div class="t-grid t-gap" data-for="tel" hidden>
+            <div class="t-field"><label for="tel">Phone number</label><input class="f-input" type="tel" id="tel" name="tel" inputmode="tel"></div>
+        </div>
+        <div class="t-grid t-gap" data-for="vcard" hidden>
+            <div class="t-field"><label for="vcName">Name</label><input class="f-input" id="vcName" name="vcName"></div>
+            <div class="t-field"><label for="vcTel">Phone</label><input class="f-input" type="tel" id="vcTel" name="vcTel" inputmode="tel"></div>
+            <div class="t-field"><label for="vcMail">Email</label><input class="f-input" type="email" id="vcMail" name="vcMail"></div>
+            <div class="t-field"><label for="vcOrg">Business</label><input class="f-input" id="vcOrg" name="vcOrg"></div>
+        </div>
+        <div class="t-grid t-gap" data-for="text" hidden>
+            <div class="t-field span-all"><label for="txt">Text</label><textarea class="f-textarea" id="txt" name="txt" rows="3"></textarea></div>
+        </div>
+        <h3>Style</h3>
+        <div class="t-grid three">
+            <div class="t-field"><label for="qcol">Colour</label><input class="f-input" type="color" id="qcol" name="qcol" value="#0b1220"></div>
+            <div class="t-field"><label for="qec">Error correction</label><select class="f-select" id="qec" name="qec"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest</option></select></div>
+            <div class="t-field"><label for="qsize">Download size</label><select class="f-select" id="qsize" name="qsize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></div>
+            <div class="t-field"><label for="qbg">Background</label><input class="f-input" type="color" id="qbg" name="qbg" value="#ffffff"></div>
+            <div class="t-field"><label for="qstyle">Dots</label><select class="f-select" id="qstyle" name="qstyle"><option value="sq">Square</option><option value="round">Rounded</option></select></div>
+            <div class="t-field"><label for="qcap">Text under the code</label><input class="f-input" id="qcap" name="qcap" maxlength="40" placeholder="e.g. Scan to pay"></div>
+        </div>
+        <label class="t-drop t-gap" id="qLogoDrop"><i class="fa-solid fa-image" aria-hidden="true"></i><strong>Add your logo in the middle (optional)</strong><span id="qLogoInfo">PNG or JPG · error correction is set to Highest automatically</span><input type="file" accept="image/*"></label>
+        <div class="t-actions"><button type="button" class="t-btn small" id="qLogoRm" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Remove logo</button></div>
+    </form>
+    <div class="t-panel t-sticky">
+        <div class="t-qr-box"><canvas id="qrCanvas" width="280" height="280" aria-label="QR code"></canvas><p class="t-note" id="qrInfo" aria-live="polite"></p></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="qrDl"><i class="fa-solid fa-download" aria-hidden="true"></i> Download PNG</button>
+            <button type="button" class="t-btn" id="qrSvg"><i class="fa-solid fa-bezier-curve" aria-hidden="true"></i> Download SVG</button>
+            <button type="button" class="t-btn" id="qrPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print card</button>
+        </div>
+    </div>
+</div>

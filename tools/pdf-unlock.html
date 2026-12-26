@@ -1,0 +1,54 @@
+---
+layout: tool
+slug: pdf-unlock
+title: PDF Password Remover – Unlock Bank Statement, e-Aadhaar PDF | Sriparna Infotech
+description: 'Remove the password from a PDF you are allowed to open: bank statements, e-Aadhaar, salary slips and bills. Type the password once and save an unlocked copy. Works on your device, nothing uploaded.'
+eyebrow: PDF Password Remover
+h1: Remove Password from PDF
+subtitle: Bank statements, e-Aadhaar and salary slips ask for a password every time. Type it once here and save a copy that opens straight away.
+bn: পাসওয়ার্ড একবার দিন — তারপর PDF আর পাসওয়ার্ড চাইবে না।
+cta_title: Need a document printed or sent?
+cta_text: We print, scan and email documents at our shop in Nabapally, Barasat.
+wa_text: Hi Sriparna Infotech, I need help with a PDF document.
+scripts:
+  - /assets/js/tools/pdf-lock.js
+faqs:
+  - q: Can this tool open a PDF if I don't know the password?
+    a: No. You need to type the password once, the same one you use to open the file. The tool then saves a copy without it. It does not guess or break passwords, so it can only be used on files you are allowed to open.
+  - q: What is the password of my bank statement or e-Aadhaar PDF?
+    a: Each sender says it in the email or on the website. e-Aadhaar uses the first four letters of your name in capitals followed by your year of birth, for example SUBH1998. Many banks use your date of birth (DDMMYYYY) or part of your name with the last digits of your account or phone number.
+  - q: My PDF opens without a password but I cannot print or copy from it. Can this help?
+    a: Yes. Such files only have a permissions password. The tool detects this and removes the restrictions without asking for any password.
+  - q: Is my file uploaded anywhere?
+    a: No. The PDF is unlocked inside your own browser using qpdf, an open-source PDF engine. Nothing leaves your phone or computer.
+---
+
+<div class="t-split" id="plTool" data-mode="unlock">
+    <div class="t-panel">
+        <label class="t-drop" id="plDrop">
+            <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+            <strong>Choose a locked PDF</strong>
+            <span>or drop it here</span>
+            <input type="file" accept="application/pdf,.pdf">
+        </label>
+        <p class="t-note" id="plFile"></p>
+        <div id="plState"></div>
+        <div class="t-grid">
+            <div class="t-field span-all" id="plPassW"><label for="plPass">PDF password</label><input class="f-input" type="password" id="plPass" data-pw autocomplete="off" spellcheck="false" placeholder="The password you use to open it"><small>Passwords are case-sensitive.</small></div>
+            <label class="t-check span-all"><input type="checkbox" id="plShow"> Show password</label>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="plGo" disabled><i class="fa-solid fa-unlock" aria-hidden="true"></i> Remove password</button></div>
+        <p class="t-note" id="plMsg" aria-live="polite"></p>
+        <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Your file and password stay on this device.</p>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Result</h2>
+        <div id="plOut"><p class="t-note">Your unlocked PDF will appear here.</p></div>
+        <h3>Common passwords</h3>
+        <ul class="t-list">
+            <li><b>e-Aadhaar:</b> first 4 letters of name in CAPITALS + birth year, e.g. RAHU1995</li>
+            <li><b>Bank statements:</b> often date of birth as DDMMYYYY, or name letters + digits. Check the email.</li>
+            <li><b>Salary slips / Form 16:</b> usually PAN in capitals or employee ID</li>
+        </ul>
+    </div>
+</div>

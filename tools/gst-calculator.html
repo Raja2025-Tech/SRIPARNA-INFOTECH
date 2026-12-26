@@ -1,0 +1,124 @@
+---
+layout: tool
+slug: gst-calculator
+title: GST Calculator & Free GST Bill / Quotation Maker | Sriparna Infotech
+description: Free GST calculator with the current 5%, 18% and 40% slabs, plus a GST bill and quotation maker with HSN, CGST/SGST/IGST split, amount in words and print or PDF.
+eyebrow: GST Calculator
+h1: GST Calculator & Bill Maker
+subtitle: Add or remove GST in one tap, or make a proper GST bill, estimate or quotation with HSN codes, tax split and amount in words — print it or save as PDF.
+bn: GST হিসাব, আর দোকানের জন্য GST বিল / কোটেশন বানিয়ে প্রিন্ট বা PDF করুন।
+cta_title: Buying a computer or CCTV for your business?
+cta_text: We supply and install computers, printers and CCTV for shops and offices in Barasat, with proper bills. Call or WhatsApp us.
+wa_text: Hi Sriparna Infotech, I want a quote with GST bill for my business.
+scripts:
+  - /assets/js/tools/gst.js
+  - /assets/js/tools/gst-bill.js
+faqs:
+  - q: What are the current GST rates?
+    a: From 22 September 2025 most goods and services fall in two main slabs, 5% and 18%, with 40% for luxury and sin goods. Special rates such as 0%, 0.25% and 3% still apply to some items. The older 12% and 28% slabs are kept in the calculator for checking earlier bills.
+  - q: How do I remove GST from a total price?
+    a: Choose "Remove GST" and enter the price that already includes GST. The tool divides by (1 + rate), so for 18% GST a ₹1,180 total gives a ₹1,000 base price and ₹180 tax.
+  - q: Can I make a GST invoice or quotation here?
+    a: Yes. Open the "Bill / Quotation" tab, add your business and customer details and the items with HSN code, quantity, rate and GST %. It works out CGST/SGST or IGST per rate, the total in words, and prints or saves as PDF. Your details are remembered on this device only.
+  - q: When do I charge CGST and SGST, and when IGST?
+    a: For a sale within the same state, the tax is split equally into CGST and SGST. For a sale to another state, the full amount is charged as IGST.
+---
+
+<div class="t-tabs" role="tablist" aria-label="GST tool">
+    <button type="button" class="t-tab" role="tab" id="tab-calc" aria-controls="pan-calc" aria-selected="true">Quick calculator</button>
+    <button type="button" class="t-tab" role="tab" id="tab-bill" aria-controls="pan-bill" aria-selected="false" tabindex="-1">Bill / Quotation maker</button>
+</div>
+<div id="pan-calc" role="tabpanel" aria-labelledby="tab-calc">
+<form id="gstForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field span-all">
+                <span class="t-label" id="lbl-mode">What do you want to do?</span>
+                <div class="t-seg" role="radiogroup" aria-labelledby="lbl-mode">
+                    <input type="radio" name="mode" id="m-add" value="add" checked><label for="m-add">Add GST</label>
+                    <input type="radio" name="mode" id="m-rm" value="remove"><label for="m-rm">Remove GST</label>
+                </div>
+            </div>
+            <div class="t-field span-all">
+                <label for="amt" id="amtLbl">Price before GST (₹)</label>
+                <input class="f-input" type="number" id="amt" name="amt" value="10000" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="t-field span-all">
+                <span class="t-label" id="lbl-rate">GST rate</span>
+                <div class="t-seg" role="radiogroup" aria-labelledby="lbl-rate">
+                    <input type="radio" name="rate" id="r0" value="0"><label for="r0">0%</label>
+                    <input type="radio" name="rate" id="r025" value="0.25"><label for="r025">0.25%</label>
+                    <input type="radio" name="rate" id="r3" value="3"><label for="r3">3%</label>
+                    <input type="radio" name="rate" id="r5" value="5"><label for="r5">5%</label>
+                    <input type="radio" name="rate" id="r18" value="18" checked><label for="r18">18%</label>
+                    <input type="radio" name="rate" id="r40" value="40"><label for="r40">40%</label>
+                    <input type="radio" name="rate" id="r12" value="12"><label for="r12">12% (old)</label>
+                    <input type="radio" name="rate" id="r28" value="28"><label for="r28">28% (old)</label>
+                </div>
+            </div>
+            <div class="t-field">
+                <label for="custom">Or any other rate (%)</label>
+                <input class="f-input" type="number" id="custom" name="custom" min="0" max="100" step="0.01" inputmode="decimal" placeholder="e.g. 7.5">
+            </div>
+            <div class="t-field">
+                <label for="supply">Type of sale</label>
+                <select class="f-select" id="supply" name="supply"><option value="intra">Within West Bengal (CGST + SGST)</option><option value="inter">To another state (IGST)</option></select>
+            </div>
+            <div class="t-field">
+                <label for="qty">Quantity</label>
+                <input class="f-input" type="number" id="qty" name="qty" value="1" min="1" inputmode="numeric">
+            </div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Bill breakdown</h2>
+        <div id="gstOut"></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="gstCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy breakdown</button><button type="button" class="t-btn" data-share="gstForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button></div>
+    </div>
+</form>
+</div>
+
+<div id="pan-bill" role="tabpanel" aria-labelledby="tab-bill" hidden>
+<form id="billForm" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <div class="t-grid three">
+            <div class="t-field"><label for="bType">Document</label><select class="f-select" id="bType" name="bType"><option>Quotation</option><option>Tax Invoice</option><option>Estimate</option><option>Proforma Invoice</option><option>Bill of Supply</option></select></div>
+            <div class="t-field"><label for="bNo">Number</label><input class="f-input" id="bNo" name="bNo" value="Q-001"></div>
+            <div class="t-field"><label for="bDate">Date</label><input class="f-input" type="date" id="bDate" name="bDate"></div>
+        </div>
+        <div class="t-grid t-gap">
+            <div class="t-field span-all"><h3>From (your business)</h3></div>
+            <div class="t-field"><label for="sName">Business name</label><input class="f-input" id="sName" name="sName"></div>
+            <div class="t-field"><label for="sGst">GSTIN (optional)</label><input class="f-input" id="sGst" name="sGst" maxlength="15" autocapitalize="characters"></div>
+            <div class="t-field"><label for="sAddr">Address</label><textarea class="f-textarea" id="sAddr" name="sAddr" rows="2"></textarea></div>
+            <div class="t-field"><label for="sPhone">Phone / email</label><input class="f-input" id="sPhone" name="sPhone"></div>
+            <div class="t-field span-all"><h3>To (customer)</h3></div>
+            <div class="t-field"><label for="cName">Customer name</label><input class="f-input" id="cName" name="cName"></div>
+            <div class="t-field"><label for="cGst">Customer GSTIN (optional)</label><input class="f-input" id="cGst" name="cGst" maxlength="15" autocapitalize="characters"></div>
+            <div class="t-field"><label for="cAddr">Address</label><textarea class="f-textarea" id="cAddr" name="cAddr" rows="2"></textarea></div>
+            <div class="t-field"><label for="bSupply">Place of supply</label><select class="f-select" id="bSupply" name="bSupply"><option value="intra">Same state (CGST + SGST)</option><option value="inter">Other state (IGST)</option></select></div>
+        </div>
+        <h3>Items</h3>
+        <div class="t-table-wrap"><table class="t-table t-items" id="bItems">
+            <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate (₹, before GST)</th><th class="num">GST %</th><th class="num">Amount</th><th><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody></tbody>
+        </table></div>
+        <div class="t-actions"><button type="button" class="t-btn small" id="bAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add item</button></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="bDisc">Discount on total (₹)</label><input class="f-input" type="number" id="bDisc" name="bDisc" value="0" min="0" inputmode="decimal"></div>
+            <label class="t-check"><input type="checkbox" id="bRound" name="bRound" checked> Round off total to nearest rupee</label>
+            <div class="t-field span-all"><label for="bNotes">Notes / terms</label><textarea class="f-textarea" id="bNotes" name="bNotes" rows="2" placeholder="e.g. Valid for 15 days. Warranty as per manufacturer."></textarea></div>
+        </div>
+    </div>
+    <div class="t-panel" aria-live="polite">
+        <h2>Summary</h2>
+        <div id="bOut"></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="bPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save PDF</button>
+            <button type="button" class="t-btn" data-share="billForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share link</button>
+            <button type="button" class="t-btn" id="bNew"><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i> New bill</button>
+        </div>
+        <p class="t-note">Your business details stay saved on this device for next time. Check that GST rates and HSN codes are right for your goods before issuing a bill.</p>
+    </div>
+</form>
+</div>

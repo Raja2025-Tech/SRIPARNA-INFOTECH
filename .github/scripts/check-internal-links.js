@@ -18,16 +18,21 @@ function listHtmlFiles(dir) {
     .map((f) => path.join(dir, f));
 }
 
+// Pages live at the root and, for the Digital Tools, in tools/ (served as
+// /tools/<slug>). Shared markup lives in _includes/ and _layouts/.
+const PAGE_DIRS = ["", "tools"];
 const files = [
-  ...listHtmlFiles(ROOT),
+  ...PAGE_DIRS.flatMap((d) => listHtmlFiles(path.join(ROOT, d))),
   ...listHtmlFiles(path.join(ROOT, "_includes")),
+  ...listHtmlFiles(path.join(ROOT, "_layouts")),
 ];
 
 const existingPages = new Set(
-  fs
-    .readdirSync(ROOT)
-    .filter((f) => f.endsWith(".html"))
-    .map((f) => f.replace(/\.html$/, ""))
+  PAGE_DIRS.flatMap((d) =>
+    listHtmlFiles(path.join(ROOT, d)).map((f) =>
+      path.relative(ROOT, f).split(path.sep).join("/").replace(/\.html$/, "")
+    )
+  )
 );
 
 const hrefRe = /href="(\/[^"#]*)(#[^"]*)?"/g;
@@ -43,6 +48,9 @@ for (const file of files) {
     const rawPath = match[1].split("?")[0];
     const rel = rawPath.replace(/^\//, "");
     const slug = rel.replace(/\.html$/, "");
+    // Liquid-built links (e.g. /tools/{{ t.slug }}) are checked below
+    // against _data/tools.yml instead.
+    if (rawPath.includes("{{")) continue;
     checked++;
     if (slug === "") continue; // homepage
 
@@ -63,6 +71,18 @@ for (const file of files) {
       console.error(
         `Broken internal link: href="${rawPath}${match[2] || ""}" in ${path.relative(ROOT, file)}`
       );
+    }
+  }
+}
+
+// Every Digital Tools catalogue entry must have its page.
+const toolsYml = path.join(ROOT, "_data", "tools.yml");
+if (fs.existsSync(toolsYml)) {
+  for (const m of fs.readFileSync(toolsYml, "utf8").matchAll(/^- slug:\s*([a-z0-9-]+)\s*$/gm)) {
+    checked++;
+    if (!existingPages.has("tools/" + m[1])) {
+      broken++;
+      console.error(`Missing tool page: tools/${m[1]}.html (listed in _data/tools.yml)`);
     }
   }
 }

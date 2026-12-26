@@ -1,0 +1,151 @@
+---
+title: 56 Free Digital Tools – PDF, Photo, CCTV, GST, Wishes & More | Sriparna Infotech
+description: 56 free online tools from Sriparna Infotech, Barasat — PDF unlock and convert, passport photo with background change, CCTV planner, GST bill, greeting cards in Bengali and Hindi, device tests and more.
+last_modified_at: 2026-12-26
+---
+
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+    <link rel="stylesheet" href="/assets/css/tools.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <link rel="canonical" href="https://sriparnainfotech.com/digital-tools">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sriparnainfotech.com/digital-tools">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description" content="{{ page.description }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "CollectionPage",
+      "@id": "https://sriparnainfotech.com/digital-tools#page",
+      "url": "https://sriparnainfotech.com/digital-tools",
+      "name": "Free Digital Tools",
+      "description": {{ page.description | jsonify }},
+      "isPartOf": {"@id": "https://sriparnainfotech.com/#website"},
+      "publisher": {"@id": "https://sriparnainfotech.com/#business"},
+      "inLanguage": "en-IN",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ site.data.tools | size }},
+        "itemListElement": [{% for t in site.data.tools %}
+          {"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ t.name | jsonify }}, "url": "https://sriparnainfotech.com/tools/{{ t.slug }}"}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Digital Tools", "item": "https://sriparnainfotech.com/digital-tools"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sriparnainfotech.com/digital-tools#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "Are these tools free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tool on this page is free to use, with no sign-up and no limit on how often you use it."}},
+        {"@type": "Question", "name": "Are my photos and documents uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tools run inside your own browser, so photos, signatures and PDFs are processed on your phone or computer and are never sent to us or to anyone else."}},
+        {"@type": "Question", "name": "Do the tools work on a mobile phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All tools are built for phones first and also work on tablets and computers, in Chrome, Safari, Edge and Firefox."}},
+        {"@type": "Question", "name": "Can I get help if a tool says I need a repair or installation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sriparna Infotech in Barasat services computers, laptops, CCTV, printers and mobiles. Call +91 70038 72122 or message us on WhatsApp, every day from 8 AM to 10 PM."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="tool-page">
+
+{% include ambient.html %}
+
+{% include site-nav.html %}
+
+<main id="main-content">
+
+    <section class="page-hero tool-hero">
+        <div class="container">
+            <p class="eyebrow">Free Digital Tools</p>
+            <h1>Digital Tools That Solve Real Problems</h1>
+            <p class="subtitle">56 free tools for PDFs, photos, forms, shop accounts, CCTV and computers, device tests and festival wishes — built in Barasat, working right on your phone.</p>
+            <p class="t-bn" lang="bn">সব টুল ফ্রি, ফোনেই চলে। আপনার ছবি বা ফাইল কোথাও আপলোড হয় না।</p>
+            <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> No sign-up · No upload · No watermark</p>
+            <div class="t-hubsearch"><label for="hubQ" class="sr-only">Search tools</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="f-input" id="hubQ" type="search" placeholder="Search 56 tools — e.g. passport photo, unlock PDF, CCTV, wishes" autocomplete="off"></div>
+            <p class="t-note" id="hubNone" hidden>No tool matches. Try another word, or call us — we may still be able to help.</p>
+        </div>
+    </section>
+
+    <section class="section tool-section hub-top">
+        <div class="container">
+            <nav class="t-catnav" aria-label="Tool categories">
+                {%- for c in site.data.tool_cats -%}
+                {%- assign n = site.data.tools | where: "cat", c.key | size %}
+                <a href="#{{ c.key }}" class="t-catchip"><i class="fa-solid fa-{{ c.icon }}" aria-hidden="true"></i> {{ c.name }} <span>{{ n }}</span></a>
+                {%- endfor %}
+            </nav>
+            <p class="t-center t-note"><span class="t-unique"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span> marks tools built from our customers' real problems that you won't find on other tool sites.</p>
+        </div>
+    </section>
+
+    {%- for c in site.data.tool_cats %}
+    <section class="section hub-cat{% cycle '', ' section-alt' %}" id="{{ c.key }}" aria-labelledby="h-{{ c.key }}">
+        <div class="container">
+            <div class="tools-group-head">
+                <h2 id="h-{{ c.key }}" class="section-title hub-h"><i class="fa-solid fa-{{ c.icon }}" aria-hidden="true"></i> {{ c.name }}</h2>
+            </div>
+            <div class="tools-grid">
+                {%- for t in site.data.tools -%}{%- if t.cat == c.key %}
+                <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase | escape }} {{ t.keys | downcase | escape }} {{ t.bn | escape }} {{ c.name | downcase | escape }}">
+                    {% if t.group == "solver" %}<span class="t-unique t-onlyhere"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span>{% else %}<span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>{% endif %}
+                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
+                    <span class="tool-card-name">{{ t.name }}</span>
+                    <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
+                    <span class="c-desc">{{ t.desc }}</span>
+                    <span class="t-open">Open tool <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                {%- endif -%}{%- endfor %}
+            </div>
+        </div>
+    </section>
+    {%- endfor %}
+
+    {% include tool-cta.html title="A tool can only go so far" text="When a tool says your device needs a technician, our team in Barasat can help. Computers, laptops, CCTV, printers and mobiles — open every day, 8 AM to 10 PM." %}
+
+    <section class="section" aria-labelledby="faq-heading">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item"><summary class="faq-q">Are these tools free?</summary><div class="faq-a">Yes. Every tool on this page is free to use, with no sign-up and no limit on how often you use it.</div></details>
+                <details class="faq-item"><summary class="faq-q">Are my photos and documents uploaded anywhere?</summary><div class="faq-a">No. The tools run inside your own browser, so photos, signatures and PDFs are processed on your phone or computer and are never sent to us or to anyone else.</div></details>
+                <details class="faq-item"><summary class="faq-q">Do the tools work on a mobile phone?</summary><div class="faq-a">Yes. All tools are built for phones first and also work on tablets and computers, in Chrome, Safari, Edge and Firefox.</div></details>
+                <details class="faq-item"><summary class="faq-q">Can I get help if a tool says I need a repair or installation?</summary><div class="faq-a">Yes. Sriparna Infotech in Barasat services computers, laptops, CCTV, printers and mobiles. Call +91 70038 72122 or message us on WhatsApp, every day from 8 AM to 10 PM.</div></details>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% include site-footer.html %}
+
+<script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+<script src="/assets/js/tools/hub.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+</body>
+</html>

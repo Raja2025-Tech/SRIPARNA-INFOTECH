@@ -1,0 +1,54 @@
+---
+layout: tool
+slug: pdf-protect
+title: Protect PDF with Password – AES-256 Lock, Block Printing & Copying | Sriparna Infotech
+description: 'Add a password to a PDF with strong AES-256 encryption and choose whether printing, copying and editing are allowed. Free, private, works in your browser.'
+eyebrow: Protect PDF
+h1: Lock a PDF with a Password
+subtitle: Send quotations, ID copies and bills safely. Add a password to open the file, and stop others from printing, copying or editing it.
+bn: PDF-এ পাসওয়ার্ড দিন — প্রিন্ট বা কপি বন্ধ করার বিকল্প সহ।
+cta_title: Sending documents for your business?
+cta_text: We set up printers, scanners and secure email for shops and offices in Barasat.
+wa_text: Hi Sriparna Infotech, I need help with documents and printing for my shop.
+scripts:
+  - /assets/js/tools/pdf-lock.js
+faqs:
+  - q: How strong is the protection?
+    a: The file is encrypted with AES-256, the strongest standard PDF encryption. Without the password the content cannot be read. Use a password of at least 8 characters that is not easy to guess.
+  - q: What is the difference between the open password and the permissions password?
+    a: The open password is needed to view the file at all. The permissions password controls printing, copying and editing. If you set only permissions, anyone can read the file but most PDF readers will block the actions you turned off.
+  - q: Can I remove the password later?
+    a: Yes, with our PDF Password Remover, as long as you know the password. If you forget it, nobody can open the file, so note it somewhere safe.
+  - q: Is the file uploaded?
+    a: No. Encryption is done in your browser with qpdf, an open-source PDF engine.
+---
+
+<div class="t-split" id="plTool" data-mode="protect">
+    <div class="t-panel">
+        <label class="t-drop" id="plDrop">
+            <i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            <strong>Choose a PDF</strong>
+            <span>or drop it here</span>
+            <input type="file" accept="application/pdf,.pdf">
+        </label>
+        <p class="t-note" id="plFile"></p>
+        <div class="t-grid">
+            <div class="t-field"><label for="plUser">Password to open</label><input class="f-input" type="password" id="plUser" data-pw autocomplete="new-password" spellcheck="false"></div>
+            <div class="t-field"><label for="plUser2">Type it again</label><input class="f-input" type="password" id="plUser2" data-pw autocomplete="new-password" spellcheck="false"></div>
+            <div class="t-field span-all"><label for="plOwner">Permissions password (optional)</label><input class="f-input" type="password" id="plOwner" data-pw autocomplete="new-password" spellcheck="false"><small>Needed to change the permissions below. Leave empty to set one at random.</small></div>
+            <label class="t-check span-all"><input type="checkbox" id="plShow"> Show passwords</label>
+            <span class="t-label span-all">Allow others to</span>
+            <label class="t-check"><input type="checkbox" id="plPrint" checked> Print</label>
+            <label class="t-check"><input type="checkbox" id="plCopy" checked> Copy text</label>
+            <label class="t-check"><input type="checkbox" id="plEdit"> Edit</label>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="plGo" disabled><i class="fa-solid fa-lock" aria-hidden="true"></i> Protect PDF</button></div>
+        <p class="t-note" id="plMsg" aria-live="polite"></p>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Result</h2>
+        <div id="plOut"><p class="t-note">Your protected PDF will appear here.</p></div>
+        <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> AES-256 encryption, done on your device.</p>
+        <p class="t-warn">If you forget the open password, nobody can recover the file. Note it somewhere safe.</p>
+    </div>
+</div>

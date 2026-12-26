@@ -1,0 +1,30 @@
+---
+layout: tool
+slug: keyboard-test
+title: Keyboard Tester Online – Check Every Key, Stuck Keys, Laptop Keyboard Test | Sriparna Infotech
+description: 'Press every key to see which ones work on a laptop or desktop keyboard. Full layout with function keys, numpad and arrows, key code details, key-repeat count and stuck-key warning.'
+eyebrow: Keyboard Tester
+h1: Keyboard Tester
+subtitle: Press each key once. Working keys turn green, so you can spot a dead key before buying a second-hand laptop or after a tea spill.
+bn: প্রতিটা কী টিপুন — কোনটা কাজ করছে না, কোনটা আটকে আছে দেখুন।
+cta_title: Some keys not working?
+cta_text: We replace laptop keyboards and repair desktop keyboards at our Barasat shop, usually the same day.
+wa_text: Hi Sriparna Infotech, some keys on my keyboard are not working.
+scripts:
+  - /assets/js/tools/keyboard-test.js
+faqs:
+  - q: Some keys like Fn, Windows or Print Screen do not light up. Are they broken?
+    a: Not always. The Fn key is handled by the laptop itself and is never seen by a website, and Windows, Print Screen or media keys may be caught by the system. Test them in their normal use too.
+  - q: What does the stuck key warning mean?
+    a: If a key keeps sending a signal for more than two seconds while you are not pressing it, it may be physically stuck or shorted, often after a liquid spill.
+  - q: The wrong letter appears when I press a key. Why?
+    a: The keyboard layout or language in Windows may be wrong (for example UK instead of US), or the keyboard matrix is damaged. The code shown helps us diagnose it.
+---
+
+<div class="t-panel">
+    <div class="t-stats"><div class="t-stat hl"><b id="kbCount">0</b><span>tested</span></div><div class="t-stat"><b id="kbRep">0</b><span>auto-repeats while holding</span></div></div>
+    <p class="t-note" id="kbLast" aria-live="polite">Press any key.</p>
+    <p class="t-warn-inline" id="kbWarn" aria-live="assertive"></p>
+    <div class="kb-board" id="kbBoard" aria-label="Keyboard map; keys turn green when they work"></div>
+    <div class="t-actions"><button type="button" class="t-btn" id="kbReset"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Start again</button></div>
+</div>

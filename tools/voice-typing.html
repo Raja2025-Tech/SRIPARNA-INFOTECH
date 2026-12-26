@@ -1,0 +1,43 @@
+---
+layout: tool
+slug: voice-typing
+title: Bengali Voice Typing & Hindi Voice Typing Online – Speech to Text, Read Aloud | Sriparna Infotech
+description: 'Speak to type in Bengali, Hindi, English and other Indian languages, with spoken punctuation. Copy, save or send on WhatsApp, and have any text read aloud. Free, works in Chrome, Edge and Safari.'
+eyebrow: Voice Typing
+h1: Voice Typing and Read Aloud
+subtitle: Typing Bengali or Hindi is slow on a keyboard. Speak instead, fix a few words, and send — or paste any text and have it read aloud.
+bn: বলুন, লেখা হয়ে যাবে — বাংলা, হিন্দি, ইংরেজিতে। লেখা পড়ে শোনানোও যায়।
+cta_title: Need a letter or document typed?
+cta_text: We type and print documents in English, Bengali and Hindi at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need a document typed.
+scripts:
+  - /assets/js/tools/voice-typing.js
+faqs:
+  - q: How do I add punctuation?
+    a: Say "comma", "full stop", "question mark" or "new line" in English, or "কমা", "দাঁড়ি", "নতুন লাইন" in Bengali, and "अल्पविराम", "पूर्ण विराम", "नई लाइन" in Hindi.
+  - q: Is my voice recorded?
+    a: The browser's own speech service (Google in Chrome, Apple in Safari) turns speech into text, so the internet is needed. This site does not record or store your voice; the text stays in your browser.
+  - q: Read aloud has no Bengali voice. What can I do?
+    a: Install the Bengali voice in your phone's text-to-speech settings (Google Speech Services on Android), or use Chrome on a computer, which includes more voices.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field"><label for="vtLang">Language</label><select class="f-select" id="vtLang"><option value="bn-IN">বাংলা (India)</option><option value="bn-BD">বাংলা (Bangladesh)</option><option value="hi-IN">हिन्दी</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="ur-IN">اردو</option><option value="or-IN">ଓଡ଼ିଆ</option><option value="as-IN">অসমীয়া</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option></select></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="vtMic"><i class="fa-solid fa-microphone" aria-hidden="true"></i> Start speaking</button></div>
+        </div>
+        <p class="t-note" id="vtMsg" aria-live="polite"></p>
+        <label class="sr-only" for="vtText">Text</label>
+        <textarea class="f-input" id="vtText" rows="12" placeholder="Your words appear here. You can also type or paste."></textarea>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="vtCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button><button type="button" class="t-btn" id="vtWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</button><button type="button" class="t-btn" id="vtSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Save</button><button type="button" class="t-btn" id="vtClear">Clear</button></div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Read aloud</h2>
+        <div class="t-grid">
+            <div class="t-field span-all"><label for="vtVoice">Voice</label><select class="f-select" id="vtVoice"></select><small id="vtNoVoice" hidden>No voice for this language on this device; the default voice will be used.</small></div>
+            <div class="t-field"><label for="vtRate">Speed</label><input type="range" class="t-range" id="vtRate" min="0.5" max="1.6" step="0.1" value="0.9"></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="vtSpeak"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Read aloud</button><button type="button" class="t-btn" id="vtStop"><i class="fa-solid fa-stop" aria-hidden="true"></i> Stop</button></div>
+    </div>
+</div>

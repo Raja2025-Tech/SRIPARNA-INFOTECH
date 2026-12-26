@@ -1,0 +1,35 @@
+---
+layout: tool
+slug: cctv-lens-calculator
+title: CCTV Lens Calculator – Will Faces Be Clear? Viewing Angle, Pixels per Metre, DORI | Sriparna Infotech
+description: 'Check if a CCTV camera will show faces and number plates clearly at a given distance. Viewing angle, width covered and pixels per metre for 2 MP to 8 MP and any lens, with DORI distances and the lens you need.'
+eyebrow: CCTV Lens Calculator
+h1: Will the Camera Show Faces Clearly?
+subtitle: The most common CCTV complaint is "I can see someone but not their face". Check it before you buy — pick the camera, the lens and how far away people will be.
+bn: কত দূর থেকে মুখ চেনা যাবে — ক্যামেরা ও লেন্স বেছে আগেই দেখে নিন।
+cta_title: Want cameras that show faces clearly?
+cta_text: We plan the right lens for each spot and install CCTV across Barasat and North Kolkata.
+wa_text: Hi Sriparna Infotech, I want a CCTV camera that shows faces clearly.
+scripts:
+  - /assets/js/tools/cctv-lens.js
+faqs:
+  - q: Why can't I see faces on my CCTV even though it is 5 MP?
+    a: Megapixels are spread over the whole view. A wide 2.8 mm lens covers a large area, so a person 10 metres away is only a few pixels wide. For faces you need about 250 pixels per metre at the spot where people stand, which usually means a narrower lens or placing the camera closer.
+  - q: What do Identify, Recognise, Observe and Detect mean?
+    a: These are the international DORI levels for CCTV. Identify (250 px/m) is clear enough to tell who someone is, Recognise (125) is enough to recognise a person you know, Observe (62.5) shows clothing and actions, and Detect (25) only shows that someone is there.
+  - q: 2.8 mm or 3.6 mm lens?
+    a: 2.8 mm sees wider but less detail; use it for small rooms and covering a whole shop floor. 3.6 mm and 6 mm see narrower but sharper; use them for gates, doors, counters and corridors where faces matter.
+---
+
+<form id="clForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="clMp">Camera resolution</label><select class="f-select" id="clMp" name="mp"><option value="2">2 MP (1080p)</option><option value="3">3 MP</option><option value="4">4 MP</option><option value="5" selected>5 MP</option><option value="6">6 MP</option><option value="8">8 MP (4K)</option></select></div>
+        <div class="t-field"><label for="clLens">Lens (mm)</label><input class="f-input" id="clLens" name="lens" value="3.6" list="clLensL" inputmode="decimal"><datalist id="clLensL"><option value="2.8"><option value="3.6"><option value="4"><option value="6"><option value="8"><option value="12"></datalist><small>Printed on the camera or box, e.g. 2.8 mm, 3.6 mm</small></div>
+        <div class="t-field"><label for="clDist">Distance to people (m)</label><input class="f-input" id="clDist" name="dist" value="6" inputmode="decimal"></div>
+        <div class="t-field"><label for="clSensor">Sensor size</label><select class="f-select" id="clSensor" name="sensor"><option value="1/2.7">1/2.7 inch (common)</option><option value="1/2.8">1/2.8 inch</option><option value="1/2.9">1/2.9 inch</option><option value="1/3">1/3 inch</option><option value="1/1.8">1/1.8 inch (premium)</option></select></div>
+    </div>
+    <div class="t-chart t-gap" id="clDia"></div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Result</h2><div id="clOut"></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="clWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask us for the right camera</button><button type="button" class="t-btn" data-share="clForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button></div>
+        <p class="t-note">Figures are for daylight. At night with infrared, detail drops; plan for one level less.</p></div>
+</form>

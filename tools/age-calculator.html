@@ -1,0 +1,70 @@
+---
+layout: tool
+slug: age-calculator
+title: Age Calculator & Date Calculator – Age on Cut-off Date | Sriparna Infotech
+description: 'Free age calculator for exam and job forms: exact age on the cut-off date with age-limit check, plus days between two dates and add or subtract days, with working days.'
+eyebrow: Age Calculator
+h1: Age Calculator for Forms & Exams
+subtitle: Exam and job notices ask for your age "as on" a fixed date. Enter your date of birth and that date to get your exact age and check the age limit.
+bn: নোটিসের নির্দিষ্ট তারিখে আপনার বয়স কত — বছর, মাস, দিন সহ।
+cta_title: Filling an online form?
+cta_text: We help with scanning, photo and signature sizing and uploading at our shop in Nabapally, Barasat.
+wa_text: Hi Sriparna Infotech, I need help filling an online form.
+scripts:
+  - /assets/js/tools/age.js
+faqs:
+  - q: How do I calculate age as on a cut-off date?
+    a: Enter your date of birth and set "Age as on" to the date given in the notice, for example 1 January or 1 August of the exam year. The tool shows your exact age in years, months and days on that date.
+  - q: The notice says age 18 to 32 as on 1 August. Am I eligible?
+    a: Enter the minimum and maximum age. You are within the limit if your age on that date is at least the minimum and has not gone above the maximum. Some notices also give birth-date ranges and category relaxations, which always take priority.
+  - q: How do I count the days between two dates?
+    a: Open "Days between dates" and pick both dates. You get the total days, weeks, months and the number of working days (Monday to Saturday and Monday to Friday). Tick "count both days" if both the start and end day should be included, as in leave applications.
+  - q: Is my date of birth stored?
+    a: Only on your own device, so the form is filled next time. Nothing is sent anywhere.
+---
+
+<div class="t-tabs" role="tablist" aria-label="Date tool">
+    <button type="button" class="t-tab" role="tab" id="tab-age" aria-controls="pan-age" aria-selected="true">Age on a date</button>
+    <button type="button" class="t-tab" role="tab" id="tab-diff" aria-controls="pan-diff" aria-selected="false" tabindex="-1">Days between dates</button>
+    <button type="button" class="t-tab" role="tab" id="tab-add" aria-controls="pan-add" aria-selected="false" tabindex="-1">Add / subtract days</button>
+</div>
+<div id="pan-age" role="tabpanel" aria-labelledby="tab-age">
+<form id="ageForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field"><label for="dob">Date of birth</label><input class="f-input" type="date" id="dob" name="dob" value="2000-01-01"></div>
+            <div class="t-field"><label for="on">Age as on</label><input class="f-input" type="date" id="on" name="on" data-no-persist></div>
+            <div class="t-field"><label for="minA">Minimum age (optional)</label><input class="f-input" type="number" id="minA" name="minA" min="0" max="100" inputmode="numeric" placeholder="e.g. 18"></div>
+            <div class="t-field"><label for="maxA">Maximum age (optional)</label><input class="f-input" type="number" id="maxA" name="maxA" min="0" max="100" inputmode="numeric" placeholder="e.g. 32"></div>
+            <div class="t-field"><label for="relax">Age relaxation (years)</label><select class="f-select" id="relax" name="relax"><option value="0">None (General)</option><option value="3">3 years (often OBC)</option><option value="5">5 years (often SC/ST)</option><option value="10">10 years (often PwBD)</option><option value="custom">Other…</option></select><small>Use the relaxation your notice gives for your category</small></div>
+            <div class="t-field" id="relaxCW" hidden><label for="relaxC">Relaxation (years)</label><input class="f-input" type="number" id="relaxC" name="relaxC" min="0" max="25" value="0" inputmode="numeric"></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Result</h2><div id="ageOut"></div>
+        <div class="t-actions"><button type="button" class="t-btn" data-share="ageForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button></div></div>
+</form>
+</div>
+<div id="pan-diff" role="tabpanel" aria-labelledby="tab-diff" hidden>
+<form id="diffForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="d1">From</label><input class="f-input" type="date" id="d1" name="d1"></div>
+        <div class="t-field"><label for="d2">To</label><input class="f-input" type="date" id="d2" name="d2"></div>
+        <label class="t-check span-all"><input type="checkbox" id="incl" name="incl"> Count both start and end day</label>
+    </div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Difference</h2><div id="diffOut"></div></div>
+</form>
+</div>
+<div id="pan-add" role="tabpanel" aria-labelledby="tab-add" hidden>
+<form id="addForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="a0">Start date</label><input class="f-input" type="date" id="a0" name="a0"></div>
+        <div class="t-field"><label for="aN">Days</label><input class="f-input" type="number" id="aN" name="aN" value="30" inputmode="numeric"><small>Use a minus sign to go back</small></div>
+        <div class="t-field span-all"><span class="t-label" id="lbl-aT">Count</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-aT">
+            <input type="radio" name="aT" id="aT1" value="all" checked><label for="aT1">All days</label>
+            <input type="radio" name="aT" id="aT2" value="nosun"><label for="aT2">Skip Sundays</label>
+            <input type="radio" name="aT" id="aT3" value="weekdays"><label for="aT3">Mon–Fri only</label>
+        </div></div>
+    </div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Result</h2><div id="addOut"></div></div>
+</form>
+</div>

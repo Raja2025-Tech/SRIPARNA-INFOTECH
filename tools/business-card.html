@@ -1,0 +1,46 @@
+---
+layout: tool
+slug: business-card
+title: Visiting Card Maker – Business Card with Logo & QR Code, Print 10 on A4 | Sriparna Infotech
+description: 'Design a visiting card with your logo, contact details and a QR code that saves your number or opens WhatsApp. Front and back, 3.5 × 2 inch at 300 DPI, print 10 cards on one A4 sheet. Free.'
+eyebrow: Visiting Card Maker
+h1: Visiting Card Maker with QR Code
+subtitle: Make a professional visiting card in minutes. Customers scan the QR code to save your number or message you on WhatsApp.
+bn: লোগো ও QR কোড সহ ভিজিটিং কার্ড — এক A4-এ ১০টা প্রিন্ট।
+cta_title: Want them printed on card paper?
+cta_text: We print visiting cards, letterheads and stickers on quality card paper at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I want visiting cards printed.
+scripts:
+  - /assets/js/tools/business-card.js
+faqs:
+  - q: What size is a visiting card?
+    a: The standard is 3.5 × 2 inches (89 × 51 mm). The tool makes it at 300 DPI, which is 1050 × 600 pixels, sharp enough for printing.
+  - q: What does the QR code do?
+    a: Choose Save contact to let people add you to their phone in one scan, WhatsApp to open a chat with you, or Website to open your site.
+  - q: How do I print at home?
+    a: Press Print 10 on A4, print on 250–300 GSM card paper at 100% size, then cut along the dashed lines. For the back, print the back sheet on the other side.
+---
+
+<form id="vcForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="vcName">Name</label><input class="f-input" id="vcName" name="name" value="Your Name"></div>
+        <div class="t-field"><label for="vcTitle">Designation</label><input class="f-input" id="vcTitle" name="title" value="Proprietor"></div>
+        <div class="t-field"><label for="vcOrg">Business name</label><input class="f-input" id="vcOrg" name="org" value="Your Business"></div>
+        <div class="t-field"><label for="vcTag">Tagline / services</label><input class="f-input" id="vcTag" name="tag" placeholder="Computer sales & service"></div>
+        <div class="t-field"><label for="vcPhone">Mobile</label><input class="f-input" id="vcPhone" name="phone" inputmode="tel"></div>
+        <div class="t-field"><label for="vcPhone2">Second phone</label><input class="f-input" id="vcPhone2" name="phone2" inputmode="tel"></div>
+        <div class="t-field"><label for="vcEmail">Email</label><input class="f-input" id="vcEmail" name="email" type="email"></div>
+        <div class="t-field"><label for="vcWeb">Website</label><input class="f-input" id="vcWeb" name="web"></div>
+        <div class="t-field span-all"><label for="vcAddr">Address</label><input class="f-input" id="vcAddr" name="addr"></div>
+        <div class="t-field"><label for="vcLogo">Logo</label><input class="f-input" type="file" id="vcLogo" accept="image/*" data-no-persist></div>
+        <div class="t-field"><label for="vcQr">QR code</label><select class="f-select" id="vcQr" name="qr"><option value="vcard">Save my contact</option><option value="wa">Chat on WhatsApp</option><option value="web">Open my website</option><option value="none">No QR code</option></select></div>
+        <div class="t-field"><label for="vcTheme">Colours</label><select class="f-select" id="vcTheme" name="theme"><option value="navy">Navy blue</option><option value="teal">Teal</option><option value="maroon">Maroon</option><option value="black">Black and gold</option><option value="white">White and blue</option></select></div>
+        <div class="t-field"><label for="vcLayout">Layout</label><select class="f-select" id="vcLayout" name="layout"><option value="band">Side band</option><option value="left">Left aligned</option><option value="center">Centred</option></select></div>
+    </div></div>
+    <div class="t-panel t-sticky">
+        <h2>Front</h2><div class="t-canvas-wrap"><canvas id="vcFront" aria-label="Card front preview"></canvas></div>
+        <h3>Back</h3><div class="t-canvas-wrap"><canvas id="vcBack" aria-label="Card back preview"></canvas></div>
+        <div class="t-grid t-gap"><div class="t-field"><label for="vcSheet">Print sheet of</label><select class="f-select" id="vcSheet" name="sheet"><option value="front">Front</option><option value="back">Back</option></select></div></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="vcPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print 10 on A4</button><button type="button" class="t-btn" id="vcPng"><i class="fa-solid fa-download" aria-hidden="true"></i> Download PNG</button></div>
+    </div>
+</form>

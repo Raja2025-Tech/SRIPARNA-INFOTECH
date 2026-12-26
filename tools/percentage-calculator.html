@@ -1,0 +1,32 @@
+---
+layout: tool
+slug: percentage-calculator
+title: Percentage Calculator – X% of Y, Percentage Change, Marks %, CGPA to Percentage | Sriparna Infotech
+description: 'Every percentage question in one place: X% of a number, what percent one number is of another, percentage increase or decrease, add or remove a percentage, marks percentage and CGPA to percentage.'
+eyebrow: Percentage Calculator
+h1: Percentage Calculator
+subtitle: Discounts, marks, price rises, commission — every everyday percentage sum, answered as you type.
+bn: শতকরা হিসাব — ছাড়, নম্বরের শতাংশ, দাম কত বাড়ল, CGPA থেকে শতাংশ।
+cta_title: Filling an admission or job form?
+cta_text: We help with online forms, marksheet scanning and uploads at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help with an online form.
+scripts:
+  - /assets/js/tools/percentage-calculator.js
+faqs:
+  - q: How do I find the original price before GST was added?
+    a: Use "Remove a percentage that was added". For a bill of ₹1,180 with 18% GST, the price before GST is ₹1,000, not ₹1,180 minus 18%.
+  - q: How do I convert CGPA to percentage?
+    a: CBSE uses CGPA × 9.5. Many universities use their own formula, which is usually printed on the back of the marksheet. Pick the closest option or check with your university.
+  - q: Why is a 50% rise followed by a 50% fall not back to the start?
+    a: Because the fall is taken from the bigger number. ₹100 up 50% is ₹150, and 50% off ₹150 is ₹75.
+---
+
+<div class="t-panel" id="pcBox">
+    <div class="pc-q"><span>What is</span><input class="f-input" id="a1" value="18" inputmode="decimal" aria-label="Percent"><span>% of</span><input class="f-input" id="a2" value="2500" inputmode="decimal" aria-label="Number"><output id="oa"></output></div>
+    <div class="pc-q"><input class="f-input" id="b1" value="450" inputmode="decimal" aria-label="Part"><span>is what % of</span><input class="f-input" id="b2" value="600" inputmode="decimal" aria-label="Whole"><output id="ob"></output></div>
+    <div class="pc-q"><span>From</span><input class="f-input" id="c1" value="800" inputmode="decimal" aria-label="Old value"><span>to</span><input class="f-input" id="c2" value="1000" inputmode="decimal" aria-label="New value"><output id="oc"></output></div>
+    <div class="pc-q"><input class="f-input" id="d1" value="1500" inputmode="decimal" aria-label="Value"><span>plus or minus</span><input class="f-input" id="d2" value="10" inputmode="decimal" aria-label="Percent"><span>%</span><output id="od"></output></div>
+    <div class="pc-q"><span>Remove</span><input class="f-input" id="e2" value="18" inputmode="decimal" aria-label="Percent added"><span>% that was added to</span><input class="f-input" id="e1" value="1180" inputmode="decimal" aria-label="Total"><output id="oe"></output></div>
+    <div class="pc-q"><span>Marks</span><input class="f-input" id="m1" value="412" inputmode="decimal" aria-label="Marks obtained"><span>out of</span><input class="f-input" id="m2" value="500" inputmode="decimal" aria-label="Total marks"><output id="om"></output></div>
+    <div class="pc-q"><span>CGPA</span><input class="f-input" id="g1" value="8.2" inputmode="decimal" aria-label="CGPA"><select class="f-select" id="g2" aria-label="Formula"><option value="cbse">CBSE (× 9.5)</option><option value="x10">Simple (× 10)</option><option value="wbut">MAKAUT / WBUT ((CGPA − 0.75) × 10)</option><option value="mu">7.1 × CGPA + 11</option></select><output id="og"></output></div>
+</div>

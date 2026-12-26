@@ -1,0 +1,66 @@
+---
+layout: tool
+slug: profit-calculator
+title: Profit Margin, Markup & Discount Calculator with GST – Shop Price Calculator | Sriparna Infotech
+description: 'Set the right selling price from cost and margin with GST and price rounding, see your real profit after a discount, find the break-even quantity, and convert markup to margin. Free for shops.'
+eyebrow: Profit & Margin
+h1: Profit, Margin and Discount Calculator
+subtitle: Set selling prices that really earn what you expect, check how much a discount costs you, and know how many pieces cover your shop's monthly costs.
+bn: কেনা দাম থেকে বিক্রির দাম, ছাড়ের পর আসল লাভ, ব্রেক-ইভেন — GST সহ।
+cta_title: Want billing and stock on a computer?
+cta_text: We set up billing PCs, printers and barcode scanners for shops in Barasat.
+wa_text: Hi Sriparna Infotech, I want a billing computer for my shop.
+scripts:
+  - /assets/js/tools/profit-calculator.js
+faqs:
+  - q: What is the difference between markup and margin?
+    a: Markup is profit as a percentage of cost; margin is profit as a percentage of selling price. If you buy at ₹100 and sell at ₹125, the markup is 25% but the margin is 20%. Many shopkeepers add 20% on cost and believe they earn a 20% margin, when it is really about 16.7%.
+  - q: How much does a 10% discount cost me?
+    a: More than 10% of your profit. If your margin is 20%, a 10% discount cuts your profit in half, so you need to sell about twice as many pieces to earn the same. The calculator shows this exactly.
+  - q: Is GST part of my profit?
+    a: No. GST collected from the customer is paid to the government (minus input credit), so profit is worked out on the price before GST.
+---
+
+<div class="t-tabs" role="tablist" aria-label="Calculator">
+    <button type="button" class="t-tab" role="tab" id="tab-pf1" aria-controls="pan-pf1" aria-selected="true">Selling price</button>
+    <button type="button" class="t-tab" role="tab" id="tab-pf2" aria-controls="pan-pf2" aria-selected="false" tabindex="-1">Discount check</button>
+    <button type="button" class="t-tab" role="tab" id="tab-pf3" aria-controls="pan-pf3" aria-selected="false" tabindex="-1">Break-even</button>
+    <button type="button" class="t-tab" role="tab" id="tab-pf4" aria-controls="pan-pf4" aria-selected="false" tabindex="-1">Markup ↔ margin</button>
+</div>
+<div id="pan-pf1" role="tabpanel" aria-labelledby="tab-pf1"><form id="pfPrice" class="t-split" onsubmit="return false">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="pc1">Cost price (₹, without GST)</label><input class="f-input" id="pc1" name="cost" value="800" inputmode="decimal"></div>
+        <div class="t-field"><label for="pc2">Profit %</label><input class="f-input" id="pc2" name="pct" value="20" inputmode="decimal"></div>
+        <div class="t-field span-all"><span class="t-label" id="lbl-base">Profit % is</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-base"><input type="radio" name="base" id="b1" value="margin" checked><label for="b1">Margin (on selling price)</label><input type="radio" name="base" id="b2" value="markup"><label for="b2">Markup (on cost)</label></div></div>
+        <div class="t-field"><label for="pc3">GST %</label><select class="f-select" id="pc3" name="gst"><option value="0">0%</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option><option value="12">12% (old)</option><option value="28">28% (old)</option></select></div>
+        <div class="t-field"><label for="pc4">Round the final price</label><select class="f-select" id="pc4" name="round"><option value="0">No rounding</option><option value="1">To whole rupees</option><option value="10">To ₹…9 (e.g. 1199)</option><option value="100">To ₹…99 (e.g. 1299)</option></select></div>
+    </div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Price</h2><div id="pfPriceOut"></div><div class="t-actions"><button type="button" class="t-btn" data-share="pfPrice"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button></div></div>
+</form></div>
+<div id="pan-pf2" role="tabpanel" aria-labelledby="tab-pf2" hidden><form id="pfDisc" class="t-split" onsubmit="return false">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="pd1">MRP / list price (₹)</label><input class="f-input" id="pd1" name="mrp" value="1180" inputmode="decimal"></div>
+        <div class="t-field"><label for="pd2">Discount %</label><input class="f-input" id="pd2" name="disc" value="10" inputmode="decimal"></div>
+        <div class="t-field"><label for="pd3">Your cost (₹, without GST)</label><input class="f-input" id="pd3" name="cost" value="800" inputmode="decimal"></div>
+        <div class="t-field"><label for="pd4">GST %</label><input class="f-input" id="pd4" name="gst" value="18" inputmode="decimal"></div>
+        <div class="t-field"><label for="pd5">Pieces sold</label><input class="f-input" id="pd5" name="qty" value="50" inputmode="numeric"></div>
+        <label class="t-check"><input type="checkbox" name="incl" checked> MRP includes GST</label>
+    </div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Real profit</h2><div id="pfDiscOut"></div></div>
+</form></div>
+<div id="pan-pf3" role="tabpanel" aria-labelledby="tab-pf3" hidden><form id="pfBe" class="t-split" onsubmit="return false">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="pb1">Monthly fixed costs (₹)</label><input class="f-input" id="pb1" name="fixed" value="35000" inputmode="decimal"><small>Rent, salary, electricity, internet, loan EMI</small></div>
+        <div class="t-field"><label for="pb2">Selling price per piece (₹)</label><input class="f-input" id="pb2" name="price" value="250" inputmode="decimal"></div>
+        <div class="t-field"><label for="pb3">Cost per piece (₹)</label><input class="f-input" id="pb3" name="unit" value="180" inputmode="decimal"></div>
+        <div class="t-field"><label for="pb4">Profit you want per month (₹)</label><input class="f-input" id="pb4" name="goal" value="30000" inputmode="decimal"></div>
+    </div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Break-even</h2><div id="pfBeOut"></div></div>
+</form></div>
+<div id="pan-pf4" role="tabpanel" aria-labelledby="tab-pf4" hidden><form id="pfConv" class="t-split" onsubmit="return false">
+    <div class="t-panel"><div class="t-grid">
+        <div class="t-field"><label for="pm1">Markup %</label><input class="f-input" id="pm1" name="mk" value="25" inputmode="decimal"></div>
+        <div class="t-field"><label for="pm2">Margin %</label><input class="f-input" id="pm2" name="mg" value="20" inputmode="decimal"></div>
+    </div></div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Converted</h2><div id="pfConvOut"></div></div>
+</form></div>

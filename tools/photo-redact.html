@@ -1,0 +1,35 @@
+---
+layout: tool
+slug: photo-redact
+title: Hide Details on Photo – Mask Aadhaar Number, Blur Face, Black Out Text | Sriparna Infotech
+description: 'Blur, pixelate or black out Aadhaar numbers, account numbers, faces, addresses and signatures on a photo before you share it. Permanent, works on your device, nothing uploaded.'
+eyebrow: Hide Details
+h1: Hide Private Details on a Photo
+subtitle: Before you send an Aadhaar, a cheque or a bill on WhatsApp, cover the numbers that nobody needs to see.
+bn: শেয়ার করার আগে আধার নম্বর, মুখ, ঠিকানা ঢেকে দিন।
+cta_title: Worried about a document you already shared?
+cta_text: We help with Aadhaar, PAN and bank-related online work at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help with a document.
+scripts:
+  - /assets/js/tools/photo-redact.js
+faqs:
+  - q: How do I mask my Aadhaar number?
+    a: Draw a black box over the first 8 digits and keep the last 4 visible. This is the same as UIDAI's masked Aadhaar and is accepted for most identity checks.
+  - q: Is blur safe enough?
+    a: For numbers and signatures, use Black out. Strong blur and pixelate are fine for faces and backgrounds, but solid black is the only way to make sure text cannot be read again.
+  - q: Is the original photo changed?
+    a: No. A new copy is saved with the areas covered permanently. Share that copy, not the original.
+---
+
+<div class="t-panel"><label class="t-drop" id="rdDrop"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><strong>Choose a photo of the document</strong><span>or drop it here</span><input type="file" accept="image/*"></label></div>
+<form id="rdForm" onsubmit="return false"><div class="t-panel t-gap" id="rdWork" hidden>
+    <div class="t-seg" role="radiogroup" aria-label="How to hide">
+        <input type="radio" name="mode" id="rd1" value="black" checked><label for="rd1">Black out</label>
+        <input type="radio" name="mode" id="rd2" value="pixel"><label for="rd2">Pixelate</label>
+        <input type="radio" name="mode" id="rd3" value="blur"><label for="rd3">Blur</label>
+        <input type="radio" name="mode" id="rd4" value="white"><label for="rd4">White out</label>
+    </div>
+    <p class="t-note" id="rdCount" aria-live="polite"></p>
+    <div class="t-canvas-wrap"><canvas id="rdCanvas" aria-label="Photo, drag to draw a box to hide"></canvas></div>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="rdSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Save safe copy</button><button type="button" class="t-btn" id="rdUndo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button><button type="button" class="t-btn" id="rdClear">Clear all</button></div>
+</div></form>

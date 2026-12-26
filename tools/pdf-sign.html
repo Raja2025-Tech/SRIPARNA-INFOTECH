@@ -1,0 +1,86 @@
+---
+layout: tool
+slug: pdf-sign
+title: Sign PDF Online & Fill PDF Form – Add Signature, Text, Date, Tick | Sriparna Infotech
+description: 'Sign a PDF with your finger or a photo of your signature, and fill forms with text, date and ticks in English, Bengali or Hindi. Place anything on any page and save. Free, nothing uploaded.'
+eyebrow: Sign & Fill PDF
+h1: Sign and Fill a PDF
+subtitle: Put your signature, name, date or a tick on any page of a PDF — an agreement, a form or a letter — and save it, without printing and scanning.
+bn: প্রিন্ট-স্ক্যান ছাড়াই PDF-এ সই, লেখা, তারিখ, টিক — বাংলাতেও।
+cta_title: Need a form filled and printed?
+cta_text: We fill, print, scan and send forms at our shop in Nabapally, Barasat.
+wa_text: Hi Sriparna Infotech, I need help with a form.
+scripts:
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/pdf-open.js
+  - /assets/js/tools/sign-pad.js
+  - /assets/js/tools/pdf-sign.js
+faqs:
+  - q: How do I sign a PDF on my phone?
+    a: Choose the PDF, draw your signature with your finger in the box, tap Add signature, then drag it to the right place and pull the blue corner to resize. Tap Save PDF when you are done.
+  - q: Can I use a photo of my signature on paper?
+    a: Yes. Sign on white paper, take a clear photo, and choose it under Upload signature photo. Keep "remove paper background" ticked so only the ink is placed on the PDF.
+  - q: Can I type in Bengali or Hindi?
+    a: Yes. Type with your phone's Bengali or Hindi keyboard. Text is placed as a picture so the letters keep their correct shape in any PDF reader.
+  - q: Is this a legal digital signature?
+    a: It is an image of your signature, the same as signing a printout and scanning it. It is not a certificate-based digital signature (DSC) used for GST or company filings.
+  - q: Is my PDF uploaded?
+    a: No. Everything is placed and saved in your browser.
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="psDrop">
+        <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+        <strong>Choose a PDF to sign or fill</strong>
+        <span>or drop it here</span>
+        <input type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="psPass" class="t-gap" hidden></div>
+    <p class="t-note" id="psMsg" aria-live="polite"></p>
+</div>
+<div id="psWork" hidden>
+    <div class="t-split t-gap">
+        <div class="t-panel">
+            <h2>Add to the page</h2>
+            <h3>Signature</h3>
+            <canvas class="t-pad" id="psPad" aria-label="Draw your signature here"></canvas>
+            <div class="t-actions">
+                <button type="button" class="t-btn primary" id="psAddSig"><i class="fa-solid fa-signature" aria-hidden="true"></i> Add signature</button>
+                <button type="button" class="t-btn" id="psPadUndo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button>
+                <button type="button" class="t-btn" id="psPadClear"><i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear</button>
+                <label class="t-btn" for="psColor">Ink <input type="color" id="psColor" value="#0b2a6b" aria-label="Ink colour"></label>
+            </div>
+            <div class="t-grid t-gap">
+                <div class="t-field"><label for="psSigFile">Or upload signature photo</label><input class="f-input" type="file" id="psSigFile" accept="image/*"></div>
+                <label class="t-check"><input type="checkbox" id="psClean" checked> Remove paper background</label>
+            </div>
+            <h3>Text, date and marks</h3>
+            <div class="t-grid">
+                <div class="t-field span-all"><label for="psText">Text</label><textarea class="f-input" id="psText" rows="2" placeholder="Name, address, place… any language"></textarea></div>
+                <div class="t-field"><label for="psFont">Style</label><select class="f-select" id="psFont"><option value="Arial, 'Noto Sans Bengali', 'Nirmala UI', sans-serif">Print (Arial)</option><option value="'Times New Roman', serif">Times</option><option value="'Segoe Script', 'Brush Script MT', cursive">Handwriting</option></select></div>
+                <div class="t-field"><label for="psTxtColor">Colour</label><select class="f-select" id="psTxtColor"><option value="#111111">Black</option><option value="#0b2a6b">Blue ink</option><option value="#b91c1c">Red</option></select></div>
+            </div>
+            <div class="t-actions">
+                <button type="button" class="t-btn" id="psAddText"><i class="fa-solid fa-font" aria-hidden="true"></i> Add text</button>
+                <button type="button" class="t-btn" id="psAddDate"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Today's date</button>
+                <button type="button" class="t-btn" id="psAddTick"><i class="fa-solid fa-check" aria-hidden="true"></i> Tick</button>
+                <button type="button" class="t-btn" id="psAddCross"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cross</button>
+            </div>
+            <div class="t-field t-gap"><label for="psImg">Add a photo or stamp</label><input class="f-input" type="file" id="psImg" accept="image/*"></div>
+        </div>
+        <div class="t-panel">
+            <h2>Place it</h2>
+            <p class="t-note">Drag items to move. Pull the blue corner to resize. Arrow keys nudge, Delete removes.</p>
+            <div class="t-pagebar">
+                <button type="button" class="t-btn" id="psPrev" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <span id="psPage" aria-live="polite"></span>
+                <button type="button" class="t-btn" id="psNext" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="ps-stage" id="psStage"></div>
+            <div class="t-actions">
+                <button type="button" class="t-btn primary" id="psSave" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Save PDF</button>
+                <button type="button" class="t-btn" id="psAllPages"><i class="fa-solid fa-clone" aria-hidden="true"></i> Put selected on every page</button>
+            </div>
+        </div>
+    </div>
+</div>
