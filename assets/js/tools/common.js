@@ -194,6 +194,15 @@
         return m;
     }
     const baseName = n => String(n || 'file').replace(/\.[^.]+$/, '').replace(/[^\w\u0980-\u09FF\u0900-\u097F-]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
+    /* Open a clean printable page (A4) in a new tab and print it. */
+    function printDoc(title, css, body, opts) {
+        opts = opts || {};
+        const html = '<!DOCTYPE html><html lang="' + (opts.lang || 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>@page{size:' + (opts.page || 'A4') + ';margin:' + (opts.margin || '14mm') + '}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Bengali","Nirmala UI","Noto Sans Devanagari",sans-serif;color:#111;margin:0}' +
+            '@media screen{body{max-width:860px;margin:16px auto;padding:0 12px;background:#f1f5f9}.sheet{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.1);padding:14mm}.pbtn{display:block;margin:0 0 14px auto;padding:10px 18px;font-size:12pt;border:0;border-radius:8px;background:#0066FF;color:#fff;cursor:pointer}}@media print{.pbtn{display:none}.sheet{padding:0}}' + css +
+            '</style></head><body><button class="pbtn" onclick="window.print()">Print / Save as PDF</button><div class="sheet">' + body + '</div><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
+        const w = window.open('', '_blank'); if (!w) { alert('Allow pop-ups for this site to print.'); return; }
+        w.document.write(html); w.document.close(); event('tool_print', { tool: location.pathname });
+    }
     const val = (form, name) => {
         const el = form.elements[name];
         if (!el) return undefined;
@@ -202,7 +211,7 @@
         return el.value;
     };
 
-    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, qpdf, baseName };
+    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, qpdf, baseName, printDoc };
     tabs(document);
     wireButtons(document);
 })();

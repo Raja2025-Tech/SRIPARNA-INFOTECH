@@ -1,0 +1,56 @@
+---
+layout: tool
+slug: background-remover
+title: Background Remover – Remove or Change Photo Background Free, Transparent PNG | Sriparna Infotech
+description: 'Remove the background from a photo of a person on your own device, touch up with erase and restore brushes, and save as transparent PNG or with a colour, blur or new picture behind. Free and private.'
+eyebrow: Background Remover
+h1: Remove Photo Background
+subtitle: Cut a person out of any photo for a profile picture, a product post or a poster, then put any colour or picture behind them.
+bn: ছবির ব্যাকগ্রাউন্ড সরান বা বদলান — স্বচ্ছ PNG বা নতুন রং/ছবি।
+cta_title: Need a poster or photo edit done?
+cta_text: We design posters, banners and edit photos for shops and events in Barasat.
+wa_text: Hi Sriparna Infotech, I need a photo edited.
+scripts:
+  - /assets/js/tools/segment.js
+  - /assets/js/tools/sign-pad.js
+  - /assets/js/tools/background-remover.js
+faqs:
+  - q: Does it work on products and objects too?
+    a: The automatic method is trained for people. For a product or object, take the photo against a plain wall or sheet and use the Plain wall method, then clean up with the Erase and Restore brushes.
+  - q: How do I fix rough edges around hair?
+    a: Choose Restore and paint over hair that was cut away, or Erase to remove leftover background. Make the brush smaller for fine edges. Undo goes back up to 15 steps.
+  - q: What is a transparent PNG?
+    a: A PNG with no background, so the person can be placed on any poster, slide or design. Choose No background to save one.
+  - q: Is my photo uploaded?
+    a: No. The cut-out model runs on your device.
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="brDrop"><i class="fa-solid fa-scissors" aria-hidden="true"></i><strong>Choose a photo</strong><span>or drop it here</span><input type="file" accept="image/*"></label>
+    <p class="t-note" id="brMsg" aria-live="polite"></p>
+</div>
+<div class="t-split t-gap" id="brWork" hidden>
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field"><label for="brMethod">Method</label><select class="f-select" id="brMethod"><option value="auto">Automatic (people)</option><option value="wall">Plain wall / sheet</option></select></div>
+            <div class="t-field"><label for="brTol">Plain wall strength</label><input type="range" class="t-range" id="brTol" min="15" max="90" value="40"></div>
+            <div class="t-field"><label for="brBg">Background</label><select class="f-select" id="brBg"><option value="none">No background (transparent)</option><option value="color">Colour</option><option value="blur">Blurred original</option><option value="image">My own picture</option></select></div>
+            <div class="t-field" id="brColorW" hidden><label for="brColor">Colour</label><input class="f-input" type="color" id="brColor" value="#ffffff"></div>
+            <div class="t-field" id="brImgW" hidden><label for="brBgImg">Background picture</label><input class="f-input" type="file" id="brBgImg" accept="image/*"></div>
+            <label class="t-check"><input type="checkbox" id="brShadow"> Soft shadow</label>
+            <label class="t-check"><input type="checkbox" id="brTrim" checked> Trim empty space (PNG)</label>
+        </div>
+        <h3>Touch up</h3>
+        <div class="t-seg" role="radiogroup" aria-label="Brush">
+            <input type="radio" name="brTool" id="brT0" value="move" checked><label for="brT0">Look</label>
+            <input type="radio" name="brTool" id="brT1" value="erase"><label for="brT1">Erase</label>
+            <input type="radio" name="brTool" id="brT2" value="restore"><label for="brT2">Restore</label>
+        </div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="brSize">Brush size</label><input type="range" class="t-range" id="brSize" min="5" max="100" value="30"></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="brUndo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="brSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button></div>
+    </div>
+    <div class="t-panel t-sticky"><h2>Preview</h2><div class="t-canvas-wrap"><canvas id="brView" aria-label="Cut-out preview, paint with the brush to touch up"></canvas></div></div>
+</div>

@@ -1,0 +1,37 @@
+---
+layout: tool
+slug: notepad
+title: Online Notepad – Notes Saved on Your Device, Several Notes, Search, Download | Sriparna Infotech
+description: 'Quick notes that save automatically on your own device, with several notes, pin, search, download as text and a backup file. Works offline, no sign-up, nothing uploaded. Bengali and Hindi supported.'
+eyebrow: Online Notepad
+h1: Online Notepad
+subtitle: Jot down a phone number, a shopping list or a customer order. Notes save as you type, right on your device, with no login.
+bn: দ্রুত নোট — নিজের ডিভাইসেই সেভ হয়, লগইন লাগে না।
+cta_title: Lost notes or data on your computer?
+cta_text: We recover data, set up backups and fix computers at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help recovering or backing up data.
+scripts:
+  - /assets/js/tools/notepad.js
+faqs:
+  - q: Where are my notes saved?
+    a: In this browser on this device only. They are not uploaded. If you clear browsing data, use another browser or switch phones, they will not be there, so download a backup file now and then.
+  - q: Can I move my notes to another phone or computer?
+    a: Press Backup all to download a file, send it to the other device, and use Restore from backup there.
+  - q: Is it safe for passwords?
+    a: No. Anyone using this device and browser can open the page and read the notes. Use a password manager for passwords.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <div class="t-actions"><button type="button" class="t-btn primary" id="npNew"><i class="fa-solid fa-plus" aria-hidden="true"></i> New note</button><button type="button" class="t-btn" id="npPin"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i> Pin</button><button type="button" class="t-btn" id="npTxt"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button><button type="button" class="t-btn" id="npDel"><i class="fa-solid fa-trash" aria-hidden="true"></i> Delete</button></div>
+        <label class="sr-only" for="npText">Note</label>
+        <textarea class="f-input np-text" id="npText" placeholder="Start typing… it saves automatically."></textarea>
+        <p class="t-note" id="npSaved" aria-live="polite"></p>
+    </div>
+    <div class="t-panel t-sticky">
+        <div class="t-field"><label for="npQ">Search notes</label><input class="f-input" id="npQ" type="search"></div>
+        <div class="np-list t-gap" id="npList"></div>
+        <div class="t-field t-gap"><label for="npSize">Text size</label><input type="range" class="t-range" id="npSize" min="13" max="26" value="16"></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="npAll"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Backup all</button><label class="t-btn" for="npImp"><i class="fa-solid fa-upload" aria-hidden="true"></i> Restore from backup</label><input type="file" id="npImp" accept="application/json,.json" class="sr-only"></div>
+    </div>
+</div>

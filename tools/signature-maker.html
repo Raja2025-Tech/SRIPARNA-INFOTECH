@@ -1,0 +1,59 @@
+---
+layout: tool
+slug: signature-maker
+title: Signature Maker – Draw or Type Signature, Transparent PNG & Exam Size JPG | Sriparna Infotech
+description: 'Draw your signature with a finger or type it in a handwriting style. Download a clean transparent PNG for PDFs and documents, or an exam-size JPG like 140×60 px in 10–20 KB.'
+eyebrow: Signature Maker
+h1: Make a Clean Digital Signature
+subtitle: Draw your signature on the screen or type your name in a handwriting style, then use it on PDFs, letters, invoices and online forms.
+bn: আঙুলে সই করুন বা নাম টাইপ করুন — স্বচ্ছ PNG বা পরীক্ষার মাপে JPG।
+cta_title: Filling an online form?
+cta_text: We help with photos, signatures and uploads for exam and job forms at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help with an online form.
+scripts:
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/sign-pad.js
+  - /assets/js/tools/signature-maker.js
+faqs:
+  - q: Can I use a typed signature on a government form?
+    a: Exam and job forms usually want your real handwritten signature. Draw it on the screen, or sign on white paper and use our Exam Photo & Signature tool. Typed signatures are fine for emails, quotations and invoices.
+  - q: What size do exam forms want?
+    a: Common sizes are 140 × 60 pixels in 10 to 20 KB (banks, SSC style) or 200 × 80. Pick the size and limits your notice gives and press Exam-size JPG.
+  - q: What is a transparent PNG signature?
+    a: A signature with no white box behind it, so it sits cleanly on any PDF, letterhead or bill.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <div class="t-tabs" role="tablist" id="smTabs" aria-label="Signature type">
+            <button type="button" class="t-tab" role="tab" id="tab-sm-draw" aria-controls="pan-sm-draw" aria-selected="true">Draw</button>
+            <button type="button" class="t-tab" role="tab" id="tab-sm-type" aria-controls="pan-sm-type" aria-selected="false" tabindex="-1">Type</button>
+        </div>
+        <div id="pan-sm-draw" role="tabpanel" aria-labelledby="tab-sm-draw">
+            <canvas class="t-pad" id="smPad" aria-label="Draw your signature here"></canvas>
+            <div class="t-actions"><button type="button" class="t-btn" id="smUndo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button><button type="button" class="t-btn" id="smClear"><i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear</button></div>
+            <div class="t-field"><label for="smWidth">Pen thickness</label><input type="range" class="t-range" id="smWidth" min="1" max="8" value="3"></div>
+        </div>
+        <div id="pan-sm-type" role="tabpanel" aria-labelledby="tab-sm-type" hidden>
+            <div class="t-grid">
+                <div class="t-field span-all"><label for="smName">Your name</label><input class="f-input" id="smName" maxlength="40" placeholder="e.g. Subhasish Das"></div>
+                <div class="t-field"><label for="smFont">Style</label><select class="f-select" id="smFont"><option value="0">Flowing script</option><option value="1">Handwritten</option><option value="2">Brush</option><option value="3">Classic italic</option></select></div>
+                <div class="t-field"><label for="smSlant">Slant</label><input type="range" class="t-range" id="smSlant" min="-10" max="40" value="12"></div>
+                <label class="t-check span-all"><input type="checkbox" id="smLine" checked> Underline stroke</label>
+            </div>
+        </div>
+        <div class="t-field t-gap"><label for="smInk">Ink colour</label><input class="f-input" type="color" id="smInk" value="#0b2a6b"></div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Your signature</h2>
+        <div class="t-canvas-wrap"><canvas id="smPv" width="10" height="10" aria-label="Signature preview"></canvas></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="smPng"><i class="fa-solid fa-download" aria-hidden="true"></i> Transparent PNG</button></div>
+        <h3>Exam / form size</h3>
+        <div class="t-grid">
+            <div class="t-field"><label for="smSize">Pixels</label><select class="f-select" id="smSize"><option value="140x60">140 × 60</option><option value="200x80">200 × 80</option><option value="300x80">300 × 80</option><option value="350x150">350 × 150</option></select></div>
+            <div class="t-field"><label for="smMin">KB from – to</label><div class="t-inline"><input class="f-input" type="number" id="smMin" value="10" min="1" aria-label="Minimum KB"><span class="t-unit">–</span><input class="f-input" type="number" id="smMax" value="20" min="2" aria-label="Maximum KB"></div></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn" id="smExam"><i class="fa-solid fa-file-image" aria-hidden="true"></i> Exam-size JPG</button></div>
+        <p class="t-note" id="smMsg" aria-live="polite"></p>
+    </div>
+</div>

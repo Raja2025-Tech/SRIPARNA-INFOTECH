@@ -1,0 +1,46 @@
+---
+layout: tool
+slug: lucky-draw
+title: Lucky Draw & Random Name Picker – Fair Winners, Random Numbers, Teams, Coin Toss | Sriparna Infotech
+description: 'Pick winners fairly for shop offers, coupons and events from a list of names or ticket numbers, with a timestamped record. Random numbers without repeats, team maker, coin toss and dice. Uses secure randomness.'
+eyebrow: Lucky Draw
+h1: Lucky Draw and Random Picker
+subtitle: Running a festival offer, a coupon draw or a society raffle? Pick winners in front of everyone, fairly, and keep a record of every draw.
+bn: দোকানের অফার বা অনুষ্ঠানে লাকি ড্র — নিরপেক্ষ বিজয়ী, রেকর্ড সহ।
+cta_title: Running a shop offer?
+cta_text: We print coupons, banners and set up screens and sound for shop events in Barasat.
+wa_text: Hi Sriparna Infotech, I need coupons or a banner printed for an offer.
+scripts:
+  - /assets/js/tools/lucky-draw.js
+faqs:
+  - q: Is the draw really random?
+    a: Yes. It uses your device's cryptographic random generator (the same kind used for passwords), and every entry has exactly the same chance. Nobody can set the result.
+  - q: How do I show it to customers?
+    a: Open the page on a laptop connected to a TV or projector, or share your phone screen, and press Pick in front of everyone. The record lists the time and result of each draw; download it as proof.
+  - q: Can I draw several prizes without the same person winning twice?
+    a: Yes. Set the number of winners, or tick "remove winners from the list" and draw prize by prize.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <div class="t-field"><label for="ldNames">Names or ticket numbers (one per line)</label><textarea class="f-input" id="ldNames" rows="9" placeholder="Rahul&#10;Priya&#10;Ticket 104"></textarea><small id="ldCount"></small></div>
+        <div class="t-grid">
+            <div class="t-field"><label for="ldN">Winners</label><input class="f-input" type="number" id="ldN" value="1" min="1" max="100"></div>
+            <label class="t-check"><input type="checkbox" id="ldUniq" checked> Count duplicates once</label>
+            <label class="t-check span-all"><input type="checkbox" id="ldRemove"> Remove winners from the list after each draw</label>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="ldPick"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Pick winner</button><button type="button" class="t-btn" id="ldCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy result</button></div>
+        <div id="ldOut" aria-live="polite"></div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Random numbers</h2>
+        <div class="t-grid"><div class="t-field"><label for="ldMin">From</label><input class="f-input" type="number" id="ldMin" value="1"></div><div class="t-field"><label for="ldMax">To</label><input class="f-input" type="number" id="ldMax" value="100"></div><div class="t-field"><label for="ldCnt">How many</label><input class="f-input" type="number" id="ldCnt" value="1" min="1" max="500"></div><label class="t-check"><input type="checkbox" id="ldNoRep" checked> No repeats</label></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="ldNum"><i class="fa-solid fa-hashtag" aria-hidden="true"></i> Generate</button></div>
+        <div id="ldNumOut" aria-live="polite"></div>
+        <h2 class="t-gap">Coin and dice</h2>
+        <div class="t-actions"><button type="button" class="t-btn" id="ldCoin">Toss a coin</button><button type="button" class="t-btn" id="ldDice">Roll a dice</button></div>
+        <div class="ld-big" id="ldCoinOut" aria-live="polite"></div>
+    </div>
+</div>
+<div class="t-panel t-gap"><h2>Make teams from the list</h2><div class="t-grid"><div class="t-field"><label for="ldT">Number of teams</label><input class="f-input" type="number" id="ldT" value="2" min="2" max="20"></div><div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="ldTeams"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Make teams</button></div></div><div class="ld-teams t-gap" id="ldTeamOut"></div>
+<div id="ldLog"></div><button type="button" class="t-btn" id="ldExport" hidden><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Download record</button></div>

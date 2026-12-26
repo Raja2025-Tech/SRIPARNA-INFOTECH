@@ -1,0 +1,42 @@
+---
+layout: tool
+slug: doc-scanner
+title: Document Scanner Online – Straighten Phone Photo of Page, Black & White, PDF | Sriparna Infotech
+description: 'Turn a tilted phone photo of a page into a straight, clean scan. Drag the four corners, choose colour, grey or crisp black and white, and save as JPG or a multi-page PDF. Free, no app needed.'
+eyebrow: Document Scanner
+h1: Scan Documents with Your Phone Camera
+subtitle: Photographed a form or a certificate at an angle? Straighten it, make the paper white and the text dark, and save a proper scan.
+bn: মোবাইলে তোলা বাঁকা কাগজের ছবি সোজা, পরিষ্কার স্ক্যান — PDF-ও।
+cta_title: Need a high-quality scan?
+cta_text: Flatbed scanning, photocopy and printing at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need documents scanned.
+scripts:
+  - /assets/js/tools/doc-scanner.js
+faqs:
+  - q: How do I get the best scan from a phone photo?
+    a: Put the paper on a dark table, use daylight or a bright room, hold the phone straight above and keep all four corners in the photo. Then drag the blue corner points onto the page corners.
+  - q: Which clean-up should I choose?
+    a: Black and white makes text crisp and files small, best for forms and letters. Colour boost keeps stamps and photos. Grey is in between.
+  - q: Can I make one PDF of several pages?
+    a: Yes. After each page tap Add as page, choose the next photo, and finally Save PDF.
+---
+
+<div class="t-panel"><label class="t-drop" id="dsDrop"><i class="fa-solid fa-file-image" aria-hidden="true"></i><strong>Choose a photo of a page</strong><span>or take one with your camera</span><input type="file" accept="image/*" capture="environment"></label><p class="t-note" id="dsMsg" aria-live="polite"></p></div>
+<div class="t-split t-gap" id="dsWork" hidden>
+    <div class="t-panel" id="dsStage">
+        <h2>1. Drag the corners onto the page</h2>
+        <div class="t-canvas-wrap"><canvas id="dsView" aria-label="Photo with four draggable corners"></canvas></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="dsAuto"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Find page again</button><button type="button" class="t-btn" id="dsReset">Whole photo</button></div>
+        <div class="t-grid">
+            <div class="t-field"><label for="dsFilter">Clean-up</label><select class="f-select" id="dsFilter"><option value="bw">Black and white (crisp text)</option><option value="color" selected>Colour boost</option><option value="gray">Grey</option><option value="none">Original</option></select></div>
+            <div class="t-field"><label for="dsRatio">Page shape</label><select class="f-select" id="dsRatio"><option value="auto">As drawn</option><option value="a4">A4</option><option value="id">ID card</option></select></div>
+            <div class="t-field"><label for="dsStr">B&amp;W strength</label><input type="range" class="t-range" id="dsStr" min="0" max="120" value="60"></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>2. Scan</h2>
+        <div class="t-canvas-wrap"><canvas id="dsOut" aria-label="Straightened scan"></canvas></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="dsSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Save JPG</button><button type="button" class="t-btn" id="dsAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add as page</button><button type="button" class="t-btn" id="dsPdf" disabled><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Save PDF</button></div>
+        <div class="t-thumbs" id="dsPages"></div>
+    </div>
+</div>

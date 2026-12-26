@@ -1,0 +1,30 @@
+---
+layout: tool
+slug: number-to-words
+title: Number to Words in English, Bengali, Hindi – Rupees in Words for Cheque | Sriparna Infotech
+description: 'Write any amount in words in English (lakh-crore and million), Bengali and Hindi, with Rupees and Paise and Only, for cheques, bills and receipts. Also shows Bengali and Hindi digits.'
+eyebrow: Number to Words
+h1: Amount in Words – English, Bengali, Hindi
+subtitle: Type an amount and get it written out the way cheques, bills and money receipts need, in three languages at once.
+bn: যেকোনো টাকার অঙ্ক কথায় — বাংলা, হিন্দি ও ইংরেজিতে, চেকের জন্য।
+cta_title: Need bills or receipt books printed?
+cta_text: We print bill books, money receipts and letterheads for shops in Barasat.
+wa_text: Hi Sriparna Infotech, I want bill books printed.
+scripts:
+  - /assets/js/tools/number-to-words.js
+faqs:
+  - q: How do I write an amount in words on a cheque?
+    a: Write the amount in the Indian style with Rupees at the start and Only at the end, for example Rupees Twelve Thousand Five Hundred Only. Draw a line after Only so nothing can be added.
+  - q: What is the difference between lakh and million?
+    a: 1 lakh is 1,00,000 (one hundred thousand) and 10 lakh is 1 million. 1 crore is 100 lakh, which is 10 million. Indian cheques and bills use lakh and crore.
+  - q: Does it handle paise?
+    a: Yes. Type the amount with two decimals, such as 1499.50, and paise are written in all three languages.
+---
+
+<form id="nwForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel">
+        <div class="t-field"><label for="nwN">Amount</label><input class="f-input t-big" id="nwN" name="n" value="125050.75" inputmode="decimal"></div>
+        <label class="t-check t-gap"><input type="checkbox" name="cur" checked> Write as money (Rupees … Only)</label>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>In words</h2><div id="nwOut"></div></div>
+</form>

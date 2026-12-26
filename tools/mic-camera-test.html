@@ -1,0 +1,46 @@
+---
+layout: tool
+slug: mic-camera-test
+title: Webcam & Microphone Test Online – Check Camera, Mic Level, Record Test | Sriparna Infotech
+description: 'Check your webcam and microphone before an online class, exam or interview. Live preview, resolution and frame rate, mic sound level meter, 5-second test recording and clear fixes for common errors.'
+eyebrow: Mic & Webcam Test
+h1: Microphone and Webcam Test
+subtitle: Make sure people can see and hear you before the class, interview or video KYC starts — and fix the usual problems in a minute.
+bn: অনলাইন ক্লাস বা ইন্টারভিউর আগে ক্যামেরা ও মাইক ঠিক আছে কিনা দেখুন।
+cta_title: Camera or mic still not working?
+cta_text: We fix laptop webcams and microphones and sell good USB webcams and headsets in Barasat.
+wa_text: Hi Sriparna Infotech, my laptop camera or mic is not working.
+scripts:
+  - /assets/js/tools/mic-camera-test.js
+faqs:
+  - q: My camera shows a black screen. What should I do?
+    a: Check the privacy shutter or the camera key on the laptop, close other apps that use the camera (Zoom, Meet, WhatsApp), and allow camera permission for this site in the browser. In Windows, check Settings, Privacy, Camera.
+  - q: The mic level does not move.
+    a: Choose the right microphone in the list (headset or laptop mic), check it is not muted with a key or switch, and allow microphone permission. In Windows, check Settings, Sound, Input.
+  - q: Is the video or recording uploaded?
+    a: No. Everything stays on your device, and the camera turns off when you press Stop or close the page.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <video class="mc-video mc-mirror" id="mcVideo" autoplay playsinline muted aria-label="Camera preview"></video>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="mcStart"><i class="fa-solid fa-play" aria-hidden="true"></i> Start test</button><button type="button" class="t-btn" id="mcStop"><i class="fa-solid fa-stop" aria-hidden="true"></i> Stop</button><button type="button" class="t-btn" id="mcSnap" disabled><i class="fa-solid fa-camera" aria-hidden="true"></i> Photo</button></div>
+        <p class="t-note" id="mcMsg" aria-live="polite">Press Start and allow camera and microphone when asked.</p>
+        <div id="mcVinfo"></div>
+    </div>
+    <div class="t-panel t-sticky">
+        <div class="t-grid">
+            <div class="t-field"><label for="mcCam">Camera</label><select class="f-select" id="mcCam"></select></div>
+            <div class="t-field"><label for="mcMic">Microphone</label><select class="f-select" id="mcMic"></select></div>
+            <div class="t-field"><label for="mcRes">Ask for</label><select class="f-select" id="mcRes"><option value="1280x720">HD 720p</option><option value="1920x1080">Full HD 1080p</option><option value="640x480">VGA 480p</option></select></div>
+            <label class="t-check"><input type="checkbox" id="mcV" checked> Camera</label>
+            <label class="t-check"><input type="checkbox" id="mcA" checked> Microphone</label>
+            <label class="t-check"><input type="checkbox" id="mcMirror" checked> Mirror preview</label>
+        </div>
+        <h3>Microphone level</h3>
+        <div class="mc-meter" aria-hidden="true"><span id="mcLevel"></span><span class="mc-peak" id="mcPeak"></span></div>
+        <p class="t-note" id="mcDb" aria-live="off"></p>
+        <div class="t-actions"><button type="button" class="t-btn" id="mcRec" disabled><i class="fa-solid fa-microphone" aria-hidden="true"></i> Record 5 seconds</button></div>
+        <audio id="mcPlay" controls hidden></audio>
+    </div>
+</div>

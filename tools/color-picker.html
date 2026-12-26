@@ -1,0 +1,39 @@
+---
+layout: tool
+slug: color-picker
+title: Colour Picker from Image – HEX, RGB, HSL, CMYK Codes & Palette | Sriparna Infotech
+description: 'Pick a colour from any photo or logo and get HEX, RGB, HSL and CMYK codes, a 6-colour palette, lighter and darker shades, matching colours and a readability check. Free.'
+eyebrow: Colour Picker
+h1: Colour Picker and Palette from a Photo
+subtitle: Match your signboard, visiting card or website to your logo. Tap any spot on a photo to get its exact colour code.
+bn: ছবি বা লোগো থেকে রং বেছে নিন — HEX, RGB, CMYK কোড ও প্যালেট।
+cta_title: Getting a signboard or visiting card printed?
+cta_text: Bring your colour codes. We design and print cards, flex and stickers in Barasat.
+wa_text: Hi Sriparna Infotech, I need a design printed in my brand colours.
+scripts:
+  - /assets/js/tools/color-picker.js
+faqs:
+  - q: Which code do I give the printer?
+    a: Give CMYK for printing on paper, flex and vinyl, and HEX for websites, apps and social media. Colours on paper look a little different from a bright screen.
+  - q: What does the readability check mean?
+    a: It shows how easy white or black text is to read on that colour. 4.5:1 or more is comfortable for normal text.
+  - q: How is the palette made?
+    a: The tool groups the photo's colours into the six that cover most of it, starting with the most common.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <label class="t-drop" id="cpDrop"><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i><strong>Choose a photo or logo</strong><span>then tap anywhere on it</span><input type="file" accept="image/*"></label>
+        <div id="cpImgW" hidden class="t-gap"><div class="t-canvas-wrap"><canvas id="cpCanvas" aria-label="Your picture, tap to pick a colour"></canvas></div><h3>Palette from this picture</h3><div class="cp-row" id="cpPal"></div></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="cpPick">Or choose a colour</label><input class="f-input" type="color" id="cpPick" value="#0066ff"></div>
+            <div class="t-field"><label for="cpHex">Or type a code</label><input class="f-input" id="cpHex" placeholder="#FF6600" spellcheck="false"></div>
+        </div>
+        <button type="button" class="t-btn" id="cpEye" hidden><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i> Pick from anywhere on screen</button>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Colour</h2><div class="cp-big" id="cpBig"></div><div id="cpCodes"></div><div id="cpContrast"></div>
+        <h3>Lighter and darker</h3><div class="cp-row" id="cpShades"></div>
+        <h3>Colours that go with it</h3><div class="cp-row" id="cpHarm"></div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+---
+layout: tool
+slug: text-tools
+title: Word Counter & Text Tools – Bengali, Hindi, English Character Count, Case Converter | Sriparna Infotech
+description: 'Count words, characters and SMS length correctly in English, Bengali and Hindi. Change case, remove extra spaces and blank lines, remove duplicates, sort, number lines, find and replace, and pull out emails and phone numbers.'
+eyebrow: Word Counter
+h1: Word Counter and Text Tools
+subtitle: Count words for an essay or a form field, clean up text copied from WhatsApp or a PDF, and pull out phone numbers from a list — in any language.
+bn: শব্দ ও অক্ষর গোনা (বাংলা-হিন্দিতেও), বড়-ছোট হাতের অক্ষর, ফাঁকা লাইন সরানো ও আরও।
+cta_title: Need typing or data entry done?
+cta_text: We type documents in English and Bengali and do data entry at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I need some typing work done.
+scripts:
+  - /assets/js/tools/text-tools.js
+faqs:
+  - q: Why does my Bengali character count differ on other sites?
+    a: Many sites count every Unicode code point, so a Bengali letter with a vowel sign counts as two or three. This tool counts letters as you see them on screen (grapheme clusters), which is what form limits usually mean.
+  - q: How many characters fit in one SMS?
+    a: 160 English characters, but only 70 when the message has Bengali, Hindi or emoji (Unicode). The tool shows how many SMS your text needs.
+  - q: Is my text saved?
+    a: Only in your own browser, so it is still there if you close the tab. Press Clear to remove it.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <label class="sr-only" for="txIn">Your text</label>
+        <textarea class="f-input" id="txIn" rows="14" placeholder="Type or paste text here…"></textarea>
+        <h3>Change</h3>
+        <div class="t-actions"><button type="button" class="t-btn" data-tx="upper">UPPER</button><button type="button" class="t-btn" data-tx="lower">lower</button><button type="button" class="t-btn" data-tx="title">Title Case</button><button type="button" class="t-btn" data-tx="sentence">Sentence case</button><button type="button" class="t-btn" data-tx="smart">Plain quotes</button></div>
+        <h3>Clean</h3>
+        <div class="t-actions"><button type="button" class="t-btn" data-tx="spaces">Extra spaces</button><button type="button" class="t-btn" data-tx="lines">Blank lines</button><button type="button" class="t-btn" data-tx="join">Join lines</button><button type="button" class="t-btn" data-tx="dedupe">Remove duplicates</button><button type="button" class="t-btn" data-tx="sort">Sort A–Z</button><button type="button" class="t-btn" data-tx="reverse">Reverse order</button><button type="button" class="t-btn" data-tx="number">Number lines</button><button type="button" class="t-btn" data-tx="nonum">Remove numbering</button></div>
+        <h3>Pull out</h3>
+        <div class="t-actions"><button type="button" class="t-btn" data-tx="phones">Mobile numbers</button><button type="button" class="t-btn" data-tx="emails">Emails</button></div>
+        <h3>Find and replace</h3>
+        <div class="t-grid"><div class="t-field"><label for="txF">Find</label><input class="f-input" id="txF"></div><div class="t-field"><label for="txR">Replace with</label><input class="f-input" id="txR"></div><label class="t-check"><input type="checkbox" id="txCase"> Match case</label><div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="txFind">Replace all</button></div></div>
+        <p class="t-note" id="txFindMsg" aria-live="polite"></p>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="txCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button><button type="button" class="t-btn" id="txUndo" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button><button type="button" class="t-btn" id="txSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Save .txt</button><button type="button" class="t-btn" id="txClear">Clear</button></div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Count</h2><div id="txStats"></div></div>
+</div>

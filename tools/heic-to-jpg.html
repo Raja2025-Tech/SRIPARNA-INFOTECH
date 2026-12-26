@@ -1,0 +1,33 @@
+---
+layout: tool
+slug: heic-to-jpg
+title: HEIC to JPG Converter – iPhone Photos to JPG or PNG, Many at Once | Sriparna Infotech
+description: 'Convert iPhone HEIC and HEIF photos to JPG or PNG that every form, printer and website accepts. Many files at once, ZIP download, nothing uploaded.'
+eyebrow: HEIC to JPG
+h1: Convert iPhone HEIC Photos to JPG
+subtitle: Forms and printers often refuse iPhone photos. Convert them to JPG or PNG in one go, right on your phone or computer.
+bn: iPhone-এর HEIC ছবি JPG/PNG-তে — একসাথে অনেকগুলো।
+cta_title: Need iPhone photos printed?
+cta_text: Send them on WhatsApp or bring your phone. We print any photo format at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I want to print photos from my iPhone.
+scripts:
+  - /assets/js/tools/heic-to-jpg.js
+faqs:
+  - q: What is a HEIC file?
+    a: HEIC is the photo format newer iPhones use to save space. Many government forms, Windows PCs and printers cannot open it, so converting to JPG is the easiest fix.
+  - q: How do I stop my iPhone saving HEIC photos?
+    a: Open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPG.
+  - q: Are my photos uploaded?
+    a: No. Conversion happens in your browser.
+---
+
+<div class="t-panel">
+    <div class="t-grid">
+        <div class="t-field"><label for="hcFmt">Convert to</label><select class="f-select" id="hcFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+        <div class="t-field"><label for="hcQ">JPG quality <span id="hcQv">90</span>%</label><input type="range" class="t-range" id="hcQ" min="50" max="100" value="90"></div>
+    </div>
+    <label class="t-drop t-gap" id="hcDrop"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><strong>Choose HEIC photos</strong><span>or drop them here · .heic, .heif</span><input type="file" accept=".heic,.heif,image/heic,image/heif" multiple></label>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="hcZip" disabled><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Download all (ZIP)</button><button type="button" class="t-btn" id="hcClear"><i class="fa-solid fa-trash" aria-hidden="true"></i> Clear</button></div>
+    <p class="t-note" id="hcMsg" aria-live="polite"></p>
+    <div class="t-thumbs" id="hcList"></div>
+</div>

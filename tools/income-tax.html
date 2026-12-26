@@ -1,0 +1,47 @@
+---
+layout: tool
+slug: income-tax
+title: Income Tax Calculator FY 2026-27 – New vs Old Regime, Salary, Rebate 87A | Sriparna Infotech
+description: 'Compare income tax under the new and old regime for FY 2026-27 (AY 2027-28). Standard deduction, 87A rebate up to ₹12 lakh with marginal relief, 80C, 80D, HRA, home loan, NPS, surcharge and cess, with a full breakdown.'
+eyebrow: Income Tax
+h1: Income Tax Calculator FY 2026-27
+subtitle: Enter your salary and savings once and see your tax under both regimes side by side, with the cheaper one and how much it saves.
+bn: নতুন বনাম পুরনো রেজিম — কোনটায় ট্যাক্স কম, পুরো হিসাব সহ।
+cta_title: Need help with online forms and documents?
+cta_text: We help with PAN, scanning, printing and online applications at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help with an online form.
+scripts:
+  - /assets/js/tools/income-tax.js
+faqs:
+  - q: Is income up to ₹12 lakh tax-free in the new regime?
+    a: Yes, for FY 2026-27 the rebate under section 87A makes tax nil when taxable income is up to ₹12 lakh. For salaried people the ₹75,000 standard deduction takes this to ₹12.75 lakh of salary. Just above the limit, marginal relief keeps the tax from being more than the income above ₹12 lakh.
+  - q: Which regime should I choose?
+    a: The new regime is better for most people unless your deductions are large — typically HRA, full 80C, health insurance and home loan interest together of about ₹4 lakh or more. The calculator compares both with your own numbers.
+  - q: What are the new regime slabs?
+    a: Up to ₹4 lakh nil, ₹4–8 lakh 5%, ₹8–12 lakh 10%, ₹12–16 lakh 15%, ₹16–20 lakh 20%, ₹20–24 lakh 25% and above ₹24 lakh 30%, plus 4% cess.
+  - q: Is my salary information saved?
+    a: Only in your own browser so the form is filled next time. Nothing is sent anywhere.
+---
+
+<form id="itForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field"><label for="itSal">Yearly salary / pension (gross, ₹)</label><input class="f-input" id="itSal" name="sal" value="1500000" inputmode="decimal"></div>
+            <div class="t-field"><label for="itOther">Other income (interest, rent, business, ₹)</label><input class="f-input" id="itOther" name="other" value="40000" inputmode="decimal"></div>
+            <div class="t-field"><label for="itAge">Age</label><select class="f-select" id="itAge" name="age"><option value="0">Below 60</option><option value="60">60 to 79</option><option value="80">80 or above</option></select></div>
+            <div class="t-field"><label for="itEmp">Employer's NPS contribution (₹)</label><input class="f-input" id="itEmp" name="empnps" value="0" inputmode="decimal"></div>
+            <label class="t-check span-all"><input type="checkbox" name="salaried" checked> I am salaried or a pensioner (standard deduction)</label>
+        </div>
+        <div id="itOldW"><h3>Deductions (old regime only)</h3>
+        <div class="t-grid">
+            <div class="t-field"><label for="itHra">HRA exemption (₹)</label><input class="f-input" id="itHra" name="hra" value="0" inputmode="decimal"></div>
+            <div class="t-field"><label for="itPt">Professional tax (₹)</label><input class="f-input" id="itPt" name="ptax" value="2400" inputmode="decimal"></div>
+            <div class="t-field"><label for="itC">80C – PF, PPF, LIC, ELSS, tuition (₹)</label><input class="f-input" id="itC" name="c80" value="150000" inputmode="decimal"><small>Up to ₹1,50,000</small></div>
+            <div class="t-field"><label for="itD">80D – health insurance (₹)</label><input class="f-input" id="itD" name="d80" value="25000" inputmode="decimal"></div>
+            <div class="t-field"><label for="itHl">Home loan interest (₹)</label><input class="f-input" id="itHl" name="hl" value="0" inputmode="decimal"><small>Up to ₹2,00,000 for a self-occupied house</small></div>
+            <div class="t-field"><label for="itNps">Own NPS 80CCD(1B) (₹)</label><input class="f-input" id="itNps" name="nps" value="0" inputmode="decimal"><small>Up to ₹50,000</small></div>
+            <div class="t-field"><label for="itOth">Other deductions (₹)</label><input class="f-input" id="itOth" name="oth" value="0" inputmode="decimal"><small>80TTA, 80G, 80E…</small></div>
+        </div></div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Your tax</h2><div id="itOut"></div><div class="t-actions"><button type="button" class="t-btn" data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button></div></div>
+</form>

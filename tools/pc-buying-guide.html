@@ -1,0 +1,47 @@
+---
+layout: tool
+slug: pc-buying-guide
+title: Which Laptop or PC Should I Buy? – Spec Guide for Study, Tally, Editing, Gaming | Sriparna Infotech
+description: 'Tell us what you will use the computer for and how long you will keep it, and get the exact processor, RAM, SSD, graphics and screen to ask for, plus what to avoid. Honest, brand-neutral guide.'
+eyebrow: Laptop & PC Buying Guide
+h1: Which Laptop or Desktop Should I Buy?
+subtitle: Shop specs are confusing on purpose. Pick what you will do on the computer and get a short, plain list of what to ask for — and what to walk away from.
+bn: কী কাজে লাগবে বলুন — কোন প্রসেসর, RAM, SSD, স্ক্রিন কিনবেন আর কী এড়াবেন।
+cta_title: Want a computer that fits your work?
+cta_text: Visit our Nabapally, Barasat shop or send this list on WhatsApp. We set it up with your software before you take it home.
+wa_text: Hi Sriparna Infotech, I want to buy a laptop or desktop.
+scripts:
+  - /assets/js/tools/pc-buying-guide.js
+faqs:
+  - q: Is 8 GB RAM enough in 2026?
+    a: For classes, browsing and documents, 8 GB works. With Chrome tabs, Tally and WhatsApp open together, 16 GB is far smoother, and it is the minimum for editing, coding or gaming.
+  - q: SSD or hard disk?
+    a: Always an SSD for the main drive. A computer with a hard disk feels slow from the first month. You can add a hard disk later for storing photos and videos.
+  - q: Laptop or desktop?
+    a: A laptop if you need to carry it. A desktop gives more power for the money, is easier to repair and upgrade, and lasts longer; add a UPS for power cuts.
+---
+
+<form id="pbForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel">
+        <span class="t-label">What will you use it for? (tick all)</span>
+        <div class="t-grid t-gap">
+            <label class="t-check"><input type="checkbox" name="use" value="study" checked> Classes, browsing, documents</label>
+            <label class="t-check"><input type="checkbox" name="use" value="office"> Office, Excel, email</label>
+            <label class="t-check"><input type="checkbox" name="use" value="tally"> Tally, billing, GST</label>
+            <label class="t-check"><input type="checkbox" name="use" value="cctv"> CCTV viewing</label>
+            <label class="t-check"><input type="checkbox" name="use" value="coding"> Programming</label>
+            <label class="t-check"><input type="checkbox" name="use" value="photo"> Photo editing, Canva</label>
+            <label class="t-check"><input type="checkbox" name="use" value="video"> Video editing</label>
+            <label class="t-check"><input type="checkbox" name="use" value="gaming"> Gaming</label>
+            <label class="t-check"><input type="checkbox" name="use" value="cad"> AutoCAD, 3D</label>
+        </div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><span class="t-label" id="lbl-pbt">Type</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-pbt"><input type="radio" name="type" id="pb1" value="laptop" checked><label for="pb1">Laptop</label><input type="radio" name="type" id="pb2" value="desktop"><label for="pb2">Desktop</label></div></div>
+            <div class="t-field"><label for="pbYears">Keep it for</label><select class="f-select" id="pbYears" name="years"><option value="3">2–3 years</option><option value="5" selected>4–5 years</option><option value="7">6+ years</option></select></div>
+            <div class="t-field"><span class="t-label" id="lbl-pbb">Budget</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-pbb"><input type="radio" name="budget" id="pbb1" value="tight" checked><label for="pbb1">Tight</label><input type="radio" name="budget" id="pbb2" value="ok"><label for="pbb2">Comfortable</label></div></div>
+            <label class="t-check"><input type="checkbox" name="carry"> I carry it daily</label>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Ask the shop for</h2><div id="pbOut"></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="pbWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Get options from us</button><button type="button" class="t-btn" id="pbCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy list</button></div></div>
+</form>

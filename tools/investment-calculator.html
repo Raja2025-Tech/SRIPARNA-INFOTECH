@@ -1,0 +1,44 @@
+---
+layout: tool
+slug: investment-calculator
+title: FD, RD & SIP Calculator – Maturity Value, Year-by-Year Table, Inflation | Sriparna Infotech
+description: 'Calculate fixed deposit, recurring deposit (Indian bank quarterly method), SIP with yearly step-up and lump-sum growth. Year-by-year table, chart, CSV and value in today''s money after inflation.'
+eyebrow: FD, RD & SIP
+h1: FD, RD and SIP Calculator
+subtitle: See what your savings grow to, year by year, and what that money will really be worth after inflation.
+bn: FD, RD, SIP — কত বছরে কত টাকা হবে, বছরভিত্তিক হিসাব ও চার্ট সহ।
+cta_title: Running a small business?
+cta_text: We set up computers, billing and accounting software for shops and offices in Barasat.
+wa_text: Hi Sriparna Infotech, I need a computer for accounts.
+scripts:
+  - /assets/js/tools/investment-calculator.js
+faqs:
+  - q: How do banks calculate RD maturity?
+    a: Indian banks compound recurring deposit interest every quarter on each monthly instalment. This calculator uses the same method, so the result matches bank RD calculators closely.
+  - q: What is SIP step-up?
+    a: Increasing your monthly SIP by a fixed percentage every year, usually as your salary grows. Even a 10% yearly step-up makes a large difference over 15 to 20 years.
+  - q: Why show the value in today's money?
+    a: Prices rise every year. Today's money figure shows what the final amount can buy at today's prices, so you can plan realistically.
+---
+
+<form id="ivForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <div class="t-panel">
+        <div class="t-seg" role="radiogroup" aria-label="Investment type">
+            <input type="radio" name="kind" id="iv1" value="fd" checked><label for="iv1">FD</label>
+            <input type="radio" name="kind" id="iv2" value="rd"><label for="iv2">RD</label>
+            <input type="radio" name="kind" id="iv3" value="sip"><label for="iv3">SIP</label>
+            <input type="radio" name="kind" id="iv4" value="lump"><label for="iv4">Lump sum</label>
+        </div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="ivAmt" id="ivAmtL">Deposit (₹)</label><input class="f-input" id="ivAmt" name="amt" value="100000" inputmode="decimal"></div>
+            <div class="t-field"><label for="ivRate">Interest / return % per year</label><input class="f-input" id="ivRate" name="rate" value="7.1" inputmode="decimal"></div>
+            <div class="t-field"><label for="ivYears">Years</label><input class="f-input" id="ivYears" name="years" value="5" inputmode="numeric"></div>
+            <div class="t-field" data-k="fd"><label for="ivComp">Interest added</label><select class="f-select" id="ivComp" name="comp"><option value="4">Every quarter (most banks)</option><option value="12">Every month</option><option value="2">Every half year</option><option value="1">Every year</option></select></div>
+            <div class="t-field" data-k="sip" hidden><label for="ivStep">Increase SIP every year by %</label><input class="f-input" id="ivStep" name="step" value="10" inputmode="decimal"></div>
+            <div class="t-field"><label for="ivInfl">Inflation %</label><input class="f-input" id="ivInfl" name="infl" value="6" inputmode="decimal"></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Result</h2><div id="ivOut"></div><div class="t-chart" id="ivChart"></div>
+        <div class="t-actions"><button type="button" class="t-btn" id="ivCsv"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Download table</button><button type="button" class="t-btn" data-share="ivForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button></div></div>
+</form>
+<div class="t-panel t-gap"><h2>Year by year</h2><div id="ivTable"></div></div>

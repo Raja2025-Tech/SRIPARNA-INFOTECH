@@ -12,6 +12,7 @@ on:
       - "**/*.html"
       - "assets/js/tools/**"
       - "_data/tools.yml"
+      - "_data/tool_cats.yml"
   workflow_dispatch:
 
 permissions:

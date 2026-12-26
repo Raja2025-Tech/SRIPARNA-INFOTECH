@@ -1,0 +1,37 @@
+---
+layout: tool
+slug: typing-test
+title: Typing Speed Test – 1, 2, 5, 10 Minute English Typing Test with Net WPM | Sriparna Infotech
+description: 'Practise for government and data-entry typing tests with 1, 2, 5 or 10-minute tests. Office-style passages, numbers, net and gross WPM, accuracy, mistake list and your progress history.'
+eyebrow: Typing Test
+h1: Typing Speed Test
+subtitle: Practise for clerk, data-entry and court typing tests with office-style passages, a real timer, net words per minute and a list of your mistakes.
+bn: সরকারি চাকরির টাইপিং টেস্টের প্র্যাকটিস — নেট WPM, ভুলের তালিকা সহ।
+cta_title: Learning computer for a job?
+cta_text: Ask us about computer basics, typing practice and a good second-hand PC for home practice in Barasat.
+wa_text: Hi Sriparna Infotech, I want a computer for typing practice.
+scripts:
+  - /assets/js/tools/typing-test.js
+faqs:
+  - q: How is net WPM calculated?
+    a: Gross speed is characters typed divided by 5, per minute. Net speed takes away one word per minute for every wrong word, which is how most government typing tests are marked.
+  - q: What speed do government jobs ask for?
+    a: Many clerk posts ask for 30 to 35 words per minute in English, and stenographer and court posts often more. Check your notice for the exact speed and duration.
+  - q: Can I practise with my own passage?
+    a: Yes. Choose Your own text and paste any passage. Pasting into the typing box is turned off, as in real tests.
+---
+
+<div class="t-panel">
+    <div class="t-grid three">
+        <div class="t-field"><label for="ttDur">Test length</label><select class="f-select" id="ttDur"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option></select></div>
+        <div class="t-field"><label for="ttKind">Passage</label><select class="f-select" id="ttKind"><option value="office">Office / government</option><option value="general">General</option><option value="numbers">Numbers and symbols</option><option value="custom">Your own text</option></select></div>
+        <div class="t-field"><label for="ttGoal">Target speed (WPM)</label><input class="f-input" type="number" id="ttGoal" value="30" min="5" max="150"></div>
+        <div class="t-field span-all" id="ttCustomW" hidden><label for="ttCustom">Paste your passage</label><textarea class="f-input" id="ttCustom" rows="3"></textarea></div>
+    </div>
+    <div class="t-gap tt-bar"><span class="tt-time" id="ttTime" aria-live="off">5:00</span><span><button type="button" class="t-btn" id="ttNew"><i class="fa-solid fa-rotate" aria-hidden="true"></i> New passage</button> <button type="button" class="t-btn" id="ttStop"><i class="fa-solid fa-stop" aria-hidden="true"></i> Finish</button></span></div>
+    <div class="tt-text t-gap" id="ttText" aria-label="Passage to type"></div>
+    <label class="sr-only" for="ttIn">Type here</label>
+    <textarea class="f-input t-gap" id="ttIn" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Start typing here…"></textarea>
+    <div id="ttRes" class="t-gap" aria-live="polite"></div>
+    <div id="ttHist"></div>
+</div>

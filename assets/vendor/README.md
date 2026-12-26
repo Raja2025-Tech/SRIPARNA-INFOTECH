@@ -1,0 +1,15 @@
+# Vendored libraries (Digital Tools)
+
+All run in the visitor's browser; nothing is uploaded. Loaded only on the tool pages that need them.
+
+| File | Library | Version | Licence | Used by |
+|---|---|---|---|---|
+| `qrcode.min.js` | qrcode-generator | 1.4.4 | MIT | QR generator, visiting card |
+| `pdf-lib.min.js` | pdf-lib | 1.17.1 | MIT | PDF tools, Sign PDF, passport sheet, scanner |
+| `pdfjs/` | pdf.js (pdfjs-dist) | 4.10.38 | Apache-2.0 | PDF tools, PDF to image / Word, Sign PDF |
+| `qpdf/` | qpdf-wasm (qpdf compiled to WebAssembly) | 0.3.1 | wrapper ISC, qpdf Apache-2.0 | PDF Password Remover, Protect PDF |
+| `heic2any.min.js` | heic2any (libheif) | 0.0.4 | MIT (libheif LGPL-3.0) | HEIC to JPG |
+| `selfie/` | @mediapipe/selfie_segmentation | 0.1.1675465747 | Apache-2.0 | Passport photo, background remover |
+| `jsbarcode.min.js` | JsBarcode | 3.11.6 | MIT | Barcode generator |
+
+Update by downloading the same package version from npm and replacing the files; keep the file names, since the tool scripts load them by path.

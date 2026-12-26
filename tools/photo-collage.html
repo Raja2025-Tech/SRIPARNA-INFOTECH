@@ -1,0 +1,42 @@
+---
+layout: tool
+slug: photo-collage
+title: Photo Collage Maker – 2 to 9 Photos, Layouts, Caption, Free | Sriparna Infotech
+description: 'Put 2 to 9 photos in one picture with ready layouts, spacing, rounded corners, background colour and a caption in any language. Sizes for WhatsApp, Instagram, status and A4 print.'
+eyebrow: Photo Collage
+h1: Photo Collage Maker
+subtitle: Show a shop's products, a family event or before-and-after work in one neat picture, ready for WhatsApp, Facebook or printing.
+bn: অনেকগুলো ছবি এক ফ্রেমে — লেআউট, ক্যাপশন সহ কোলাজ।
+cta_title: Want your collage printed or framed?
+cta_text: Photo prints, frames and posters at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I want a photo collage printed.
+scripts:
+  - /assets/js/tools/photo-collage.js
+faqs:
+  - q: How do I move a photo inside its box?
+    a: Drag it with your finger or mouse. On a computer, scroll over a photo to zoom into it.
+  - q: Which size should I choose?
+    a: Portrait 4:5 for WhatsApp and Facebook feeds, Square for Instagram, Status for WhatsApp status and stories, and A4 for printing.
+  - q: Can I write the caption in Bengali?
+    a: Yes, type it with a Bengali or Hindi keyboard.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <label class="t-drop" id="clDrop"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><strong>Add photos</strong><span>2 to 9 · add more any time</span><input type="file" accept="image/*" multiple></label>
+        <p class="t-note" id="clMsg" aria-live="polite"></p>
+        <div class="t-thumbs" id="clList"></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="clLayout">Layout</label><select class="f-select" id="clLayout"><option value="grid">Grid</option></select></div>
+            <div class="t-field"><label for="clSize">Size</label><select class="f-select" id="clSize"><option value="pt">Portrait 4:5</option><option value="sq">Square</option><option value="ls">Landscape 3:2</option><option value="st">Status / story</option><option value="a4">A4 print</option></select></div>
+            <div class="t-field"><label for="clGap">Spacing</label><input type="range" class="t-range" id="clGap" min="0" max="100" value="35"></div>
+            <div class="t-field"><label for="clRad">Rounded corners</label><input type="range" class="t-range" id="clRad" min="0" max="100" value="25"></div>
+            <div class="t-field"><label for="clBg">Background</label><input class="f-input" type="color" id="clBg" value="#ffffff"></div>
+            <div class="t-field"><label for="clFmt">Save as</label><select class="f-select" id="clFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+            <div class="t-field"><label for="clCap">Caption (optional)</label><input class="f-input" id="clCap" maxlength="60"></div>
+            <div class="t-field"><label for="clCapC">Caption colour</label><input class="f-input" type="color" id="clCapC" value="#0f172a"></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky"><h2>Collage</h2><div class="t-canvas-wrap"><canvas id="clCanvas" aria-label="Collage preview, drag a photo to move it"></canvas></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="clSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button><button type="button" class="t-btn" id="clShuffle"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Shuffle</button></div></div>
+</div>

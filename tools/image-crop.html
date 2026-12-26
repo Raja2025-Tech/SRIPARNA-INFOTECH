@@ -1,0 +1,48 @@
+---
+layout: tool
+slug: image-crop
+title: Crop, Rotate & Flip Photo – WhatsApp DP, YouTube Thumbnail, Instagram Size | Sriparna Infotech
+description: 'Crop a photo to any ratio or a ready size: WhatsApp DP, Instagram post and story, YouTube thumbnail, Facebook cover, A4. Rotate, flip and straighten a tilted photo. Free and private.'
+eyebrow: Crop & Rotate
+h1: Crop, Rotate, Flip and Straighten
+subtitle: Get a photo to exactly the shape a website, a profile or a print needs, and fix a tilted picture with one slider.
+bn: ছবি কাটুন, ঘোরান, সোজা করুন — WhatsApp DP, YouTube, Instagram সাইজ।
+cta_title: Need photos printed or edited?
+cta_text: Photo printing, framing and edits at our shop in Nabapally, Barasat.
+wa_text: Hi Sriparna Infotech, I need help with photos.
+scripts:
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/image-crop.js
+faqs:
+  - q: How do I crop for a WhatsApp profile picture?
+    a: Choose WhatsApp / profile DP (square), drag the photo so the face is in the middle, zoom with the slider and download. WhatsApp shows the centre as a circle, so leave a little space around the face.
+  - q: How do I straighten a tilted photo of a document or a building?
+    a: Move the Straighten slider until the lines look level. The photo is zoomed in slightly so no empty corners appear.
+  - q: Will cropping reduce quality?
+    a: Tick Keep full resolution to save the cropped area at the photo's own pixel size. Ready sizes like YouTube thumbnail are saved at the exact size the site wants.
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="crDrop"><i class="fa-solid fa-crop-simple" aria-hidden="true"></i><strong>Choose a photo</strong><span>or drop it here</span><input type="file" accept="image/*"></label>
+</div>
+<div class="t-split t-gap" id="crWork" hidden>
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field span-all"><label for="crPreset">Shape / size</label><select class="f-select" id="crPreset"><option value="free">Free ratio…</option><option value="sq">Square 1:1 (1080 px)</option><option value="dp">WhatsApp / profile DP</option><option value="ig">Instagram portrait 4:5</option><option value="story">Status / story 9:16</option><option value="yt">YouTube thumbnail 16:9</option><option value="wa">Full HD wallpaper 16:9</option><option value="fb">Facebook cover</option><option value="a4">A4 page</option><option value="p43">Photo 4:3</option><option value="p32">Photo 3:2</option></select></div>
+            <div class="t-field span-all" id="crFreeW"><label for="crRw">Ratio width : height</label><div class="t-inline"><input class="f-input" type="number" id="crRw" value="3" min="1" aria-label="Ratio width"><span class="t-unit">:</span><input class="f-input" type="number" id="crRh" value="2" min="1" aria-label="Ratio height"></div></div>
+            <div class="t-field"><label for="crZoom">Zoom</label><input type="range" class="t-range" id="crZoom" min="30" max="500" value="100"></div>
+            <div class="t-field"><label for="crAngle">Straighten <span id="crAngleV">0°</span></label><input type="range" class="t-range" id="crAngle" min="-20" max="20" step="0.5" value="0"></div>
+            <div class="t-field"><label for="crFmt">Save as</label><select class="f-select" id="crFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+            <div class="t-field"><label for="crBg">Fill colour (when fitted)</label><input class="f-input" type="color" id="crBg" value="#ffffff"></div>
+            <label class="t-check span-all"><input type="checkbox" id="crFull"> Keep full resolution (ignore ready size)</label>
+        </div>
+        <div class="t-actions">
+            <button type="button" class="t-btn" id="crRot"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Rotate 90°</button>
+            <button type="button" class="t-btn" id="crFlipH"><i class="fa-solid fa-left-right" aria-hidden="true"></i> Flip</button>
+            <button type="button" class="t-btn" id="crFlipV"><i class="fa-solid fa-up-down" aria-hidden="true"></i> Flip vertical</button>
+            <button type="button" class="t-btn" id="crFit"><i class="fa-solid fa-expand" aria-hidden="true"></i> Fit whole photo</button>
+        </div>
+    </div>
+    <div class="t-panel t-sticky"><h2>Drag to position</h2><div class="t-canvas-wrap"><canvas id="crCanvas" width="300" height="300" aria-label="Crop area, drag to move"></canvas></div><p class="t-note" id="crInfo" aria-live="polite"></p>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="crSave"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button></div></div>
+</div>
