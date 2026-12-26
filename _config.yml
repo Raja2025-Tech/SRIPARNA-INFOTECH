@@ -23,6 +23,7 @@ plugins:
 # Ruby/Node entries are repeated here.
 exclude:
   - CLAUDE.md
+  - assets/vendor/README.md   # library notes for contributors, not a page
   - .claude
   - Gemfile
   - Gemfile.lock
