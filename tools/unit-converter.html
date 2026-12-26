@@ -2,7 +2,7 @@
 layout: tool
 slug: unit-converter
 title: Tech Unit Converter – GB to TB, Mbps to MB/s, Watts to VA | Sriparna Infotech
-description: Free tech unit converter. Convert GB, TB and MB, Mbps to MB/s, file download time, watts to VA and amps, cm to pixels and feet to metres, with plain explanations.
+description: 'Free tech unit converter: GB/TB, Mbps to MB/s, download time, watts to VA, cm to pixels, feet to metres, screen size in cm, power bank mAh to Wh and appliance electricity cost.'
 eyebrow: Unit Converter
 h1: Tech Unit Converter
 subtitle: The conversions people in IT and electronics need every day — storage, internet speed, download time, power, screen and print size, and length.
@@ -17,6 +17,8 @@ faqs:
     a: Disk makers count 1 TB as 1,000,000,000,000 bytes, while Windows counts in binary units where 1 GB is 1,073,741,824 bytes. The same space therefore shows as about 931 GB. Nothing is missing.
   - q: My plan is 100 Mbps. Why do downloads show about 12 MB/s?
     a: Internet speed is sold in megabits per second (Mbps) and downloads show megabytes per second (MB/s). One byte is 8 bits, so 100 Mbps is at most 12.5 MB/s, a little less in practice.
+  - q: How big is a 24-inch or 32-inch screen in cm?
+    a: Screen sizes are measured corner to corner. A 24-inch 16:9 monitor is about 53 × 30 cm and a 32-inch TV about 71 × 40 cm. The Screen size tab works it out for any size and shape.
   - q: How do I convert watts to VA for a UPS?
     a: Divide the watts by the power factor. Most small UPS units have a power factor of about 0.6, so a 300 W load needs a UPS of at least 500 VA. Add some headroom on top.
 ---
@@ -29,6 +31,9 @@ faqs:
         <button type="button" class="t-tab" role="tab" id="tab-pw" aria-controls="pan-pw" aria-selected="false" tabindex="-1">Power</button>
         <button type="button" class="t-tab" role="tab" id="tab-px" aria-controls="pan-px" aria-selected="false" tabindex="-1">cm ↔ pixels</button>
         <button type="button" class="t-tab" role="tab" id="tab-ln" aria-controls="pan-ln" aria-selected="false" tabindex="-1">Length</button>
+        <button type="button" class="t-tab" role="tab" id="tab-sc" aria-controls="pan-sc" aria-selected="false" tabindex="-1">Screen size</button>
+        <button type="button" class="t-tab" role="tab" id="tab-bt" aria-controls="pan-bt" aria-selected="false" tabindex="-1">Battery</button>
+        <button type="button" class="t-tab" role="tab" id="tab-el" aria-controls="pan-el" aria-selected="false" tabindex="-1">Electricity bill</button>
     </div>
     <div id="pan-st" role="tabpanel" aria-labelledby="tab-st" class="u-pan" data-k="st"></div>
     <div id="pan-sp" role="tabpanel" aria-labelledby="tab-sp" class="u-pan" data-k="sp" hidden></div>
@@ -36,4 +41,7 @@ faqs:
     <div id="pan-pw" role="tabpanel" aria-labelledby="tab-pw" class="u-pan" data-k="pw" hidden></div>
     <div id="pan-px" role="tabpanel" aria-labelledby="tab-px" class="u-pan" data-k="px" hidden></div>
     <div id="pan-ln" role="tabpanel" aria-labelledby="tab-ln" class="u-pan" data-k="ln" hidden></div>
+    <div id="pan-sc" role="tabpanel" aria-labelledby="tab-sc" class="u-pan" data-k="sc" hidden></div>
+    <div id="pan-bt" role="tabpanel" aria-labelledby="tab-bt" class="u-pan" data-k="bt" hidden></div>
+    <div id="pan-el" role="tabpanel" aria-labelledby="tab-el" class="u-pan" data-k="el" hidden></div>
 </div>

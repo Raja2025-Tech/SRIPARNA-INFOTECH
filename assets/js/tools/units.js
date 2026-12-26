@@ -58,5 +58,27 @@
             }
         }
     };
+    P.sc = {
+        html: '<div class="t-grid">' + inp('scD', 24, 'Diagonal', '<span class="t-unit">inch</span>') + '<div class="t-field"><label for="scA">Shape</label>' + sel('scA', [['16:9', '16:9 (TV, monitor, laptop)'], ['16:10', '16:10'], ['21:9', '21:9 (ultrawide)'], ['4:3', '4:3 (old monitor)'], ['3:2', '3:2']], '16:9') + '</div>' + inp('scR', 1920, 'Horizontal pixels (optional)', '<span class="t-unit">px</span>') + '</div><div class="t-result t-gap" id="scOut"></div>',
+        run() {
+            const D = num($('#scD').value), [a, b] = $('#scA').value.split(':').map(Number), k = D / Math.hypot(a, b), w = a * k, h = b * k, px = num($('#scR').value);
+            $('#scOut').innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>' + f(w * 2.54, 1) + ' × ' + f(h * 2.54, 1) + ' cm</b><span>visible screen</span></div><div class="t-stat"><b>' + f(w, 1) + ' × ' + f(h, 1) + '"</b><span>inches</span></div><div class="t-stat"><b>' + f(D * 2.54, 1) + ' cm</b><span>diagonal</span></div>' + (px ? '<div class="t-stat"><b>' + f(px / w, 0) + ' PPI</b><span>sharpness</span></div>' : '') + '</div><p class="t-note">The outer frame adds 1–4 cm. Comfortable viewing distance for Full HD is about ' + f(D * 2.54 * 1.6 / 100, 1) + ' m.</p>';
+        }
+    };
+    P.bt = {
+        html: '<div class="t-grid">' + inp('btM', 10000, 'Capacity', '<span class="t-unit">mAh</span>') + inp('btV', 3.7, 'Cell voltage', '<span class="t-unit">V</span>') + inp('btP', 5000, 'Phone battery', '<span class="t-unit">mAh</span>') + inp('btW', 18, 'Charger', '<span class="t-unit">W</span>') + '</div><div class="t-result t-gap" id="btOut"></div>',
+        run() {
+            const wh = num($('#btM').value) * num($('#btV').value, 3.7) / 1000, phone = num($('#btP').value), chg = Math.max(1, num($('#btW').value, 18));
+            const charges = phone ? wh * 0.65 / (phone * 3.85 / 1000) : 0;
+            $('#btOut').innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>' + f(wh, 1) + ' Wh</b><span>energy stored</span></div>' + (phone ? '<div class="t-stat"><b>' + f(charges, 1) + '×</b><span>full phone charges (power bank)</span></div>' : '') + '<div class="t-stat"><b>' + f(wh / chg / 0.8 * 60, 0) + ' min</b><span>to charge fully at ' + chg + ' W (about)</span></div></div><p class="t-note">Power banks lose about a third of their energy in conversion, which is why a 10,000 mAh bank charges a 5,000 mAh phone about 1.3 times, not twice. Airlines allow power banks up to 100 Wh in cabin baggage.</p>';
+        }
+    };
+    P.el = {
+        html: '<div class="t-grid">' + inp('elW', 150, 'Device power', '<span class="t-unit">W</span>') + inp('elH', 8, 'Hours per day', '') + inp('elR', 8, 'Rate per unit (kWh)', '<span class="t-unit">₹</span>') + '</div><div class="t-result t-gap" id="elOut"></div>',
+        run() {
+            const kwh = num($('#elW').value) * num($('#elH').value) / 1000, r = num($('#elR').value);
+            $('#elOut').innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>₹' + f(kwh * 30 * r, 0) + '</b><span>per month</span></div><div class="t-stat"><b>' + f(kwh, 2) + '</b><span>units per day</span></div><div class="t-stat"><b>' + f(kwh * 30, 1) + '</b><span>units per month</span></div><div class="t-stat"><b>₹' + f(kwh * 365 * r, 0) + '</b><span>per year</span></div></div><p class="t-note">Enter the per-unit rate from your electricity bill; slab rates differ. A desktop PC on 8 hours a day uses about as much as a ceiling fan running all day.</p>';
+        }
+    };
     $$('.u-pan').forEach(p => { const s = P[p.dataset.k]; p.innerHTML = s.html; p.addEventListener('input', () => s.run()); s.run(); });
 })();

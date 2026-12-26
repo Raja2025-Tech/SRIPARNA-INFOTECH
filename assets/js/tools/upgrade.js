@@ -37,11 +37,40 @@
             (cls === 'bad' ? '<p class="t-note">Buying new? For ' + (use === 'office' ? 'office and Tally' : use === 'basic' ? 'everyday use' : 'editing or gaming') + ' look for at least: ' + (heavy ? 'Core i5/Ryzen 5 (recent), 16 GB RAM, 512 GB SSD, dedicated graphics' : 'Core i3/Ryzen 3 (recent), 8 GB RAM, 512 GB SSD') + '. Avoid any computer with a hard disk only.</p>' : '');
         last = { dev, age, cpuK, ram, disk, use, ups, verdict };
     }
+    let detected = '';
+    $('#upDetect').addEventListener('click', async () => {
+        const facts = [], set = (n, v) => { const el = form.elements[n]; if (el) { if (el instanceof RadioNodeList) el.value = v; else el.value = v; } };
+        const cores = navigator.hardwareConcurrency, mem = navigator.deviceMemory;
+        let gpu = '';
+        try { const gl = document.createElement('canvas').getContext('webgl'); const ext = gl && gl.getExtension('WEBGL_debug_renderer_info'); gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) {}
+        let os = '';
+        try { if (navigator.userAgentData) { const h = await navigator.userAgentData.getHighEntropyValues(['platform', 'platformVersion']); os = h.platform; if (h.platform === 'Windows') os += +h.platformVersion.split('.')[0] >= 13 ? ' 11' : ' 10 or older'; } } catch (e) {}
+        if (!os) os = /Windows/.test(navigator.userAgent) ? 'Windows' : /Mac/.test(navigator.userAgent) ? 'macOS' : /Android/.test(navigator.userAgent) ? 'Android' : /Linux/.test(navigator.userAgent) ? 'Linux' : '';
+        if (/Android|iPhone|iPad/.test(navigator.userAgent)) { $('#upDet').textContent = 'This looks like a phone or tablet. Open this page on the laptop or PC you want to check.'; return; }
+        if (cores) facts.push(cores + ' processor threads');
+        if (mem) { facts.push((mem >= 8 ? '8 GB or more' : mem + ' GB') + ' memory (browser estimate)'); set('ram', mem >= 8 ? (mem > 8 ? '16' : '8') : mem <= 2 ? '2' : '4'); }
+        const g = gpu.replace(/ANGLE \(|\)|Direct3D.*|vs_.*|, D3D.*|OpenGL.*/g, '').replace(/\s+/g, ' ').trim();
+        if (g) facts.push('graphics: ' + (g.length > 60 ? g.slice(0, 60) + '…' : g));
+        if (os) facts.push(os);
+        let cpu = null;
+        if (/Iris\(R\) Xe|Iris Xe|Arc|UHD Graphics (7|A7)\d\d/i.test(gpu)) cpu = 'new';
+        else if (/UHD Graphics (6[0-9]{2})/i.test(gpu)) cpu = 'new';
+        else if (/HD Graphics (5[0-9]{2}|6[0-9]{2})\b/i.test(gpu)) cpu = 'mid2';
+        else if (/HD Graphics (4[6-9]\d\d|5[0-9]{3}|6000|4400|4600|5500|6100)/i.test(gpu)) cpu = 'mid1';
+        else if (/HD Graphics( 2000| 2500| 3000| 4000)?\b/i.test(gpu) && !/\d{3}/.test(g.replace(/.*HD Graphics/i, ''))) cpu = 'old';
+        else if (/Radeon(\(TM\))? (Vega|Graphics|\d{3}M)|Radeon RX Vega/i.test(gpu) && /AMD/i.test(gpu)) cpu = 'ryzen';
+        if (cpu) set('cpu', cpu);
+        if (cores && cores <= 2 && !cpu) set('cpu', 'low');
+        if (/Windows 10/.test(os)) form.elements.pWin.checked = form.elements.pWin.checked || cpu !== 'new';
+        detected = facts.join(', ');
+        $('#upDet').innerHTML = facts.length ? 'Found: ' + esc(detected) + '. ' + (cpu ? 'Processor generation guessed from the graphics chip — check it in Settings → System → About.' : 'Pick the processor yourself from Settings → System → About.') + ' Disk type can\'t be read by a browser: check Task Manager → Performance → Disk.' : 'Your browser does not share these details. Fill in the form from Settings → System → About.';
+        run(); form._sit.save();
+    });
     persist(form, 'upgrade');
     form.addEventListener('input', run);
     $('#upWa').addEventListener('click', () => {
         if (!last) return;
-        const t = 'Hi Sriparna Infotech, I used your upgrade advisor.\n\nDevice: ' + last.dev + ', about ' + last.age + ' years old\nProcessor: ' + CPU_NAME[last.cpuK] + '\nRAM: ' + (last.ram ? last.ram + ' GB' : 'not sure') + '\nStorage: ' + last.disk.toUpperCase() + '\n\nSuggested: ' + last.ups.map(u => u[0]).join(', ') + '\n\nPlease tell me the cost.';
+        const t = 'Hi Sriparna Infotech, I used your upgrade advisor.\n\nDevice: ' + last.dev + ', about ' + last.age + ' years old\nProcessor: ' + CPU_NAME[last.cpuK] + '\nRAM: ' + (last.ram ? last.ram + ' GB' : 'not sure') + '\nStorage: ' + last.disk.toUpperCase() + (detected ? '\nDetected: ' + detected : '') + '\n\nSuggested: ' + last.ups.map(u => u[0]).join(', ') + '\n\nPlease tell me the cost.';
         openWa(t, 'Upgrade Advisor WhatsApp');
     });
     run();

@@ -24,9 +24,10 @@ faqs:
 <form id="pcForm" autocomplete="off" onsubmit="return false">
     <div class="t-panel">
         <h2>How much do you print?</h2>
-        <div class="t-grid three">
+        <div class="t-grid">
             <div class="t-field"><label for="pages">Pages per month</label><input class="f-input" type="number" id="pages" name="pages" value="300" min="1" inputmode="numeric"></div>
             <div class="t-field"><label for="color">Colour pages</label><div class="t-inline"><input class="f-input" type="number" id="color" name="color" value="10" min="0" max="100" inputmode="numeric"><span class="t-unit">%</span></div></div>
+            <div class="t-field"><label for="paper">Paper cost per sheet (₹, optional)</label><input class="f-input" type="number" id="paper" name="paper" value="0" min="0" step="0.01" inputmode="decimal"><small>A 500-sheet ream ÷ 500</small></div>
             <div class="t-field"><label for="years">Compare over</label><select class="f-select" id="years" name="years"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></div>
         </div>
     </div>
@@ -47,5 +48,8 @@ faqs:
     <div class="t-panel" aria-live="polite">
         <h2>Result</h2>
         <div id="pcOut"></div>
+        <h3>Total cost over time</h3>
+        <div id="pcChart" class="t-chart"></div>
+        <div class="t-actions"><button type="button" class="t-btn" data-share="pcForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button><button type="button" class="t-btn" data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button></div>
     </div>
 </form>

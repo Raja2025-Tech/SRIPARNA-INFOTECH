@@ -34,7 +34,8 @@ faqs:
         </div>
         <div class="t-meter"><span id="ncBar"></span></div>
         <p class="t-note" id="ncMsg" aria-live="polite">Press Start. The test takes about 20 seconds and uses roughly 30–60 MB of data.</p>
-        <div class="t-actions"><button type="button" class="t-btn primary" id="ncGo"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Start test</button></div>
+        <div class="t-field"><label for="ncWhere">Where are you testing? (optional)</label><input class="f-input" id="ncWhere" list="ncPlaces" placeholder="e.g. Bedroom, Shop counter, Near router"><datalist id="ncPlaces"><option value="Near router"><option value="Bedroom"><option value="Living room"><option value="Top floor"><option value="Shop counter"><option value="CCTV recorder spot"></datalist><small>Test from each room to find Wi-Fi dead spots</small></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="ncGo"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Start test</button><button type="button" class="t-btn" id="ncCopy" disabled><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy result</button></div>
         <h3>Your IP address</h3>
         <div class="t-table-wrap"><table class="t-table"><tbody>
             <tr><td>IP address</td><td id="ncIp">Press Start to check</td></tr>
@@ -46,5 +47,9 @@ faqs:
         <h2>What it's enough for</h2>
         <div id="ncOut"><p class="t-note">Results appear here after the test.</p></div>
         <div class="t-field t-gap"><label for="ncCams">CCTV cameras you want to watch at once</label><input class="f-input" type="number" id="ncCams" value="4" min="1" max="64" inputmode="numeric"><small>Run this test at the place where the recorder is</small></div>
+        <div class="t-field t-gap"><label for="ncPlan">Your plan speed (Mbps, optional)</label><input class="f-input" type="number" id="ncPlan" min="1" max="10000" inputmode="numeric" placeholder="e.g. 100"></div>
+        <h3>Your tests on this device</h3>
+        <div id="ncHist"><p class="t-note">Each test is saved here (only on this device) so you can compare rooms and times of day.</p></div>
+        <div class="t-actions"><button type="button" class="t-btn small" id="ncClear" hidden><i class="fa-solid fa-trash" aria-hidden="true"></i> Clear history</button><button type="button" class="t-btn small wa" id="ncWa" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send results for Wi-Fi help</button></div>
     </div>
 </div>

@@ -10,7 +10,8 @@
   icon: video
   accent: sky
   tag: PLAN
-  desc: Answer a few questions about your home or shop and get the full kit list — cameras, DVR/NVR, hard disk, cable and power backup — ready to send for a quote.
+  desc: "Plan by quick count or area by area. Get cameras with the right lens, DVR/NVR, hard disk, cable, power and backup — then print it or send it for a quote."
+  keys: quote camera lens dvr nvr installation security
 - slug: problem-solver
   group: solver
   name: Device Problem Solver
@@ -18,7 +19,8 @@
   icon: stethoscope
   accent: vio
   tag: FIX
-  desc: Laptop slow, printer jammed, Wi-Fi gone or CCTV offline? Try the safe free fixes first, step by step. If it still fails, book a visit with the problem already explained.
+  desc: "28 common problems across laptops, printers, Wi-Fi, CCTV and phones. Search in your own words, try the safe free fixes step by step, and book a visit with everything already explained."
+  keys: repair troubleshoot fix slow not working hang error
 - slug: exam-photo-signature
   group: solver
   name: Exam Photo & Signature Maker
@@ -26,7 +28,8 @@
   icon: id-card
   accent: em
   tag: FORMS
-  desc: Paste the photo rule from your exam notice and the tool reads the size, pixels and format for you. Cleans a phone photo of your signature and adds name and date when asked.
+  desc: "Paste the photo rule from your notice and it reads pixels, KB and format. Auto-crops and cleans signatures, brightens photos, adds name and date, and prints passport photo sheets."
+  keys: resize kb exam form ssc upsc ibps bank wbjee passport photo sheet signature resize
 - slug: upgrade-or-replace
   group: solver
   name: Upgrade or Replace Advisor
@@ -34,7 +37,8 @@
   icon: scale-balanced
   accent: amb
   tag: DECIDE
-  desc: Find out whether an SSD or RAM upgrade will make your old laptop or PC feel new again, or whether buying new makes more sense.
+  desc: "Detects your computer's details in one tap, then tells you whether an SSD or RAM upgrade will make it feel new again — or whether buying new makes more sense."
+  keys: ssd ram laptop old slow buy new windows 11
 - slug: printer-cost
   group: solver
   name: Printer Cost per Page
@@ -42,7 +46,8 @@
   icon: print
   accent: sky
   tag: SAVE
-  desc: Compare ink tank, cartridge and laser printers by what each page really costs you, and see how much refilling saves in a year.
+  desc: "Compare ink tank, cartridge and laser printers by real cost per page, with a cost-over-time chart and payback period."
+  keys: ink tank cartridge laser toner refill epson hp canon brother
 - slug: power-backup
   group: solver
   name: Power Backup Calculator
@@ -50,7 +55,8 @@
   icon: car-battery
   accent: vio
   tag: POWER
-  desc: Keep Wi-Fi, CCTV or your computer running through power cuts. Pick your devices and hours to see the UPS or inverter size and battery you need.
+  desc: "Size a UPS, inverter or router mini-UPS for your devices and power-cut hours, or find how long your current battery will last."
+  keys: ups inverter battery ah va power cut load shedding router
 - slug: net-check
   group: solver
   name: Internet Speed & IP Check
@@ -58,7 +64,8 @@
   icon: wifi
   accent: em
   tag: NET
-  desc: Test your speed and see your IP, then find out in plain words what that speed is enough for — CCTV on mobile, online classes, video calls and more.
+  desc: "Test speed and see your IP, then learn what it is enough for — CCTV on mobile, classes, calls. Save tests room by room to find Wi-Fi dead spots."
+  keys: speed test internet wifi ip ping broadband jio airtel
 - slug: emi-calculator
   group: solver
   name: EMI & No-Cost EMI Checker
@@ -66,7 +73,8 @@
   icon: indian-rupee-sign
   accent: amb
   tag: MONEY
-  desc: Work out the monthly EMI and total interest, and see what a "no-cost EMI" offer really costs once processing fees and GST are added.
+  desc: "Monthly EMI with full schedule and CSV, part-payment savings, the real cost of a \"no-cost EMI\", and what a flat interest rate really means."
+  keys: loan emi no cost emi flat rate interest laptop phone
 - slug: image-compressor
   group: everyday
   name: Image Resize, Compress & Convert
@@ -74,7 +82,8 @@
   icon: image
   accent: sky
   tag: IMAGE
-  desc: Shrink photos to an exact KB size, resize by pixels or cm, and convert between JPG, PNG and WebP. Works on many photos at once.
+  desc: "Shrink many photos to an exact KB size, resize, convert JPG/PNG/WebP, add a watermark and download all as one ZIP. Removes hidden location data."
+  keys: compress resize kb jpg png webp watermark zip batch
 - slug: pdf-tools
   group: everyday
   name: PDF Tools
@@ -82,7 +91,8 @@
   icon: file-pdf
   accent: vio
   tag: PDF
-  desc: Merge PDFs, turn phone photos of documents into one PDF under a size limit, split pages, and shrink scanned PDFs.
+  desc: "Photos to PDF under a size limit, merge, organize and rotate pages, add page numbers or a watermark, extract pages and shrink scans."
+  keys: pdf merge split compress rotate page number watermark jpg to pdf
 - slug: gst-calculator
   group: everyday
   name: GST Calculator
@@ -90,7 +100,8 @@
   icon: receipt
   accent: em
   tag: GST
-  desc: Add or remove GST at any rate and see the CGST, SGST or IGST split for your bill.
+  desc: "Add or remove GST at the new rates — and make a proper GST bill, estimate or quotation with HSN, tax split and amount in words."
+  keys: gst bill invoice quotation estimate hsn cgst sgst igst
 - slug: qr-generator
   group: everyday
   name: QR Code Generator
@@ -98,7 +109,8 @@
   icon: qrcode
   accent: amb
   tag: QR
-  desc: Make QR codes for UPI payments, Wi-Fi passwords, links, contact cards and text, and print a ready "Scan & Pay" card for your counter.
+  desc: "QR codes for UPI, Wi-Fi, WhatsApp, links and contacts — with your logo, colours and caption. Download PNG or SVG, or print a counter card."
+  keys: qr upi payment wifi whatsapp vcard logo
 - slug: password-generator
   group: everyday
   name: Password Generator
@@ -106,7 +118,8 @@
   icon: key
   accent: sky
   tag: SAFE
-  desc: Create strong passwords or easy-to-remember passphrases, and check how strong your current password is.
+  desc: "Strong passwords and passphrases, ten at once if you like. Check strength and whether a password has appeared in a data leak."
+  keys: password strong generator leak pwned wifi password
 - slug: unit-converter
   group: everyday
   name: Tech Unit Converter
@@ -114,7 +127,8 @@
   icon: right-left
   accent: vio
   tag: UNITS
-  desc: GB to TB, Mbps to MB/s, download time, watts to VA, cm to pixels and feet to metres. Also explains why a 1 TB drive shows 931 GB.
+  desc: "GB/TB, Mbps to MB/s, download time, watts to VA, cm to pixels, screen size, power bank mAh and appliance electricity cost."
+  keys: convert gb tb mbps watt va screen size mah electricity bill
 - slug: cctv-storage
   group: everyday
   name: CCTV Storage Calculator
@@ -122,7 +136,8 @@
   icon: hard-drive
   accent: em
   tag: HDD
-  desc: Find the hard disk size for your cameras and the number of days you want to keep, or how many days your current disk will hold.
+  desc: "Mix different cameras, frame rates and bitrates to find the hard disk you need, or how many days your disk will hold."
+  keys: hdd hard disk dvr nvr recording days tb
 - slug: age-calculator
   group: everyday
   name: Age Calculator
@@ -130,4 +145,5 @@
   icon: cake-candles
   accent: amb
   tag: AGE
-  desc: Your exact age in years, months and days on any date, such as the cut-off date in an exam or job notice.
+  desc: "Exact age on an exam cut-off date with age-limit and relaxation check, days between dates and working days."
+  keys: age date difference days cut off exam eligibility working days

@@ -15,6 +15,8 @@
         if (prob) parts.push(prob.name);
         trail.innerHTML = parts.map(p => '<span>' + esc(p) + '</span>').join('');
         back.hidden = !history.length; restart.hidden = !dev;
+        const pr = $('#psProg'); pr.hidden = !(prob && prob.steps.length); if (!pr.hidden) pr.firstElementChild.style.width = (step === -1 ? 100 : Math.min(100, step / prob.steps.length * 100)) + '%';
+        $('#psPrint').hidden = !(prob && prob.steps.length);
     }
     function go(fn) { history.push({ dev, prob, step, tried: tried.slice() }); fn(); render(); }
     function focusStage() { const h = stage.querySelector('h2, h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
@@ -43,6 +45,7 @@
         } else {
             const s = prob.steps[step];
             stage.innerHTML = '<div class="t-stepcard"><div class="t-stepcount">Step ' + (step + 1) + ' of ' + prob.steps.length + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p></div>' +
+                '<ol class="t-print-only t-printsteps">' + prob.steps.map(x => '<li><strong>' + esc(x.t) + '.</strong> ' + esc(x.d) + '</li>').join('') + '</ol>' +
                 '<div class="t-actions"><button type="button" class="t-btn primary" id="psFixed">' + icon('fa-solid fa-check') + ' This fixed it</button>' +
                 '<button type="button" class="t-btn" id="psNext">' + icon('fa-solid fa-arrow-right') + ' Still not working</button></div>';
             $('#psFixed').addEventListener('click', () => go(() => { tried.push(s.t + ' (fixed it)'); step = -1; }));
@@ -70,6 +73,18 @@
         });
     }
 
+    /* keyword search across every device and problem */
+    const sIn = $('#psSearch'), sOut = $('#psResults');
+    const ALIAS = { pc: 'laptop computer', computer: 'laptop', hang: 'slow', hanging: 'slow', freeze: 'slow', dead: "won't turn on power", off: 'turn on', net: 'internet wi-fi', wifi: 'wi-fi', dvr: 'cctv', nvr: 'cctv', camera: 'cctv', phone: 'mobile', charge: 'charging', virus: 'pop-ups', hot: 'heat', scan: 'scanner', ink: 'blank faded', toner: 'blank faded', paper: 'jam', water: 'water spilled', screen: 'screen display', sound: 'sound', audio: 'sound', speaker: 'sound', password: 'password', time: 'time date' };
+    const index = []; DATA.forEach(d => d.problems.forEach(p => index.push({ d, p, text: (d.name + ' ' + d.id + ' ' + p.name + ' ' + p.bn + ' ' + p.steps.map(x => x.t).join(' ')).toLowerCase() })));
+    sIn.addEventListener('input', () => {
+        const q = sIn.value.toLowerCase().trim(); if (q.length < 2) { sOut.hidden = true; return; }
+        const words = q.split(/\s+/).flatMap(w => [w].concat((ALIAS[w] || '').split(' ').filter(Boolean)));
+        const hits = index.map(it => ({ it, score: words.reduce((s, w) => s + (it.p.name.toLowerCase().indexOf(w) >= 0 ? 3 : 0) + (it.d.name.toLowerCase().indexOf(w) >= 0 || it.d.id === w ? 2 : 0) + (it.text.indexOf(w) >= 0 ? 1 : 0), 0) })).filter(h => h.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+        sOut.hidden = false;
+        sOut.innerHTML = hits.length ? hits.map((h, i) => '<button type="button" class="t-option" data-h="' + i + '">' + icon(h.it.d.icon) + '<span>' + esc(h.it.p.name) + '<small>' + esc(h.it.d.name) + ' · <span lang="bn">' + esc(h.it.p.bn) + '</span></small></span></button>').join('') : '<p class="t-note">No match. Pick the device below, or choose "Something else" to tell us directly.</p>';
+        sOut.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => { const h = hits[+b.dataset.h].it; sOut.hidden = true; sIn.value = ''; go(() => { dev = h.d; prob = h.p; step = 0; tried = []; }); event('tool_problem', { device: h.d.id, problem: h.p.id, via: 'search' }); }));
+    });
     back.addEventListener('click', () => { const h = history.pop(); if (!h) return; dev = h.dev; prob = h.prob; step = h.step; tried = h.tried; render(); });
     restart.addEventListener('click', () => { dev = prob = null; step = 0; tried = []; history = []; render(); });
     render(true);

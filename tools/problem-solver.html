@@ -2,7 +2,7 @@
 layout: tool
 slug: problem-solver
 title: Device Problem Solver – Fix Laptop, Printer, Wi-Fi & CCTV Problems | Sriparna Infotech
-description: Free step-by-step fixes for a slow or dead laptop, printer jams and blank prints, Wi-Fi with no internet, CCTV with no video and mobile charging problems. Book a visit if it still fails.
+description: Free step-by-step fixes for 28 common problems — slow or dead laptop, no sound, printer jams, Wi-Fi with no internet, CCTV no video or wrong time, phone not charging or in water. Book a visit if it still fails.
 eyebrow: Problem Solver · Only at Sriparna
 h1: What's Wrong With Your Device?
 subtitle: Pick the device and the problem. We walk you through the safe, free checks a technician would try first. Most problems end here. If yours doesn't, you can book a visit with the problem already explained.
@@ -25,10 +25,14 @@ faqs:
 ---
 
 <div class="t-panel" id="ps">
+    <div class="t-field t-noprint"><label for="psSearch">Describe the problem <span class="t-bn-inline" lang="bn">(বা নিচে বেছে নিন)</span></label><input class="f-input" id="psSearch" type="search" placeholder="e.g. laptop slow, printer offline, no video, not charging" autocomplete="off"></div>
+    <div id="psResults" class="t-options t-gap" hidden></div>
+    <div class="t-meter" id="psProg" hidden><span></span></div>
     <div id="psTrail" class="t-trail" aria-label="Your answers"></div>
     <div id="psStage" aria-live="polite"></div>
     <div class="t-actions t-noprint">
         <button type="button" class="t-btn" id="psBack" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
         <button type="button" class="t-btn" id="psRestart" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Start again</button>
+        <button type="button" class="t-btn" id="psPrint" hidden data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print these steps</button>
     </div>
 </div>

@@ -25,7 +25,12 @@ faqs:
 
 <form id="upForm" class="t-split" autocomplete="off" onsubmit="return false">
     <div class="t-panel">
-        <div class="t-grid">
+        <div class="t-ok t-detect">
+            <p><strong>On the computer you want to check?</strong> Let the page read what your browser can see — processor cores, memory and graphics chip — and fill in the form for you.</p>
+            <div class="t-actions"><button type="button" class="t-btn primary" id="upDetect"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Detect this computer</button></div>
+            <p class="t-note" id="upDet" aria-live="polite"></p>
+        </div>
+        <div class="t-grid t-gap">
             <div class="t-field span-all"><span class="t-label" id="lbl-dev">Device</span>
                 <div class="t-seg" role="radiogroup" aria-labelledby="lbl-dev">
                     <input type="radio" name="dev" id="d-l" value="laptop" checked><label for="d-l"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Laptop</label>
@@ -55,6 +60,6 @@ faqs:
     <div class="t-panel t-sticky" aria-live="polite">
         <h2>Our verdict</h2>
         <div id="upOut"></div>
-        <div class="t-actions"><button type="button" class="t-btn wa" id="upWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for an upgrade quote</button></div>
+        <div class="t-actions"><button type="button" class="t-btn wa" id="upWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for an upgrade quote</button><button type="button" class="t-btn" data-share="upForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button><button type="button" class="t-btn" data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button></div>
     </div>
 </form>

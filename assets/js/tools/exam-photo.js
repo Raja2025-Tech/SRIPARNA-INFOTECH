@@ -9,6 +9,7 @@
 
     const el = id => document.getElementById(id);
     const crop = new Cropper(el('epCanvas'), () => stale());
+    const guide = () => { el('epGuide').hidden = !(kind() === 'photo' && el('epShowGuide').checked && crop.src && !el('epStamp').checked); };
     let fileName = 'photo', result = null;
 
     // Verified preset: IBPS-style bank recruitment notices (e.g. Punjab & Sind Bank, 2024).
@@ -117,14 +118,54 @@
         return { w: Math.max(20, Math.min(4000, Math.round(w))), h: Math.max(20, Math.min(4000, Math.round(h))) };
     }
     function aspect() { const d = dims(); crop.setAspect(d.w, d.h); }
-    function stale() { result = null; el('epDl').disabled = true; el('epMake').disabled = !crop.src; }
+    function stale() { result = null; el('epDl').disabled = true; el('epMake').disabled = !crop.src; if (typeof guide === 'function') guide(); applyFilter(); }
+    function applyFilter() { const b = +el('epBri').value, c = +el('epCon').value; el('epBriV').textContent = b; el('epConV').textContent = c; el('epCanvas').style.filter = 'brightness(' + (100 + b) + '%) contrast(' + (100 + c) + '%)'; }
+    /* tone: brightness/contrast, and optional background brightening that
+       lifts light, low-saturation pixels (walls) toward white. */
+    function tone(canvas) {
+        const b = +el('epBri').value, c = +el('epCon').value, white = el('epWhite').checked;
+        if (!b && !c && !white) return;
+        const x = canvas.getContext('2d'), im = x.getImageData(0, 0, canvas.width, canvas.height), d = im.data;
+        const cf = (100 + c) / 100, bf = b * 2.55;
+        for (let i = 0; i < d.length; i += 4) {
+            for (let k = 0; k < 3; k++) d[i + k] = Math.max(0, Math.min(255, (d[i + k] - 128) * cf + 128 + bf));
+            if (white) {
+                const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]), l = (mx + mn) / 2, sat = mx - mn;
+                if (l > 150 && sat < 40) { const t = Math.min(1, (l - 150) / 60) * (1 - sat / 40); for (let k = 0; k < 3; k++) d[i + k] = d[i + k] + (255 - d[i + k]) * t; }
+            }
+        }
+        x.putImageData(im, 0, 0);
+    }
+    /* Find the ink's bounding box on the source and zoom/centre the crop to it. */
+    function autoTrim() {
+        const src = crop.src; if (!src) return;
+        const k = Math.min(1, 600 / Math.max(src.width, src.height)), w = Math.round(src.width * k), h = Math.round(src.height * k);
+        const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data, L = new Uint8Array(w * h); const hist = new Uint32Array(256);
+        for (let i = 0, j = 0; i < d.length; i += 4, j++) { L[j] = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000; hist[L[j]]++; }
+        let acc = 0, paper = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > w * h * 0.6) { paper = v; break; } }
+        const thr = paper - Math.max(40, paper * 0.25);
+        let x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (L[yy * w + xx] < thr) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+        if (x1 < 0) return false;
+        const pad = 0.08, bw = (x1 - x0) * (1 + pad * 2), bh = (y1 - y0) * (1 + pad * 2), cx = (x0 + x1) / 2 / k, cy = (y0 + y1) / 2 / k;
+        const W = crop.c.width, H = crop.c.height, iw = src.width, ih = src.height;
+        crop.fit = false;
+        const base = Math.max(W / iw, H / ih), need = Math.min(W / (bw / k), H / (bh / k));
+        crop.zoom = Math.max(0.2, need / base);
+        const s2 = base * crop.zoom;
+        crop.ox = (iw / 2 - cx) * s2 / W; crop.oy = (ih / 2 - cy) * s2 / H;
+        el('epZoom').value = Math.min(4, crop.zoom); crop.draw(); return true;
+    }
 
     ['epW', 'epH', 'epUnit', 'epDpi'].forEach(id => el(id).addEventListener('input', () => { el('epDpiWrap').hidden = el('epUnit').value === 'px'; aspect(); stale(); }));
-    ['epMin', 'epMax', 'epFmt', 'epClean', 'epName', 'epDate'].forEach(id => el(id).addEventListener('input', stale));
+    ['epMin', 'epMax', 'epFmt', 'epClean', 'epName', 'epDate', 'epWhite', 'epBri', 'epCon', 'epShowGuide'].forEach(id => el(id).addEventListener('input', stale));
+    el('epTrim').addEventListener('change', () => { if (el('epTrim').checked && !autoTrim()) el('epOut').innerHTML = '<p class="t-warn">Could not find the signature. Crop it by hand.</p>'; stale(); });
     el('epStamp').addEventListener('change', () => { el('epStampFields').hidden = !el('epStamp').checked; stale(); });
     document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', () => {
         const k = kind(), a = DEFAULT_ASPECT[k];
         el('epClean').checked = k === 'signature' || k === 'declaration';
+        el('epTrim').checked = k === 'signature';
         setSpec(Object.assign({ unit: 'px' }, PRESETS.bank[k] || { w: a[0], h: a[1] }));
     }));
     el('epZoom').addEventListener('input', e => { crop.setZoom(+e.target.value); stale(); });
@@ -136,7 +177,9 @@
         try {
             const img = await loadImage(files[0]);
             fileName = files[0].name.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '_').slice(0, 40) || 'photo';
-            crop.load(img); el('epZoom').value = 1; stale();
+            crop.load(img); el('epZoom').value = 1;
+            if (el('epTrim').checked) autoTrim();
+            stale();
             if (window.innerWidth < 860) el('epCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
             el('epOut').innerHTML = '';
         } catch (e) { el('epOut').innerHTML = '<p class="t-err">' + esc(e.message) + '</p>'; }
@@ -163,6 +206,7 @@
                 x.fillText(t, w / 2, h - strip + strip * (i + 1) / (lines.length + 1));
             });
         } else canvas = crop.render(w, h);
+        tone(canvas);
         if (el('epClean').checked) cleanSignature(canvas);
         const fmt = el('epFmt').value;
         const minB = Math.max(0, num(el('epMin').value)) * 1024, maxB = Math.max(1, num(el('epMax').value, 50)) * 1024;
@@ -170,9 +214,11 @@
         const r = await encodeToRange(canvas, fmt, minB, maxB);
         result = { blob: r.blob, name: fileName + '_' + w + 'x' + h + (fmt === 'image/png' ? '.png' : '.jpg') };
         const ok = r.blob.size <= maxB && r.blob.size >= minB;
+        const tick = (good, t) => '<li><i class="' + (good ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark') + '" aria-hidden="true"></i><span>' + t + '</span></li>';
+        const checks = '<ul class="t-list">' + tick(true, 'Size: ' + w + ' × ' + h + ' pixels') + tick(ok, 'File: ' + kb(r.blob.size) + (minB ? ' (needs ' + Math.round(minB / 1024) + '–' : ' (needs up to ') + Math.round(maxB / 1024) + ' KB)') + tick(true, 'Format: ' + (fmt === 'image/png' ? 'PNG' : 'JPG / JPEG')) + (kind() === 'signature' ? tick(el('epClean').checked, el('epClean').checked ? 'Signature cleaned: white paper, dark ink' : 'Tip: turn on "Clean up signature" for a sharper result') : '') + '</ul>';
         el('epOut').innerHTML = '<div class="t-stats">' +
             '<div class="t-stat ' + (ok ? 'hl' : '') + '"><b>' + kb(r.blob.size) + '</b><span>file size (' + (minB ? Math.round(minB / 1024) + '–' : 'up to ') + Math.round(maxB / 1024) + ' KB asked)</span></div>' +
-            '<div class="t-stat"><b>' + w + ' × ' + h + '</b><span>pixels</span></div></div>' +
+            '<div class="t-stat"><b>' + w + ' × ' + h + '</b><span>pixels</span></div></div>' + checks +
             (ok ? '<p class="t-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> Matches the rule. Download and upload it to your form.</p>' :
                 r.tooBig ? '<p class="t-warn">Even at the lowest quality this is above the limit. Use smaller pixel dimensions or check the rule.</p>' :
                 fmt === 'image/png' ? '<p class="t-warn">PNG size cannot be adjusted by quality. Choose JPG unless the form asks for PNG.</p>' :
@@ -213,5 +259,5 @@
         event('tool_print', { tool: 'passport-sheet' });
     });
 
-    aspect(); crop.draw();
+    aspect(); crop.draw(); guide();
 })();

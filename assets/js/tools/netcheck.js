@@ -3,7 +3,9 @@
    plain-language "what is this enough for" readout. */
 (function () {
     'use strict';
-    const { $, esc, fmt, event } = window.SIT;
+    const { $, esc, fmt, event, copy, openWa } = window.SIT;
+    const HK = 'sit:net-history';
+    const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) { return []; } };
     if (!$('#ncGo')) return;
     const CF = 'https://speed.cloudflare.com';
     let res = null;
@@ -62,10 +64,30 @@
         if (u < 2) tips.push('Upload is low. If this is the CCTV site, set the app to "SD / Fluent" quality, or ask your provider about a plan with better upload.');
         if (p > 100) tips.push('High delay. Restart the router, move closer to it, or use a LAN cable.');
         if (d < 10) tips.push('Test again next to the router. If it is fast there, the Wi-Fi coverage is the problem, not the plan.');
+        const plan = +$('#ncPlan').value;
+        if (plan) tips.push(d >= plan * 0.8 ? 'You are getting ' + Math.round(d / plan * 100) + '% of your ' + plan + ' Mbps plan — that is good.' : 'You are getting only ' + Math.round(d / plan * 100) + '% of your ' + plan + ' Mbps plan. Test next to the router or on a LAN cable; if it is still low, complain to your provider with these results.');
         $('#ncOut').innerHTML = '<ul class="t-list">' + list.map(x => row(x[0], x[1])).join('') + '</ul>' +
             '<p class="t-note">Your upload can stream about <strong>' + camSd + '</strong> CCTV camera' + (camSd === 1 ? '' : 's') + ' in standard quality or <strong>' + camHd + '</strong> in HD at the same time.</p>' +
             (tips.length ? '<div class="t-warn">' + tips.map(esc).join('<br>') + '</div>' : '');
     }
+    function drawHist() {
+        const h = hist();
+        $('#ncClear').hidden = $('#ncWa').hidden = !h.length;
+        if (!h.length) return;
+        const best = Math.max(...h.map(x => x.d));
+        $('#ncHist').innerHTML = '<div class="t-table-wrap"><table class="t-table"><thead><tr><th>When / where</th><th class="num">Down</th><th class="num">Up</th><th class="num">Delay</th></tr></thead><tbody>' +
+            h.slice(0, 12).map(x => '<tr' + (x.d === best ? ' class="best"' : '') + '><td>' + esc(new Date(x.t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) + (x.w ? '<br><small>' + esc(x.w) + '</small>' : '') + '</td><td class="num">' + fmt(x.d, 1) + '</td><td class="num">' + fmt(x.u, 1) + '</td><td class="num">' + Math.round(x.p) + '</td></tr>').join('') + '</tbody></table></div>' +
+            (h.length > 1 && Math.min(...h.slice(0, 6).map(x => x.d)) < best * 0.4 ? '<p class="t-warn">Some places get less than half the speed of your best spot. That points to weak Wi-Fi coverage there, not a slow plan.</p>' : '');
+    }
+    const summary = () => res ? 'Speed test' + ($('#ncWhere').value ? ' (' + $('#ncWhere').value + ')' : '') + ': ' + fmt(res.down, 1) + ' Mbps down, ' + fmt(res.up, 1) + ' Mbps up, ' + Math.round(res.ping) + ' ms delay' + ($('#ncIsp').textContent && $('#ncIsp').textContent !== '—' ? ', ' + $('#ncIsp').textContent : '') : '';
+    $('#ncCopy').addEventListener('click', e => copy(summary(), e.currentTarget));
+    $('#ncClear').addEventListener('click', () => { localStorage.removeItem(HK); $('#ncHist').innerHTML = '<p class="t-note">History cleared.</p>'; drawHist(); });
+    $('#ncWa').addEventListener('click', () => {
+        const h = hist().slice(0, 8);
+        openWa('Hi Sriparna Infotech, my internet / Wi-Fi is slow. My speed tests:\n' + h.map(x => '• ' + (x.w || 'test') + ': ' + fmt(x.d, 1) + ' down / ' + fmt(x.u, 1) + ' up Mbps, ' + Math.round(x.p) + ' ms').join('\n') + ($('#ncPlan').value ? '\nMy plan: ' + $('#ncPlan').value + ' Mbps' : '') + '\n\nMy area: ', 'Net Check WhatsApp');
+    });
+    $('#ncPlan').addEventListener('input', verdicts);
+    drawHist();
     $('#ncCams').addEventListener('input', verdicts);
     $('#ncGo').addEventListener('click', async () => {
         const b = $('#ncGo'); b.disabled = true; bar(2);
@@ -79,6 +101,8 @@
             res = { down: d, up: u, ping: pj.ping }; bar(100);
             $('#ncMsg').textContent = 'Done. Test again from another room to compare Wi-Fi coverage.';
             verdicts(); event('tool_speedtest', { down: Math.round(d), up: Math.round(u) });
+            const h = hist(); h.unshift({ t: Date.now(), w: $('#ncWhere').value.trim().slice(0, 40), d, u, p: pj.ping }); try { localStorage.setItem(HK, JSON.stringify(h.slice(0, 30))); } catch (e) {}
+            drawHist(); $('#ncCopy').disabled = false;
         } catch (e) {
             $('#ncMsg').innerHTML = 'The test server could not be reached from this network. Check that you are online, turn off any ad blocker for this page, or try again in a minute.';
             bar(0);

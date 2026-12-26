@@ -15,16 +15,48 @@
         apartment: { outdoor: 4, indoor: 6, floors: 4, cableAvg: 35, tip: 'Cover the main gate, parking, lift lobby on each floor, staircases and the roof door. Put the recorder in a locked room with the router.' }
     };
 
+    const AREAS = { 'Main gate': 'out', 'Road / front': 'out', 'Parking': 'out', 'Backyard': 'out', 'Roof / terrace': 'out', 'Boundary corner': 'out', 'Loading point': 'out', 'Staircase': 'in', 'Lobby / hall': 'in', 'Cash counter': 'in', 'Shop floor': 'in', 'Room': 'in', 'Corridor': 'in', 'Godown aisle': 'in', 'Classroom': 'in', 'Lift lobby': 'in', 'Other': 'in' };
+    const AREA_PRESET = {
+        home: [['Main gate', 6, 15], ['Road / front', 12, 15], ['Backyard', 8, 25], ['Staircase', 4, 12]],
+        shop: [['Cash counter', 3, 8], ['Shop floor', 8, 10], ['Road / front', 10, 12]],
+        office: [['Main gate', 5, 20], ['Lobby / hall', 8, 15], ['Room', 6, 25], ['Room', 6, 30], ['Corridor', 12, 20], ['Cash counter', 3, 18]],
+        godown: [['Main gate', 8, 40], ['Loading point', 12, 45], ['Boundary corner', 20, 60], ['Boundary corner', 20, 60], ['Godown aisle', 15, 30], ['Godown aisle', 15, 35], ['Godown aisle', 15, 40], ['Room', 6, 20]],
+        school: [['Main gate', 8, 30], ['Road / front', 15, 30], ['Corridor', 15, 20], ['Corridor', 15, 30], ['Staircase', 4, 25], ['Classroom', 7, 20], ['Classroom', 7, 25], ['Classroom', 7, 30], ['Classroom', 7, 35], ['Room', 6, 15]],
+        apartment: [['Main gate', 8, 30], ['Parking', 20, 35], ['Parking', 20, 45], ['Roof / terrace', 10, 50], ['Lift lobby', 5, 15], ['Lift lobby', 5, 20], ['Lift lobby', 5, 25], ['Lift lobby', 5, 30], ['Staircase', 4, 20], ['Staircase', 4, 35]]
+    };
+    let mode = 'simple', areas = [];
+    const lens = w => w <= 5 ? '2.8 mm (wide)' : w <= 10 ? '3.6 mm' : w <= 20 ? '6 mm' : 'varifocal 2.8–12 mm';
+    const tbody = $('#areaTable tbody');
+    function presetAreas(place) { areas = (AREA_PRESET[place] || []).map(a => ({ n: a[0], w: AREAS[a[0]] || 'in', m: a[1], c: a[2] })); }
+    function drawAreas() {
+        tbody.innerHTML = areas.map((a, i) => '<tr data-i="' + i + '"><td data-l="Area"><select class="f-select" data-k="n" aria-label="Area ' + (i + 1) + '">' + Object.keys(AREAS).map(n => '<option' + (n === a.n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></td>' +
+            '<td data-l="Where"><select class="f-select" data-k="w" aria-label="Indoor or outdoor"><option value="out"' + (a.w === 'out' ? ' selected' : '') + '>Outdoor</option><option value="in"' + (a.w === 'in' ? ' selected' : '') + '>Indoor</option></select></td>' +
+            '<td data-l="Width (m)"><input class="f-input" type="number" data-k="m" value="' + a.m + '" min="1" max="100" aria-label="Width to see in metres" inputmode="numeric"></td>' +
+            '<td data-l="Cable (m)"><input class="f-input" type="number" data-k="c" value="' + a.c + '" min="1" max="300" aria-label="Cable run in metres" inputmode="numeric"></td>' +
+            '<td><button type="button" class="t-btn small" data-rm aria-label="Remove area ' + (i + 1) + '"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></td></tr>').join('');
+    }
+    tbody.addEventListener('input', e => {
+        const tr = e.target.closest('tr'), k = e.target.dataset.k; if (!tr || !k) return;
+        const a = areas[+tr.dataset.i];
+        if (k === 'n') { a.n = e.target.value; a.w = AREAS[a.n] || a.w; drawAreas(); } else a[k] = k === 'w' ? e.target.value : num(e.target.value);
+        e.stopPropagation(); run(); form._sit.save();
+    });
+    tbody.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; areas.splice(+b.closest('tr').dataset.i, 1); drawAreas(); run(); form._sit.save(); });
+    $('#areaAdd').addEventListener('click', () => { areas.push({ n: 'Room', w: 'in', m: 6, c: 20 }); drawAreas(); run(); form._sit.save(); });
+    form.querySelector('[role="tablist"]').addEventListener('tabchange', e => { mode = e.detail.id === 'tab-areas' ? 'areas' : 'simple'; if (mode === 'areas' && !areas.length) { presetAreas(val(form, 'place')); drawAreas(); } run(); form._sit.save(); });
+
     let lastPlace = val(form, 'place');
     function applyPreset(place) {
         const p = PRESETS[place]; if (!p) return;
         ['outdoor', 'indoor', 'floors', 'cableAvg'].forEach(k => { form.elements[k].value = p[k]; });
+        presetAreas(place); drawAreas();
     }
 
     function plan() {
         const place = val(form, 'place');
-        const outdoor = Math.max(0, Math.round(num(val(form, 'outdoor'))));
-        const indoor = Math.max(0, Math.round(num(val(form, 'indoor'))));
+        const byArea = mode === 'areas';
+        const outdoor = byArea ? areas.filter(a => a.w === 'out').length : Math.max(0, Math.round(num(val(form, 'outdoor'))));
+        const indoor = byArea ? areas.filter(a => a.w === 'in').length : Math.max(0, Math.round(num(val(form, 'indoor'))));
         const total = outdoor + indoor;
         const ip = val(form, 'sys') === 'ip';
         const mp = num(val(form, 'res'), 2);
@@ -43,7 +75,9 @@
         const st = M.storage([{ mp, count: total }], 'h265', days, duty);
         const disk = st.disk;
         const diskDays = disk ? M.daysOn(disk, st.perDayGB) : 0;
-        const cableM = Math.ceil(total * (avg + (floors - 1) * 3) * 1.1 / 10) * 10;  // +10% waste, rounded to 10 m
+        const cableM = byArea ? Math.ceil(areas.reduce((t, a) => t + Math.max(1, a.c), 0) * 1.1 / 10) * 10
+            : Math.ceil(total * (avg + (floors - 1) * 3) * 1.1 / 10) * 10;  // +10% waste, rounded to 10 m
+        const maxRun = byArea ? Math.max(...areas.map(a => a.c)) : avg;
         const camW = ip ? 6 : 4.5;
         const recW = ip ? 12 : 12, hddW = 7, routerW = mobile ? 10 : 0, monW = monitor ? 22 : 0;
         const loadW = Math.round(total * camW + recW + hddW + routerW + monW);
@@ -53,9 +87,15 @@
         const nightWord = colour ? 'full-colour night vision' : 'IR night vision';
 
         const items = [];
+        if (byArea) {
+            const groups = {};
+            areas.forEach(a => { const key = (a.w === 'out' ? 'Outdoor bullet' : 'Indoor dome') + ', ' + lens(a.m) + ' lens'; (groups[key] = groups[key] || []).push(a.n); });
+            Object.entries(groups).forEach(([k, ns]) => items.push([ns.length + ' × ' + k.split(',')[0].toLowerCase() + ' camera', mp + ' MP, ' + nightWord + ',' + k.split(',')[1] + (ip ? ', PoE' : '') + (audio && k.indexOf('Indoor') === 0 ? ', microphone' : '') + ' — for ' + ns.join(', ')]));
+        } else {
         if (outdoor) items.push([outdoor + ' × outdoor bullet camera', mp + ' MP, ' + nightWord + ', weatherproof (IP66 or better)' + (ip ? ', PoE' : '')]);
         if (indoor) items.push([indoor + ' × indoor dome camera', mp + ' MP, ' + nightWord + (audio ? ', built-in microphone' : '') + (ip ? ', PoE' : '')]);
         if (audio && !indoor) items.push(['Audio', 'choose outdoor cameras with a built-in microphone']);
+        }
         items.push([ch + '-channel ' + (ip ? 'NVR' : 'DVR'), (ip ? (ch <= 16 ? 'with ' + ch + ' built-in PoE ports, ' : 'with a PoE switch, ') : '') + 'H.265 recording, supports ' + mp + ' MP' + (audio ? ', audio input' : '') + (spare ? ' (' + spare + ' spare channel' + (spare > 1 ? 's' : '') + ' for later)' : '')]);
         items.push([disk ? disk + ' TB surveillance hard disk' : 'Hard disk: more than 20 TB', disk ? 'holds about ' + Math.floor(diskDays) + ' days at your settings (you asked for ' + days + ')' : 'needs a recorder with several disk bays — we will plan this on site']);
         if (ip) {
@@ -92,13 +132,13 @@
             '<ul class="t-list">' +
             '<li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>' + esc(PRESETS[place].tip) + '</span></li>' +
             '<li><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Total power load is about <strong>' + loadW + ' W</strong>.</span></li>' +
-            (!ip && (avg > 70) ? '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Runs longer than about 70 m can weaken the picture on analog cable. An IP system handles long runs better.</span></li>' : '') +
-            (ip && avg > 90 ? '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Network cable runs over 90–100 m need a PoE extender or a switch in between.</span></li>' : '') +
+            (!ip && (maxRun > 70) ? '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Runs longer than about 70 m can weaken the picture on analog cable. An IP system handles long runs better.</span></li>' : '') +
+            (ip && maxRun > 90 ? '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Network cable runs over 90–100 m need a PoE extender or a switch in between.</span></li>' : '') +
             (mp >= 5 && !ip ? '<li><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>5 MP and higher on analog needs a DVR that supports that resolution on every channel — check before buying.</span></li>' : '') +
             '</ul>' +
             '<p class="t-note">Disk estimate: ' + fmt(st.perDayGB, 1) + ' GB per day at H.265 (' + fmt(st.mbps, 1) + ' Mbps total). With H.265+ switched on in the recorder, you need about a third less.</p>';
 
-        return { place, outdoor, indoor, total, ip, mp, days, duty, backupH, items, floors };
+        return { place, outdoor, indoor, total, ip, mp, days, duty, backupH, items, floors, byArea };
     }
 
     function summary(p) {
@@ -107,18 +147,22 @@
             'Place: ' + placeName + ', ' + p.floors + ' floor(s)\n' +
             'System: ' + (p.ip ? 'IP (NVR)' : 'HD analog (DVR)') + ', ' + p.mp + ' MP, keep ' + p.days + ' days\n\n' +
             p.items.map(r => '• ' + r[0] + ' — ' + r[1]).join('\n') +
-            '\n\nMy area: ';
+            (val(form, 'cuName') ? '\n\nName: ' + val(form, 'cuName') : '') +
+            '\n' + (val(form, 'cuArea') ? 'Area: ' + val(form, 'cuArea') : 'My area: ') +
+            (val(form, 'cuNote') ? '\nNote: ' + val(form, 'cuNote') : '');
     }
 
     let current = null;
     const run = () => { current = plan(); };
-    persist(form, 'cctv-planner');
+    persist(form, 'cctv-planner', () => ({ mode, areas }), x => { if (x && Array.isArray(x.areas)) { areas = x.areas; mode = x.mode || 'simple'; } });
+    drawAreas();
+    if (mode === 'areas') document.getElementById('tab-areas').click();
     form.addEventListener('input', e => {
         if (e.target.name === 'place' && e.target.value !== lastPlace) { lastPlace = e.target.value; applyPreset(lastPlace); }
         run();
     });
     $('#cctvWa').addEventListener('click', () => { if (current) openWa(summary(current), 'CCTV Planner WhatsApp'); });
-    $('#cctvCopy').addEventListener('click', e => { if (current) copy(summary(current).replace(/\n\nMy area: $/, ''), e.currentTarget); });
+    $('#cctvCopy').addEventListener('click', e => { if (current) copy(summary(current).replace(/\nMy area: $/, ''), e.currentTarget); });
     $('#cctvPrint').addEventListener('click', () => { event('tool_print', { tool: 'cctv-planner' }); window.print(); });
     lastPlace = val(form, 'place');
     run();

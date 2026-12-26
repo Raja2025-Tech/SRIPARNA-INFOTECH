@@ -2,7 +2,7 @@
 layout: tool
 slug: pdf-tools
 title: Free PDF Tools – Merge, Photos to PDF, Split & Compress | Sriparna Infotech
-description: Merge PDF files, turn phone photos of documents into one PDF under a size limit, extract pages and compress scanned PDFs. Free, private, works on mobile.
+description: Merge PDF files, turn phone photos into one PDF under a size limit, rotate, delete and reorder pages, add page numbers or a watermark, extract pages and compress scanned PDFs. Free and private.
 eyebrow: PDF Tools
 h1: Merge, Make, Split & Shrink PDFs
 subtitle: Combine documents for an application, turn phone photos into a single PDF under the size the form allows, pull out the pages you need, or shrink a scanned PDF.
@@ -19,6 +19,8 @@ faqs:
     a: For scanned PDFs, use the Compress tab and choose a smaller level. It rebuilds each page as a lighter image. For PDFs made from photos, the Photos to PDF tab lets you set the size limit directly.
   - q: Will compressing remove the text I can select?
     a: Yes, the Compress tab turns every page into an image, which is right for scans but makes typed text unselectable. Keep the original for anything you need to edit.
+  - q: Can I rotate or delete pages and add page numbers?
+    a: Yes. The "Organize & number" tab shows every page as a thumbnail. Rotate, delete or move pages, choose page numbers or a watermark, and save a new PDF.
   - q: Are my PDFs uploaded to a server?
     a: No. The PDF tools run entirely in your browser, so your documents stay on your device.
 ---
@@ -28,6 +30,7 @@ faqs:
         <button type="button" class="t-tab" role="tab" id="tab-img" aria-controls="pan-img" aria-selected="true">Photos to PDF</button>
         <button type="button" class="t-tab" role="tab" id="tab-merge" aria-controls="pan-merge" aria-selected="false" tabindex="-1">Merge PDFs</button>
         <button type="button" class="t-tab" role="tab" id="tab-split" aria-controls="pan-split" aria-selected="false" tabindex="-1">Extract pages</button>
+        <button type="button" class="t-tab" role="tab" id="tab-org" aria-controls="pan-org" aria-selected="false" tabindex="-1">Organize &amp; number</button>
         <button type="button" class="t-tab" role="tab" id="tab-zip" aria-controls="pan-zip" aria-selected="false" tabindex="-1">Compress</button>
     </div>
 
@@ -52,6 +55,16 @@ faqs:
         <label class="t-drop" id="splDrop"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><strong>Choose one PDF</strong><span id="splInfo">We'll show how many pages it has</span><input type="file" accept="application/pdf"></label>
         <div class="t-field t-gap"><label for="splPages">Pages to keep</label><input class="f-input" id="splPages" placeholder="e.g. 1-3, 5, 8"><small>Page numbers and ranges, separated by commas</small></div>
         <div class="t-actions"><button type="button" class="t-btn primary" id="splGo" disabled><i class="fa-solid fa-scissors" aria-hidden="true"></i> Extract pages</button></div>
+    </div>
+
+    <div id="pan-org" role="tabpanel" aria-labelledby="tab-org" hidden>
+        <label class="t-drop" id="orgDrop"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><strong>Choose a PDF to organize</strong><span id="orgInfo">Rotate, delete or reorder pages, add page numbers or a watermark</span><input type="file" accept="application/pdf"></label>
+        <div class="t-thumbs" id="orgThumbs"></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="orgNum">Page numbers</label><select class="f-select" id="orgNum"><option value="">None</option><option value="bc">Bottom centre (1, 2, 3…)</option><option value="br">Bottom right ("Page 1 of N")</option></select></div>
+            <div class="t-field"><label for="orgWm">Watermark text (optional)</label><input class="f-input" id="orgWm" maxlength="40" placeholder="e.g. COPY, CONFIDENTIAL"></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="orgGo" disabled><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save PDF</button></div>
     </div>
 
     <div id="pan-zip" role="tabpanel" aria-labelledby="tab-zip" hidden>

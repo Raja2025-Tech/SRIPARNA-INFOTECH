@@ -20,6 +20,8 @@ faqs:
     a: The QR only contains your UPI ID, name and optional amount, the same as the one your bank app gives. Always scan it once with your own phone to check the name and ID before displaying it.
   - q: How does a Wi-Fi QR code work?
     a: Guests open the camera on their phone, scan the code and tap to join. They never have to type the password, and the password is not shown on the card.
+  - q: Can I put my shop logo in the QR code?
+    a: Yes. Add a logo and the tool places it in the centre and switches to the highest error correction, so the code still scans. Always test it with two or three phones before printing many copies.
   - q: Do these QR codes expire?
     a: No. These are static QR codes that contain the information directly, so they work forever and do not depend on any website.
 ---
@@ -74,12 +76,18 @@ faqs:
             <div class="t-field"><label for="qcol">Colour</label><input class="f-input" type="color" id="qcol" name="qcol" value="#0b1220"></div>
             <div class="t-field"><label for="qec">Error correction</label><select class="f-select" id="qec" name="qec"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest</option></select></div>
             <div class="t-field"><label for="qsize">Download size</label><select class="f-select" id="qsize" name="qsize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></div>
+            <div class="t-field"><label for="qbg">Background</label><input class="f-input" type="color" id="qbg" name="qbg" value="#ffffff"></div>
+            <div class="t-field"><label for="qstyle">Dots</label><select class="f-select" id="qstyle" name="qstyle"><option value="sq">Square</option><option value="round">Rounded</option></select></div>
+            <div class="t-field"><label for="qcap">Text under the code</label><input class="f-input" id="qcap" name="qcap" maxlength="40" placeholder="e.g. Scan to pay"></div>
         </div>
+        <label class="t-drop t-gap" id="qLogoDrop"><i class="fa-solid fa-image" aria-hidden="true"></i><strong>Add your logo in the middle (optional)</strong><span id="qLogoInfo">PNG or JPG · error correction is set to Highest automatically</span><input type="file" accept="image/*"></label>
+        <div class="t-actions"><button type="button" class="t-btn small" id="qLogoRm" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Remove logo</button></div>
     </form>
     <div class="t-panel t-sticky">
         <div class="t-qr-box"><canvas id="qrCanvas" width="280" height="280" aria-label="QR code"></canvas><p class="t-note" id="qrInfo" aria-live="polite"></p></div>
         <div class="t-actions">
             <button type="button" class="t-btn primary" id="qrDl"><i class="fa-solid fa-download" aria-hidden="true"></i> Download PNG</button>
+            <button type="button" class="t-btn" id="qrSvg"><i class="fa-solid fa-bezier-curve" aria-hidden="true"></i> Download SVG</button>
             <button type="button" class="t-btn" id="qrPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print card</button>
         </div>
     </div>

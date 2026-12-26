@@ -86,6 +86,8 @@ last_modified_at: 2026-12-26
             <p class="subtitle">Plan a CCTV system, fix a slow laptop or a jammed printer step by step, get your exam photo and signature accepted first time, and handle PDFs, GST, EMI and QR codes — all free.</p>
             <p class="t-bn" lang="bn">সব টুল ফ্রি, ফোনেই চলে। আপনার ছবি বা ফাইল কোথাও আপলোড হয় না।</p>
             <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> No sign-up · No upload · No watermark</p>
+            <div class="t-hubsearch"><label for="hubQ" class="sr-only">Search tools</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="f-input" id="hubQ" type="search" placeholder="Search tools — e.g. photo KB, CCTV, PDF, GST bill, EMI" autocomplete="off"></div>
+            <p class="t-note" id="hubNone" hidden>No tool matches. Try another word, or call us — we may still be able to help.</p>
         </div>
     </section>
 
@@ -101,7 +103,7 @@ last_modified_at: 2026-12-26
             </div>
             <div class="tools-grid">
                 {%- for t in site.data.tools -%}{%- if t.group == "solver" %}
-                <a class="glass tool-card {{ t.accent }} reveal" href="/tools/{{ t.slug }}">
+                <a class="glass tool-card {{ t.accent }} reveal" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase }} {{ t.keys | downcase | escape }} {{ t.bn | escape }}">
                     <span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
                     <span class="tool-card-name">{{ t.name }}</span>
@@ -125,7 +127,7 @@ last_modified_at: 2026-12-26
             </div>
             <div class="tools-grid">
                 {%- for t in site.data.tools -%}{%- if t.group == "everyday" %}
-                <a class="glass tool-card {{ t.accent }} reveal" href="/tools/{{ t.slug }}">
+                <a class="glass tool-card {{ t.accent }} reveal" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase }} {{ t.keys | downcase | escape }} {{ t.bn | escape }}">
                     <span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
                     <span class="tool-card-name">{{ t.name }}</span>
@@ -159,5 +161,6 @@ last_modified_at: 2026-12-26
 {% include site-footer.html %}
 
 <script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+<script src="/assets/js/tools/hub.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </body>
 </html>

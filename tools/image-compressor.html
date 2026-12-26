@@ -20,6 +20,8 @@ faqs:
     a: Some detail is always lost when a file gets much smaller, but the tool keeps the highest quality that fits your limit. For very small limits, also reduce the pixel size, which keeps the picture cleaner.
   - q: Can I convert PNG to JPG or WebP?
     a: Yes. Choose the output format before pressing Compress. Transparent areas of a PNG become white in a JPG.
+  - q: Does it remove location and camera details from photos?
+    a: Yes. Every image saved by this tool is redrawn, so hidden EXIF data such as GPS location, phone model and date are left out. That makes the photos safer to post or send.
   - q: Is there a limit on the number of photos?
     a: No fixed limit. Very large batches depend on your phone or computer's memory, so for 50 or more photos, work in smaller groups.
 ---
@@ -54,10 +56,16 @@ faqs:
             <label for="icQ">Quality <span id="icQv">80</span>%</label>
             <input type="range" class="t-range" id="icQ" min="10" max="100" value="80">
         </div>
+        <div class="t-field" id="icFitW" hidden><label for="icFit">When the shape differs</label><select class="f-select" id="icFit"><option value="cover">Crop to fill</option><option value="contain">Fit inside (add white border)</option><option value="stretch">Stretch</option></select></div>
+        <div class="t-field"><label for="icWm">Watermark text (optional)</label><input class="f-input" id="icWm" maxlength="40" placeholder="e.g. Shop name or phone"></div>
+        <div class="t-field"><label for="icWmPos">Watermark position</label><select class="f-select" id="icWmPos"><option value="br">Bottom right</option><option value="c">Centre (large, faint)</option><option value="tile">Repeated across</option></select></div>
+        <div class="t-field"><label for="icName">File names</label><select class="f-select" id="icName"><option value="orig">Original name + size</option><option value="seq">Numbered (photo-01, photo-02…)</option></select></div>
     </div>
+    <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Saved images drop hidden data such as phone model and GPS location, so they are safer to share.</p>
     <div class="t-actions">
         <button type="button" class="t-btn primary" id="icGo" disabled><i class="fa-solid fa-compress" aria-hidden="true"></i> Compress</button>
-        <button type="button" class="t-btn" id="icAll" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Download all</button>
+        <button type="button" class="t-btn" id="icZip" disabled><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Download all (ZIP)</button>
+        <button type="button" class="t-btn" id="icAll" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Download one by one</button>
         <button type="button" class="t-btn" id="icClear" disabled><i class="fa-solid fa-trash" aria-hidden="true"></i> Clear</button>
     </div>
     <p class="t-note" id="icMsg" aria-live="polite"></p>

@@ -78,30 +78,102 @@
             s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s);
         });
     }
-    /* Remember a tool's inputs between visits (local only). */
-    function persist(form, key) {
-        const k = 'sit:' + key;
-        try {
-            const saved = JSON.parse(localStorage.getItem(k) || '{}');
-            Object.entries(saved).forEach(([n, v]) => {
-                const els = form.querySelectorAll('[name="' + n + '"]');
-                els.forEach(el => {
-                    if (el.type === 'radio') el.checked = el.value === v;
-                    else if (el.type === 'checkbox') el.checked = !!v;
-                    else el.value = v;
-                });
-            });
-        } catch (e) {}
-        form.addEventListener('input', () => {
-            const o = {};
-            Array.from(form.elements).forEach(el => {
-                if (!el.name || el.type === 'file' || el.dataset.noPersist !== undefined) return;
-                if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; }
-                else if (el.type === 'checkbox') o[el.name] = el.checked;
-                else o[el.name] = el.value;
-            });
-            try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
+    /* Form state <-> object, used for remembering inputs and share links. */
+    function stateOf(form) {
+        const o = {};
+        Array.from(form.elements).forEach(el => {
+            if (!el.name || el.type === 'file' || el.dataset.noPersist !== undefined) return;
+            if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; }
+            else if (el.type === 'checkbox') o[el.name] = el.checked;
+            else o[el.name] = el.value;
         });
+        return o;
+    }
+    function applyState(form, saved) {
+        Object.entries(saved || {}).forEach(([n, v]) => {
+            form.querySelectorAll('[name="' + CSS.escape(n) + '"]').forEach(el => {
+                if (el.type === 'radio') el.checked = el.value === v;
+                else if (el.type === 'checkbox') el.checked = !!v;
+                else el.value = v;
+            });
+        });
+    }
+    const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+    /* Remember a tool's inputs between visits (local only). A shared link
+       (#s=...) wins over what was remembered. Extra state that is not a form
+       field (e.g. a table of rows) can ride along via getExtra/setExtra. */
+    function persist(form, key, getExtra, setExtra) {
+        const k = 'sit:' + key;
+        let saved = null;
+        try {
+            const m = location.hash.match(/^#s=([\w-]+)/);
+            const sh = m ? dec(m[1]) : null;
+            if (sh && (!sh.__f || sh.__f === form.id)) { saved = sh; form.dataset.shared = '1'; }
+            else saved = JSON.parse(localStorage.getItem(k) || 'null');
+        } catch (e) {}
+        if (saved) { if (setExtra && saved.__x) setExtra(saved.__x); applyState(form, saved); }
+        const save = () => { const o = stateOf(form); if (getExtra) o.__x = getExtra(); try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
+        form.addEventListener('input', save);
+        form.addEventListener('change', save);
+        form._sit = { key, getExtra, save };
+    }
+    /* Share link with the current inputs in the URL hash. */
+    async function share(form, btn, title) {
+        const o = stateOf(form); o.__f = form.id; if (form._sit && form._sit.getExtra) o.__x = form._sit.getExtra();
+        const url = location.origin + location.pathname + '#s=' + enc(o);
+        event('tool_share', { tool: location.pathname });
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: title || document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+        copy(url, btn);
+    }
+    /* Buttons with data-share="formId" / data-print are wired automatically. */
+    function wireButtons(root) {
+        $$('[data-share]', root).forEach(b => b.addEventListener('click', () => { const f = document.getElementById(b.dataset.share); if (f) share(f, b); }));
+        $$('[data-print]', root).forEach(b => b.addEventListener('click', () => { event('tool_print', { tool: location.pathname }); window.print(); }));
+    }
+
+    /* Minimal ZIP writer (stored, no compression -- images/PDFs are already
+       compressed). files: [{name, blob}] -> Blob */
+    const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    async function zip(files) {
+        const te = new TextEncoder(), parts = [], central = []; let off = 0;
+        const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+        const seen = {};
+        for (const f of files) {
+            let name = f.name; if (seen[name]) { const i = name.lastIndexOf('.'); name = name.slice(0, i) + '-' + (++seen[f.name]) + name.slice(i); } else seen[name] = 1;
+            const data = new Uint8Array(await f.blob.arrayBuffer()), nm = te.encode(name), crc = crc32(data);
+            const h = new DataView(new ArrayBuffer(30));
+            h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+            h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+            h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+            parts.push(h, nm, data);
+            const c = new DataView(new ArrayBuffer(46));
+            c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+            c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+            c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+            central.push(c, nm); off += 30 + nm.length + data.length;
+        }
+        const csize = central.reduce((s, x) => s + (x.byteLength || x.length), 0);
+        const e = new DataView(new ArrayBuffer(22));
+        e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+        return new Blob([...parts, ...central, e], { type: 'application/zip' });
+    }
+    /* Indian-system amount in words, for bills. */
+    function words(n) {
+        const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+        const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+        const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? ' ' + a[x % 10] : '');
+        const three = x => (x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? two(x % 100) : '');
+        const r = Math.floor(n), p = Math.round((n - r) * 100);
+        const conv = x => {
+            if (!x) return 'Zero'; const out = [];
+            const cr = Math.floor(x / 1e7); if (cr) out.push((cr > 999 ? conv(cr) : three(cr)) + ' Crore'); x %= 1e7;
+            const l = Math.floor(x / 1e5); if (l) out.push(two(l) + ' Lakh'); x %= 1e5;
+            const th = Math.floor(x / 1000); if (th) out.push(two(th) + ' Thousand'); x %= 1000;
+            if (x) out.push(three(x)); return out.join(' ');
+        };
+        return 'Rupees ' + conv(r) + (p ? ' and ' + two(p) + ' Paise' : '') + ' Only';
     }
     const val = (form, name) => {
         const el = form.elements[name];
@@ -111,6 +183,7 @@
         return el.value;
     };
 
-    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val };
+    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words };
     tabs(document);
+    wireButtons(document);
 })();

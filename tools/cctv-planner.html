@@ -22,6 +22,8 @@ faqs:
     a: It depends on the number of cameras, their resolution and how many days you want to keep. As a rough guide, four 2 MP cameras recording all day for 30 days need about 2.5 TB with plain H.265 (a 3 TB disk), or about a third less with H.265+. The planner works it out for your exact setup.
   - q: Will my CCTV keep recording during a power cut?
     a: Only if the recorder, cameras and router are on a UPS or inverter. The planner estimates the power load and the backup you need for the hours you choose.
+  - q: Which camera lens should I choose — 2.8 mm, 3.6 mm or 6 mm?
+    a: Use the area-by-area mode and enter how wide the spot is. Roughly, 2.8 mm suits rooms and gates up to about 5 m across, 3.6 mm shops and halls up to about 10 m, 6 mm long corridors, roads and parking, and a varifocal lens anything farther.
   - q: Are the camera and hard disk figures exact?
     a: They are careful estimates based on typical H.265 recording. Actual needs depend on the camera brand, settings, lighting and motion in the scene, so our technician confirms them during the site visit.
 ---
@@ -44,7 +46,19 @@ faqs:
         </div>
 
         <h3>2. Where should cameras watch?</h3>
-        <div class="t-grid">
+        <div class="t-tabs" role="tablist" aria-label="Planning mode">
+            <button type="button" class="t-tab" role="tab" id="tab-simple" aria-controls="pan-simple" aria-selected="true">Quick count</button>
+            <button type="button" class="t-tab" role="tab" id="tab-areas" aria-controls="pan-areas" aria-selected="false" tabindex="-1">Area by area (pro)</button>
+        </div>
+        <div id="pan-areas" role="tabpanel" aria-labelledby="tab-areas" hidden>
+            <p class="t-sub">List each spot to cover. We suggest the lens for how wide/far it is and add up the cable from each run.</p>
+            <div class="t-table-wrap"><table class="t-table t-items" id="areaTable">
+                <thead><tr><th>Area</th><th>Where</th><th class="num">Width to see (m)</th><th class="num">Cable run (m)</th><th><span class="sr-only">Remove</span></th></tr></thead>
+                <tbody></tbody>
+            </table></div>
+            <div class="t-actions"><button type="button" class="t-btn small" id="areaAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add area</button></div>
+        </div>
+        <div class="t-grid" id="pan-simple" role="tabpanel" aria-labelledby="tab-simple">
             <div class="t-field">
                 <label for="outdoor">Outdoor cameras</label>
                 <input class="f-input" type="number" id="outdoor" name="outdoor" min="0" max="64" value="2" inputmode="numeric">
@@ -106,6 +120,13 @@ faqs:
             <label class="t-check span-all"><input type="checkbox" name="mobile" id="mobile" checked> Watch live on my mobile from anywhere</label>
             <label class="t-check span-all"><input type="checkbox" name="monitor" id="monitor"> I need a monitor/TV screen at the site</label>
         </div>
+
+        <h3>4. Your details for the quote (optional)</h3>
+        <div class="t-grid">
+            <div class="t-field"><label for="cuName">Name</label><input class="f-input" id="cuName" name="cuName" autocomplete="name"></div>
+            <div class="t-field"><label for="cuArea">Area / locality</label><input class="f-input" id="cuArea" name="cuArea" placeholder="e.g. Nabapally, Barasat"></div>
+            <div class="t-field span-all"><label for="cuNote">Anything else?</label><input class="f-input" id="cuNote" name="cuNote" placeholder="Existing cables, preferred brand, budget…"></div>
+        </div>
     </div>
 
     <div class="t-panel t-sticky" aria-live="polite">
@@ -116,6 +137,7 @@ faqs:
             <button type="button" class="t-btn wa" id="cctvWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send plan for a quote</button>
             <button type="button" class="t-btn" id="cctvCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy list</button>
             <button type="button" class="t-btn" id="cctvPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / PDF</button>
+            <button type="button" class="t-btn" data-share="cctvForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button>
         </div>
         <p class="t-note">Estimates for planning only. Camera choice, cable route and disk size are confirmed by our technician on site. Prices are not shown because they depend on the brand you choose.</p>
     </div>

@@ -9,7 +9,7 @@
     let mode = 'pw', current = '';
     function gen() {
         if (mode === 'pw') {
-            const len = +$('#len').value; let pools = Object.keys(SETS).filter(k => $('#' + k).checked).map(k => $('#amb').checked ? SETS[k].replace(AMB, '') : SETS[k]);
+            const ex = $('#excl').value; const len = +$('#len').value; let pools = Object.keys(SETS).filter(k => $('#' + k).checked).map(k => { let p = $('#amb').checked ? SETS[k].replace(AMB, '') : SETS[k]; return ex ? p.split('').filter(ch => ex.indexOf(ch) < 0).join('') : p; }).filter(Boolean);
             if (!pools.length) { pools = [SETS.lo]; $('#lo').checked = true; }
             const all = pools.join(''); const chars = pools.map(p => p[rnd(p.length)]);
             while (chars.length < len) chars.push(all[rnd(all.length)]);
@@ -22,6 +22,10 @@
             current = w.join($('#sep').value);
         }
         $('#pwOut').textContent = current;
+        strengthShow();
+        return current;
+    }
+    function strengthShow() {
         const s = strength(current, mode === 'pp' ? +$('#words').value : 0);
         $('#pwBar').style.width = s.pct + '%'; $('#pwInfo').textContent = s.label + ' · would take ' + s.time + ' to guess by computer.';
     }
@@ -40,9 +44,28 @@
         const label = bits < 35 ? 'Weak' : bits < 60 ? 'Fair' : bits < 80 ? 'Strong' : 'Very strong';
         return { bits, pct: Math.min(100, bits / 1.1), label, time: t };
     }
-    ['len', 'up', 'lo', 'di', 'sy', 'amb', 'words', 'ppNum', 'ppCap', 'sep'].forEach(id => $('#' + id).addEventListener('input', () => { $('#lenV').textContent = $('#len').value; $('#wordsV').textContent = $('#words').value; gen(); }));
+    ['len', 'up', 'lo', 'di', 'sy', 'amb', 'excl', 'words', 'ppNum', 'ppCap', 'sep'].forEach(id => $('#' + id).addEventListener('input', () => { $('#lenV').textContent = $('#len').value; $('#wordsV').textContent = $('#words').value; gen(); }));
     $('#pwNew').addEventListener('click', gen);
     $('#pwCopy').addEventListener('click', e => copy(current, e.currentTarget));
+    $('#pwBulk').addEventListener('click', () => {
+        const keep = current, list = [];
+        for (let i = 0; i < 10; i++) list.push(gen());
+        current = keep; $('#pwOut').textContent = keep; strengthShow();
+        $('#bulkOut').innerHTML = '<div class="t-table-wrap"><table class="t-table"><tbody>' + list.map(p => '<tr><td class="t-mono">' + p.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</td></tr>').join('') + '</tbody></table></div><div class="t-actions"><button type="button" class="t-btn small" id="bulkCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy all</button></div>';
+        $('#bulkCopy').addEventListener('click', e => copy(list.join('\n'), e.currentTarget));
+    });
+    async function sha1(t) { const b = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase(); }
+    $('#pwned').addEventListener('click', async () => {
+        const p = $('#chk').value || current, o = $('#pwnedOut');
+        if (!p) { o.innerHTML = '<p class="t-note">Type a password above first.</p>'; return; }
+        o.innerHTML = '<p class="t-note">Checking…</p>';
+        try {
+            const h = await sha1(p), r = await fetch('https://api.pwnedpasswords.com/range/' + h.slice(0, 5), { headers: { 'Add-Padding': 'true' } });
+            const line = (await r.text()).split('\n').find(l => l.split(':')[0] === h.slice(5));
+            const n = line ? parseInt(line.split(':')[1], 10) : 0;
+            o.innerHTML = n ? '<p class="t-err"><strong>Found in ' + n.toLocaleString('en-IN') + ' leaks.</strong> Do not use this password anywhere. Change it wherever you have used it.</p>' : '<p class="t-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> Not found in known data leaks.' + ($('#chk').value ? '' : ' (checked the generated password)') + '</p>';
+        } catch (e) { o.innerHTML = '<p class="t-warn">The leak check service could not be reached. Try again later.</p>'; }
+    });
     document.querySelector('[role="tablist"]').addEventListener('tabchange', e => { mode = e.detail.id === 'tab-pp' ? 'pp' : 'pw'; gen(); });
     $('#chk').addEventListener('input', e => {
         const p = e.target.value; if (!p) { $('#chkOut').innerHTML = ''; return; }

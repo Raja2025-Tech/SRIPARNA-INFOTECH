@@ -17,23 +17,37 @@ faqs:
     a: A small DC mini UPS made for routers powers the router and the fibre box (ONT) directly at 12 V and runs them for a few hours, depending on its battery size. It is far cheaper than a big UPS for this job. Check that it has the right output plugs for your devices.
   - q: Can a normal computer UPS run my CCTV for hours?
     a: A normal 600 VA computer UPS has a small battery meant for 10 to 20 minutes. For hours of CCTV recording, use an inverter or a long-backup UPS with a larger external battery.
+  - q: How long will my existing inverter battery last?
+    a: Open "How long will mine last?", enter the battery's Ah and how many batteries you have, and pick what you keep on. The tool shows the hours of backup, allowing for battery type and age.
   - q: How is battery size calculated?
-    a: Battery Ah ≈ load in watts × hours ÷ (battery volts × inverter efficiency × usable depth). The calculator uses 85% efficiency and 80% usable depth, then picks the next common battery size.
+    a: Battery Ah ≈ load in watts × hours ÷ (battery volts × inverter efficiency × usable depth). The calculator uses 85% inverter efficiency and the usable depth for your battery type (about 50% for lead-acid to keep it healthy, 60% for sealed, 90% for lithium), and allows for an older battery's lower capacity.
 ---
 
 <form id="pbForm" class="t-split" autocomplete="off" onsubmit="return false">
     <div class="t-panel">
+        <div class="t-tabs" role="tablist" aria-label="Mode">
+            <button type="button" class="t-tab" role="tab" id="tab-size" aria-controls="pan-size" aria-selected="true">What backup do I need?</button>
+            <button type="button" class="t-tab" role="tab" id="tab-run" aria-controls="pan-run" aria-selected="false" tabindex="-1">How long will mine last?</button>
+        </div>
         <h2>What should stay on?</h2>
-        <div class="t-table-wrap"><table class="t-table" id="pbTable">
-            <thead><tr><th>Device</th><th class="num">Watts each</th><th class="num">How many</th></tr></thead>
+        <div class="t-table-wrap"><table class="t-table t-items" id="pbTable">
+            <thead><tr><th>Device</th><th class="num">Watts each</th><th class="num">How many</th><th><span class="sr-only">Remove</span></th></tr></thead>
             <tbody></tbody>
         </table></div>
+        <div class="t-actions"><button type="button" class="t-btn small" id="pbAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add my own device</button></div>
         <div class="t-grid t-gap">
-            <div class="t-field"><label for="hours">Backup needed</label><select class="f-select" id="hours" name="hours"><option value="0.25">15 minutes (save work)</option><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="8">8 hours</option></select></div>
+            <div class="t-field" id="pan-size" role="tabpanel" aria-labelledby="tab-size"><label for="hours">Backup needed</label><select class="f-select" id="hours" name="hours"><option value="0.25">15 minutes (save work)</option><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></div>
+            <div id="pan-run" role="tabpanel" aria-labelledby="tab-run" class="t-field" hidden>
+                <label for="myAh">My battery</label>
+                <div class="t-inline"><input class="f-input" type="number" id="myAh" name="myAh" value="150" min="1" inputmode="numeric"><span class="t-unit">Ah ×</span><select class="f-select" id="myN" name="myN" aria-label="Number of batteries"><option value="1">1 battery (12 V)</option><option value="2">2 batteries (24 V)</option><option value="4">4 batteries (48 V)</option></select></div>
+            </div>
+            <div class="t-field"><label for="chem">Battery type</label><select class="f-select" id="chem" name="chem"><option value="lead">Lead-acid / tubular</option><option value="smf">Sealed (SMF) UPS battery</option><option value="li">Lithium (LiFePO4)</option></select></div>
+            <div class="t-field"><label for="age">Battery condition</label><select class="f-select" id="age" name="age"><option value="1">New</option><option value="0.85">1–2 years old</option><option value="0.7">3+ years old</option></select></div>
         </div>
     </div>
     <div class="t-panel t-sticky" aria-live="polite">
-        <h2>Backup you need</h2>
+        <h2 id="pbHead">Backup you need</h2>
         <div id="pbOut"></div>
+        <div class="t-actions"><button type="button" class="t-btn" data-share="pbForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button><button type="button" class="t-btn" data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button></div>
     </div>
 </form>

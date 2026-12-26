@@ -77,6 +77,12 @@ faqs:
 
             <h3>3. Fix-ups</h3>
             <label class="t-check"><input type="checkbox" id="epClean"> Clean up signature (white paper, dark ink)</label>
+            <label class="t-check"><input type="checkbox" id="epTrim"> Auto-crop to the signature (remove empty paper)</label>
+            <label class="t-check"><input type="checkbox" id="epWhite"> Brighten a dull or grey background (photos)</label>
+            <div class="t-grid t-gap">
+                <div class="t-field"><label for="epBri">Brightness <span id="epBriV">0</span></label><input type="range" class="t-range" id="epBri" min="-40" max="40" value="0"></div>
+                <div class="t-field"><label for="epCon">Contrast <span id="epConV">0</span></label><input type="range" class="t-range" id="epCon" min="-40" max="40" value="0"></div>
+            </div>
             <label class="t-check"><input type="checkbox" id="epStamp"> Add name and date at the bottom</label>
             <div class="t-grid" id="epStampFields" hidden>
                 <div class="t-field"><label for="epName">Name</label><input class="f-input" id="epName" maxlength="40" autocomplete="name"></div>
@@ -100,7 +106,8 @@ faqs:
     <div class="t-panel t-sticky">
         <h2>Crop &amp; result</h2>
         <p class="t-sub">Drag the picture to position it and use the slider to zoom.</p>
-        <div class="t-canvas-wrap"><canvas id="epCanvas" width="300" height="345" aria-label="Crop preview"></canvas></div>
+        <div class="t-canvas-wrap t-guide-wrap"><canvas id="epCanvas" width="300" height="345" aria-label="Crop preview"></canvas><span class="t-guide" id="epGuide" aria-hidden="true"></span></div>
+        <label class="t-check"><input type="checkbox" id="epShowGuide" checked> Show face guide (photo)</label>
         <div class="t-field t-gap"><label for="epZoom">Zoom</label><input type="range" class="t-range" id="epZoom" min="1" max="4" step="0.01" value="1"></div>
         <div class="t-actions">
             <button type="button" class="t-btn small" id="epRotate"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Rotate</button>

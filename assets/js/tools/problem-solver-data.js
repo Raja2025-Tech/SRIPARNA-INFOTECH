@@ -34,7 +34,29 @@ window.SIPS = [
         { t: 'Remove browser notifications', d: 'In Chrome go to Settings → Privacy and security → Site settings → Notifications, and remove any site you do not recognise. Do the same in Edge.' },
         { t: 'Uninstall unknown programs', d: 'Settings → Apps → Installed apps. Sort by install date and uninstall anything you did not install yourself.' },
         { t: 'Run a full scan', d: 'Open Windows Security → Virus & threat protection → Scan options → Full scan. Let it finish and remove what it finds.' }
-      ], cause: 'If pop-ups return after these steps, the malware is hidden deeper and the system needs a professional clean-up or a fresh Windows install with your data backed up first.' }
+      ], cause: 'If pop-ups return after these steps, the malware is hidden deeper and the system needs a professional clean-up or a fresh Windows install with your data backed up first.' },
+      { id: 'sound', name: 'No sound', bn: 'আওয়াজ আসছে না', steps: [
+        { t: 'Check volume and output device', d: 'Click the speaker icon near the clock. Make sure it is not muted, and click the arrow next to the volume bar to pick the right output (laptop speakers, not a disconnected headphone or HDMI TV).' },
+        { t: 'Unplug headphones and Bluetooth', d: 'Remove any headphones and turn Bluetooth off for a moment. Windows often keeps sending sound to a Bluetooth speaker that is out of range.' },
+        { t: 'Run the sound troubleshooter', d: 'Right-click the speaker icon → Troubleshoot sound problems (or Settings → System → Sound → Troubleshoot). Let it apply the fixes it suggests.' },
+        { t: 'Reinstall the audio driver', d: 'Right-click Start → Device Manager → Sound, video and game controllers. Right-click the audio device (Realtek, Intel, etc.) → Uninstall device, then restart. Windows reinstalls it.' }
+      ], cause: 'If there is still no sound with the right output chosen, the speakers, audio jack or the sound chip may be faulty, which needs a hardware check.' },
+      { id: 'wifi', name: "Wi-Fi not showing / won't connect", bn: 'ওয়াই-ফাই দেখাচ্ছে না', steps: [
+        { t: 'Turn Wi-Fi and airplane mode off and on', d: 'Open the quick settings (Windows + A). Turn airplane mode off and Wi-Fi on. Many laptops also have an Fn key with a Wi-Fi symbol — press it once.' },
+        { t: 'Forget the network and reconnect', d: 'Settings → Network & internet → Wi-Fi → Manage known networks. Click your network → Forget, then connect again with the password.' },
+        { t: 'Reset the network settings', d: 'Settings → Network & internet → Advanced network settings → Network reset → Reset now. The laptop restarts and sets up networking fresh.' },
+        { t: 'Check if the adapter is present', d: 'Right-click Start → Device Manager → Network adapters. If there is no "Wireless" or "Wi-Fi" entry, or it has a yellow mark, the driver or the Wi-Fi card is the problem.' }
+      ], cause: 'A missing Wi-Fi adapter in Device Manager means a driver or Wi-Fi card fault. A technician can reinstall the driver or replace the card; a USB Wi-Fi adapter is a quick stop-gap.' },
+      { id: 'keys', name: 'Keyboard or touchpad not working', bn: 'কিবোর্ড / টাচপ্যাড কাজ করছে না', steps: [
+        { t: 'Check the touchpad lock key', d: 'Many laptops have an Fn key combination (often Fn + F6, F7 or F9) with a touchpad symbol that turns it off. Press it once. Also check Settings → Bluetooth & devices → Touchpad is On.' },
+        { t: 'Restart and test in the BIOS', d: 'Restart the laptop. If the keys work in the start-up menu (press F2 or Del) but not in Windows, it is a driver or software issue, not hardware.' },
+        { t: 'Try an external USB keyboard or mouse', d: 'If a USB keyboard works, you can keep working while the laptop keyboard is checked.' }
+      ], cause: 'Keys that fail even before Windows starts usually mean a damaged keyboard or loose ribbon cable, often after a spill. Laptop keyboards can be replaced.' },
+      { id: 'spill', name: 'Water or tea spilled on it', bn: 'জল / চা পড়ে গেছে', steps: [
+        { t: 'Switch off and unplug immediately', d: 'Hold the power button until it turns off, unplug the charger and, if you can, remove the battery. Do not try to see if it still works — power on a wet board causes the real damage.' },
+        { t: 'Drain it, upside down', d: 'Open it into a tent shape, keys facing down, so the liquid runs out. Wipe what you can reach with a dry cloth. Do not use a hair dryer on hot settings.' },
+        { t: 'Do not switch it on for now', d: 'Rice does not help. Sugary tea or coffee leaves sticky residue that keeps causing short circuits even after it dries. The board needs to be opened and cleaned.' }
+      ], cause: 'Liquid damage needs the laptop opened, cleaned and dried by a technician as soon as possible — the sooner, the higher the chance of saving it and your data.' }
     ]
   },
   {
@@ -56,6 +78,11 @@ window.SIPS = [
         { t: 'Choose the right printer', d: 'When you press Print, make sure the real printer is selected and not "Microsoft Print to PDF" or a copy named "(Copy 1)". Set the correct one as default.' },
         { t: 'Check the cable or Wi-Fi', d: 'Try a different USB port. For Wi-Fi printers, print the network report from the printer and check it is on the same Wi-Fi as the computer.' }
       ], cause: 'If the printer is still offline, the driver or the printer\'s network settings need to be reset and reinstalled, which takes about half an hour for a technician.' },
+      { id: 'scan', name: 'Scanner not working', bn: 'স্ক্যানার কাজ করছে না', steps: [
+        { t: 'Use the right app', d: 'On Windows, open the Windows Scan app or the printer maker\'s own app (Epson Scan, HP Smart, Canon IJ Scan Utility). "Microsoft Print to PDF" cannot scan.' },
+        { t: 'Restart the printer and computer', d: 'Switch both off for 30 seconds. For a Wi-Fi printer, check the computer is on the same Wi-Fi network.' },
+        { t: 'Reinstall the full driver package', d: 'Download the "full feature" driver from the printer maker\'s website, not just the basic driver — the basic one often prints but cannot scan.' }
+      ], cause: 'If the printer prints but never scans after a full driver install, the scanner unit or its cable may be faulty.' },
       { id: 'error', name: 'Error light or "ink pad" message', bn: 'এরর লাইট / ইঙ্ক প্যাড মেসেজ', steps: [
         { t: 'Note the exact message', d: 'Write down the exact error code or which lights blink. Take a photo; it saves time when you ask for help.' },
         { t: 'Restart without paper and cartridges', d: 'Switch off, remove the paper, check nothing is inside, close all covers and switch on again.' },
@@ -108,7 +135,17 @@ window.SIPS = [
         { t: 'Clean the lens and dome', d: 'Wipe the camera glass with a soft cloth. Dust, spider webs and insects reflect the IR light and make the night picture white or hazy.' },
         { t: 'Remove nearby reflectors', d: 'A wall, ceiling or tree very close to the camera reflects IR back into the lens. Angle the camera slightly away.' },
         { t: 'Check the IR lights', d: 'At night look at the camera with your phone camera: you should see the IR LEDs glowing. If not, they or the power supply may be weak.' }
-      ], cause: 'If cleaning does not help, the IR LEDs or the camera\'s night sensor may have failed, or the power supply is too weak at night when IR switches on.' }
+      ], cause: 'If cleaning does not help, the IR LEDs or the camera\'s night sensor may have failed, or the power supply is too weak at night when IR switches on.' },
+      { id: 'password', name: 'Forgot DVR/NVR password', bn: 'DVR-এর পাসওয়ার্ড ভুলে গেছি', steps: [
+        { t: 'Try the app login', d: 'If you can still see the cameras on your phone app, the app may show or let you reset the device password from its settings.' },
+        { t: 'Use the recovery option on the monitor', d: 'On the recorder screen, click "Forgot password". Many recorders ask security questions or show a QR code to scan with the maker\'s app for a reset code. Only the owner, with the device in front of them, can do this.' },
+        { t: 'Note the recorder\'s model and serial', d: 'Look at the sticker on the recorder. Makers reset passwords only for the verified owner, often with proof of purchase.' }
+      ], cause: 'A password reset needs the owner present with the recorder. Bring it to us or ask for a visit; we help with the maker\'s official reset process.' },
+      { id: 'time', name: 'Wrong date / time on recordings', bn: 'রেকর্ডিংয়ে তারিখ / সময় ভুল', steps: [
+        { t: 'Set time and time zone', d: 'Recorder menu → System → General / Time. Set the time zone to GMT+05:30 (India) and correct the date and time.' },
+        { t: 'Turn on automatic time (NTP)', d: 'In the same menu, enable NTP with a server such as time.google.com, so the time corrects itself when connected to the internet.' },
+        { t: 'If it resets after every power cut', d: 'The recorder\'s small clock battery on the board is weak. It is a cheap part and a quick replacement.' }
+      ], cause: 'Time that resets after a power cut means the recorder\'s clock battery needs replacing — wrong timestamps can make footage useless as evidence.' }
     ]
   },
   {
@@ -128,7 +165,17 @@ window.SIPS = [
         { t: 'Clear WhatsApp media', d: 'In WhatsApp, open Settings → Storage and data → Manage storage. Delete large forwarded videos and turn off auto-download for videos.' },
         { t: 'Back up photos, then free space', d: 'Back up photos to Google Photos or a computer, then use "Free up space" in the Photos app.' },
         { t: 'Remove unused apps', d: 'Uninstall apps you have not opened in a month and clear the cache of apps that use the most space.' }
-      ], cause: 'If the phone stays slow with plenty of free space, a software reset after backing up your data usually helps. We can back up and reset it for you.' }
+      ], cause: 'If the phone stays slow with plenty of free space, a software reset after backing up your data usually helps. We can back up and reset it for you.' },
+      { id: 'water', name: 'Fell in water', bn: 'জলে পড়ে গেছে', steps: [
+        { t: 'Switch it off — do not charge', d: 'Turn the phone off straight away and do not plug it in. Remove the case and the SIM tray.' },
+        { t: 'Dry the outside gently', d: 'Wipe it with a dry cloth and leave it standing upright in a dry, airy place. Do not use a hair dryer, oven or rice — heat damages the battery and rice dust gets in the ports.' },
+        { t: 'Keep it off and bring it in', d: 'Water inside causes corrosion over the next days even if the phone seems fine. An inside cleaning gives the best chance.' }
+      ], cause: 'Water damage needs the phone opened and cleaned quickly. Even "water-resistant" phones are not protected against salt water, tea or a worn seal.' },
+      { id: 'screen', name: 'Screen cracked / touch not working', bn: 'স্ক্রিন ভাঙা / টাচ কাজ করছে না', steps: [
+        { t: 'Restart the phone', d: 'Hold the power button (or power + volume down) for 10–15 seconds to force a restart. A frozen touch often comes back.' },
+        { t: 'Remove the screen guard', d: 'A cracked or bubbled screen guard can block touch in parts of the screen. Peel it off and test again.' },
+        { t: 'Back up while you still can', d: 'If part of the screen works, back up photos and WhatsApp now. A failing display can stop showing anything at all.' }
+      ], cause: 'A cracked display or dead touch needs a screen replacement. Tell us the exact model for the part and price.' }
     ]
   }
 ];

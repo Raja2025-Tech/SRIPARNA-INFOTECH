@@ -30,23 +30,19 @@ faqs:
             <button type="button" class="t-tab" role="tab" id="tab-need" aria-controls="pan-need" aria-selected="true">Disk size I need</button>
             <button type="button" class="t-tab" role="tab" id="tab-days" aria-controls="pan-days" aria-selected="false" tabindex="-1">Days my disk holds</button>
         </div>
-        <div class="t-grid">
-            <div class="t-field">
-                <label for="cams">Number of cameras</label>
-                <input class="f-input" type="number" id="cams" name="cams" min="1" max="128" value="4" inputmode="numeric">
-            </div>
-            <div class="t-field">
-                <label for="mp">Resolution</label>
-                <select class="f-select" id="mp" name="mp">
-                    <option value="1">1 MP (720p)</option><option value="2" selected>2 MP (1080p)</option><option value="3">3 MP</option><option value="4">4 MP</option><option value="5">5 MP</option><option value="6">6 MP</option><option value="8">8 MP (4K)</option><option value="12">12 MP</option>
-                </select>
-            </div>
+        <h3>Cameras</h3>
+        <p class="t-sub">Add a row for each kind of camera. If you know the bitrate from the recorder's Encode settings, enter it for an exact answer.</p>
+        <div class="t-table-wrap"><table class="t-table t-items" id="camTable">
+            <thead><tr><th class="num">Cameras</th><th>Resolution</th><th>FPS</th><th class="num">Bitrate (kbps, optional)</th><th><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody></tbody>
+        </table></div>
+        <div class="t-actions"><button type="button" class="t-btn small" id="camAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add cameras</button></div>
+        <div class="t-grid t-gap">
             <div class="t-field">
                 <label for="codec">Compression</label>
                 <select class="f-select" id="codec" name="codec">
                     <option value="h265">H.265</option><option value="h265plus">H.265+ (smart)</option><option value="h264">H.264</option><option value="h264plus">H.264+ (smart)</option>
                 </select>
-                <small>Shown in the recorder's Record / Encode settings</small>
             </div>
             <div class="t-field">
                 <label for="duty">Recording</label>
@@ -61,14 +57,19 @@ faqs:
             <div class="t-field" id="pan-days" role="tabpanel" aria-labelledby="tab-days" hidden>
                 <label for="disk">My disk size</label>
                 <select class="f-select" id="disk" name="disk">
-                    <option value="0.5">500 GB</option><option value="1" selected>1 TB</option><option value="2">2 TB</option><option value="3">3 TB</option><option value="4">4 TB</option><option value="6">6 TB</option><option value="8">8 TB</option><option value="10">10 TB</option><option value="12">12 TB</option>
+                    <option value="0.5">500 GB</option><option value="1" selected>1 TB</option><option value="2">2 TB</option><option value="3">3 TB</option><option value="4">4 TB</option><option value="6">6 TB</option><option value="8">8 TB</option><option value="10">10 TB</option><option value="12">12 TB</option><option value="16">16 TB</option><option value="20">20 TB</option>
                 </select>
+            </div>
+            <div class="t-field">
+                <label for="bays">Disk bays in recorder</label>
+                <select class="f-select" id="bays" name="bays"><option value="1">1 bay</option><option value="2">2 bays</option><option value="4">4 bays</option><option value="8">8 bays</option></select>
             </div>
         </div>
     </div>
     <div class="t-panel t-sticky" aria-live="polite">
         <h2>Result</h2>
         <div id="stOut" class="t-result"></div>
-        <p class="t-note">Based on typical main-stream bitrates at 15–20 fps. Your recorder's actual bitrate is shown in its Encode settings; enter the same resolution and compression for the best estimate.</p>
+        <div class="t-actions"><button type="button" class="t-btn" data-share="stForm"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button><button type="button" class="t-btn" data-print><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button></div>
+        <p class="t-note">Without a bitrate, typical main-stream values are used and scaled for frame rate. Your recorder's actual bitrate is in its Record / Encode settings.</p>
     </div>
 </form>

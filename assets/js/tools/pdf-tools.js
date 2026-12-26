@@ -125,6 +125,63 @@
         } catch (e) { fail(e); }
     });
 
+    /* ---------- organize: thumbnails, rotate, delete, reorder, numbers, watermark ---------- */
+    let orgFile = null, orgPages = [];
+    const orgDraw = () => {
+        $('#orgThumbs').innerHTML = orgPages.map((p, i) => '<div class="t-thumb" data-i="' + i + '"><img alt="Page ' + (p.src + 1) + '" src="' + p.url + '" style="transform:rotate(' + p.rot + 'deg)"><b>Page ' + (p.src + 1) + (p.rot ? ' · ' + p.rot + '°' : '') + '</b>' +
+            '<div class="t-inline"><button type="button" class="t-btn" data-a="left" aria-label="Move earlier"' + (i ? '' : ' disabled') + '><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>' +
+            '<button type="button" class="t-btn" data-a="rot" aria-label="Rotate"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>' +
+            '<button type="button" class="t-btn" data-a="del" aria-label="Delete page"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>' +
+            '<button type="button" class="t-btn" data-a="right" aria-label="Move later"' + (i < orgPages.length - 1 ? '' : ' disabled') + '><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></div>').join('');
+        $('#orgGo').disabled = !orgPages.length;
+        $('#orgInfo').textContent = orgFile ? orgFile.name + ' · ' + orgPages.length + ' page(s) kept' : '';
+    };
+    $('#orgThumbs').addEventListener('click', e => {
+        const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.closest('[data-i]').dataset.i, a = b.dataset.a;
+        if (a === 'rot') orgPages[i].rot = (orgPages[i].rot + 90) % 360;
+        if (a === 'del') orgPages.splice(i, 1);
+        if (a === 'left' && i) [orgPages[i - 1], orgPages[i]] = [orgPages[i], orgPages[i - 1]];
+        if (a === 'right' && i < orgPages.length - 1) [orgPages[i + 1], orgPages[i]] = [orgPages[i], orgPages[i + 1]];
+        orgDraw();
+    });
+    drop($('#orgDrop'), async files => {
+        try {
+            orgFile = files[0]; msg('Reading pages…');
+            const pj = await js(); const src = await pj.getDocument({ data: new Uint8Array(await orgFile.arrayBuffer()) }).promise;
+            orgPages = [];
+            for (let i = 1; i <= src.numPages; i++) {
+                const pg = await src.getPage(i), vp0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 150 / Math.max(vp0.width, vp0.height) });
+                const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+                const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+                await pg.render({ canvasContext: x, viewport: vp }).promise;
+                orgPages.push({ src: i - 1, rot: 0, url: c.toDataURL('image/jpeg', 0.7) });
+                if (i % 5 === 0) { msg('Reading pages… ' + i + ' of ' + src.numPages); orgDraw(); }
+            }
+            msg(''); orgDraw();
+        } catch (e) { fail(new Error('This PDF could not be opened. It may be damaged or password protected.')); }
+    });
+    $('#orgGo').addEventListener('click', async () => {
+        try {
+            const { PDFDocument, degrees, StandardFonts, rgb } = await lib();
+            const src = await PDFDocument.load(await orgFile.arrayBuffer(), { ignoreEncryption: true });
+            const doc = await PDFDocument.create();
+            const copied = await doc.copyPages(src, orgPages.map(p => p.src));
+            const font = await doc.embedFont(StandardFonts.HelveticaBold), num = $('#orgNum').value, wm = $('#orgWm').value.trim();
+            copied.forEach((p, i) => {
+                doc.addPage(p);
+                const rot = (p.getRotation().angle + orgPages[i].rot) % 360; p.setRotation(degrees(rot));
+                const { width, height } = p.getSize(), turned = rot % 180 !== 0;
+                // draw in the page's own coordinate space, so text stays upright after rotation
+                const W = turned ? height : width, H = turned ? width : height;
+                const place = (x, y) => rot === 90 ? [width - y, x] : rot === 180 ? [width - x, height - y] : rot === 270 ? [y, height - x] : [x, y];
+                const text = (t, size, x, y, opts) => { const [px, py] = place(x, y); p.drawText(t, Object.assign({ x: px, y: py, size, font, rotate: degrees(rot + (opts && opts.extraRot || 0)) }, opts && opts.style)); };
+                if (num) { const t = num === 'bc' ? String(i + 1) : 'Page ' + (i + 1) + ' of ' + copied.length, size = 10, tw = font.widthOfTextAtSize(t, size); text(t, size, num === 'bc' ? (W - tw) / 2 : W - tw - 28, 18, { style: { color: rgb(0.2, 0.2, 0.2) } }); }
+                if (wm) { const size = Math.min(W, H) / Math.max(4, wm.length * 0.62), tw = font.widthOfTextAtSize(wm, size); text(wm, size, W / 2 - tw / 2 * 0.92, H / 2 - tw / 2 * 0.38, { extraRot: 22, style: { color: rgb(0.6, 0.6, 0.6), opacity: 0.28 } }); }
+            });
+            result(await doc.save(), orgFile.name.replace(/\.pdf$/i, '') + '-edited.pdf', '<p class="t-ok">' + copied.length + ' page(s) saved.</p>');
+        } catch (e) { fail(e); }
+    });
+
     /* ---------- compress (re-render pages as JPEG) ---------- */
     let zipFile = null;
     drop($('#zipDrop'), files => { zipFile = files[0]; $('#zipInfo').textContent = zipFile.name + ' · ' + kb(zipFile.size); $('#zipGo').disabled = false; });
