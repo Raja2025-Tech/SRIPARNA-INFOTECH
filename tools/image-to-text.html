@@ -1,0 +1,54 @@
+---
+layout: tool
+slug: image-to-text
+title: Image to Text (OCR) – Bengali, Hindi & English, Photo or PDF to Editable Text | Sriparna Infotech
+description: 'Copy text from a photo, screenshot or scanned PDF in Bengali (বাংলা), Hindi or English. Edit it, copy it or save it as Word. Free, works on your phone, nothing uploaded.'
+eyebrow: Image to Text · OCR
+h1: Image to Text in Bengali, Hindi & English
+subtitle: Turn a photo of a notice, a letter, a book page or a scanned PDF into text you can edit, copy and send — no retyping.
+bn: ছবি বা স্ক্যান করা PDF থেকে বাংলা, হিন্দি, ইংরেজি লেখা তুলে নিন — আর টাইপ করতে হবে না।
+cta_title: A big pile of pages to type?
+cta_text: We do typing, Bengali and English DTP, scanning and printing at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need some pages typed or converted to Word.
+scripts:
+  - /assets/js/tools/pdf-open.js
+  - /assets/js/tools/docx.js
+  - /assets/js/tools/ocr-engine.js
+  - /assets/js/tools/image-to-text.js
+faqs:
+  - q: Can it read Bengali (বাংলা) text?
+    a: Yes. Tick বাংলা before reading. For pages that mix Bengali and English, tick both. Printed text reads best; neat handwriting sometimes works, joined or messy handwriting usually does not.
+  - q: How do I get the best result?
+    a: Photograph the page straight from above in daylight, with the whole page filling the photo and no shadow or fold across the text. Rotate the page here if it is sideways.
+  - q: Are my photos uploaded?
+    a: No. The reader runs inside your browser. The first time, it downloads the reading engine and the languages you chose (a few MB); after that it is quick.
+  - q: Can I turn a scanned PDF into Word?
+    a: Yes. Choose the PDF, press Read text, then Save as Word. For PDFs that already contain real text (not a scan), our PDF to Word tool keeps more of the layout.
+last_modified_at: 2026-12-26
+---
+
+<div class="t-split">
+<div class="t-panel">
+    <h2>1. Add a photo, screenshot or PDF</h2>
+    <label class="t-drop" id="otDrop"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><strong>Choose photos or a PDF</strong><span>JPG, PNG, iPhone HEIC or PDF · or paste a screenshot (Ctrl+V)</span><input type="file" accept="image/*,.heic,.heif,application/pdf" multiple></label>
+    <div id="otPass" hidden></div>
+    <div class="t-thumbs t-gap" id="otPages"></div>
+    <h2 class="t-gap">2. Choose the languages</h2>
+    <div class="t-inline">
+        <label class="t-check"><input type="checkbox" id="ot-eng" checked> English</label>
+        <label class="t-check" lang="bn"><input type="checkbox" id="ot-ben"> বাংলা</label>
+        <label class="t-check" lang="hi"><input type="checkbox" id="ot-hin"> हिन्दी</label>
+    </div>
+    <div class="t-field"><label for="otLayout">Page type</label><select class="f-select" id="otLayout"><option value="3">Normal page (letters, notices, books)</option><option value="4">One column of lines (bills, receipts, lists)</option><option value="6">One block of text (a paragraph, a screenshot)</option><option value="11">Scattered text (posters, ID cards, forms)</option></select></div>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="otGo" disabled><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Read text</button><button type="button" class="t-btn" id="otClear"><i class="fa-solid fa-trash" aria-hidden="true"></i> Clear</button></div>
+    <div class="t-meter" aria-hidden="true"><span id="otBar"></span></div>
+    <p class="t-note" id="otMsg" aria-live="polite"></p>
+</div>
+<div class="t-panel">
+    <h2>3. Your text</h2>
+    <label class="sr-only" for="otText">Text read from the picture</label>
+    <textarea class="f-input" id="otText" rows="16" placeholder="The text appears here. You can correct it before copying."></textarea>
+    <p class="t-note" id="otStats"></p>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="otCopy" disabled><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button><button type="button" class="t-btn" id="otDoc" disabled><i class="fa-solid fa-file-word" aria-hidden="true"></i> Save as Word</button><button type="button" class="t-btn" id="otTxt" disabled><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Save .txt</button></div>
+</div>
+</div>

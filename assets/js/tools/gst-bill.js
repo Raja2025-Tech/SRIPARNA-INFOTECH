@@ -2,7 +2,7 @@
    CGST/SGST or IGST summary; amount in words; print or save as PDF. */
 (function () {
     'use strict';
-    const { $, num, inr, esc, persist, words, event } = window.SIT;
+    const { $, num, inr, esc, persist, words, event, openHtml, today } = window.SIT;
     const form = $('#billForm'); if (!form) return;
     const tb = $('#bItems tbody');
     const RATES = [0, 0.25, 3, 5, 12, 18, 28, 40];
@@ -83,8 +83,7 @@
             '<div class="words">' + esc(words(t.total)) + '</div>' + (f.bNotes.value.trim() ? '<div class="notes"><b>Notes:</b> ' + g('bNotes') + '</div>' : '') +
             '<div class="sign">For ' + g('sName') + '<br><br><br>Authorised signatory</div>' +
             '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
-        const w = window.open('', '_blank'); if (!w) { alert('Allow pop-ups for this site to print the bill.'); return; }
-        w.document.write(html); w.document.close(); event('tool_print', { tool: 'gst-bill' });
+        openHtml(html); event('tool_print', { tool: 'gst-bill' });
     });
     $('#bNew').addEventListener('click', () => {
         rows = [{ d: '', h: '', q: 1, r: 0, g: 18 }];
@@ -92,12 +91,12 @@
         form.elements.bDisc.value = 0;
         const m = String(form.elements.bNo.value).match(/^(.*?)(\d+)$/);
         if (m) form.elements.bNo.value = m[1] + String(+m[2] + 1).padStart(m[2].length, '0');
-        form.elements.bDate.value = new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
+        form.elements.bDate.value = today();
         draw(); form._sit.save();
     });
 
-    form.elements.bDate.value = new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
     persist(form, 'gst-bill', () => rows, x => { if (Array.isArray(x) && x.length) rows = x; });
+    if (!form.dataset.shared || !form.elements.bDate.value) form.elements.bDate.value = today(); // a new visit means a new bill date
     if (form.dataset.shared) document.getElementById('tab-bill').click();
     draw();
 })();

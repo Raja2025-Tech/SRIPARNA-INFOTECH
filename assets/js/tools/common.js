@@ -26,7 +26,7 @@
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         event('tool_download', { file_name: name });
     }
     async function copy(text, btn) {
@@ -63,11 +63,19 @@
         zone.addEventListener('drop', e => { if (e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files)); });
     }
     function loadImage(file) {
-        return new Promise((res, rej) => {
+        const open = blob => new Promise((res, rej) => {
             const img = new Image();
             img.onload = () => res(img);
             img.onerror = () => rej(new Error('This file could not be opened as a picture. Try a JPG or PNG.'));
-            img.src = URL.createObjectURL(file);
+            img.src = URL.createObjectURL(blob);
+        });
+        /* iPhone photos (HEIC) open only in Safari; convert them anywhere else. */
+        const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name || '');
+        return open(file).catch(async e => {
+            if (!heic) throw e;
+            await loadScript('/assets/vendor/heic2any.min.js');
+            let r = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.95 });
+            return open(Array.isArray(r) ? r[0] : r);
         });
     }
     const canvasBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
@@ -165,6 +173,7 @@
         const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
         const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? ' ' + a[x % 10] : '');
         const three = x => (x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? two(x % 100) : '');
+        n = Math.round(Math.abs(Number(n) || 0) * 100) / 100;
         const r = Math.floor(n), p = Math.round((n - r) * 100);
         const conv = x => {
             if (!x) return 'Zero'; const out = [];
@@ -194,15 +203,30 @@
         return m;
     }
     const baseName = n => String(n || 'file').replace(/\.[^.]+$/, '').replace(/[^\w\u0980-\u09FF\u0900-\u097F-]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
+    /* Open a ready-made HTML page in a new tab. When the browser blocks the
+       pop-up (common on phones and inside WhatsApp/Facebook), show a button
+       instead, since a tap on a link always opens. */
+    function openHtml(html) {
+        const w = window.open('', '_blank');
+        if (w) { w.document.write(html); w.document.close(); return; }
+        const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+        let bar = document.getElementById('sitPrintBar');
+        if (!bar) { bar = document.createElement('div'); bar.id = 'sitPrintBar'; bar.className = 't-printbar'; bar.setAttribute('role', 'status'); document.body.appendChild(bar); }
+        bar.innerHTML = '<span>Your page is ready.</span> <a class="t-btn primary" target="_blank" rel="noopener" href="' + url + '"><i class="fa-solid fa-print" aria-hidden="true"></i> Open to print / save PDF</a> <button type="button" class="t-btn small" aria-label="Close">✕</button>';
+        bar.querySelector('button').onclick = () => bar.remove();
+        bar.querySelector('a').addEventListener('click', () => setTimeout(() => bar.remove(), 500));
+    }
     /* Open a clean printable page (A4) in a new tab and print it. */
     function printDoc(title, css, body, opts) {
         opts = opts || {};
         const html = '<!DOCTYPE html><html lang="' + (opts.lang || 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>@page{size:' + (opts.page || 'A4') + ';margin:' + (opts.margin || '14mm') + '}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Bengali","Nirmala UI","Noto Sans Devanagari",sans-serif;color:#111;margin:0}' +
             '@media screen{body{max-width:860px;margin:16px auto;padding:0 12px;background:#f1f5f9}.sheet{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.1);padding:14mm}.pbtn{display:block;margin:0 0 14px auto;padding:10px 18px;font-size:12pt;border:0;border-radius:8px;background:#0066FF;color:#fff;cursor:pointer}}@media print{.pbtn{display:none}.sheet{padding:0}}' + css +
             '</style></head><body><button class="pbtn" onclick="window.print()">Print / Save as PDF</button><div class="sheet">' + body + '</div><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
-        const w = window.open('', '_blank'); if (!w) { alert('Allow pop-ups for this site to print.'); return; }
-        w.document.write(html); w.document.close(); event('tool_print', { tool: location.pathname });
+        event('tool_print', { tool: location.pathname });
+        openHtml(html);
     }
+    /* Today's date as YYYY-MM-DD in the visitor's own time zone (toISOString is UTC). */
+    const today = (d) => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const val = (form, name) => {
         const el = form.elements[name];
         if (!el) return undefined;
@@ -211,7 +235,7 @@
         return el.value;
     };
 
-    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, qpdf, baseName, printDoc };
+    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, qpdf, baseName, printDoc, openHtml, today };
     tabs(document);
     wireButtons(document);
 })();

@@ -30,8 +30,12 @@
         });
         return [...out].sort((a, b) => a - b);
     }
+    /* Phones silently give a blank picture for very large canvases, so cap the page size. */
+    const MAXPX = matchMedia('(pointer:coarse)').matches ? 16e6 : 100e6;
     async function renderPage(doc, no, scale, bg) {
-        const page = await doc.getPage(no), vp = page.getViewport({ scale });
+        const page = await doc.getPage(no), v1 = page.getViewport({ scale: 1 });
+        if (v1.width * v1.height * scale * scale > MAXPX) scale = Math.sqrt(MAXPX / (v1.width * v1.height));
+        const vp = page.getViewport({ scale });
         const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
         const x = c.getContext('2d'); x.fillStyle = bg || '#fff'; x.fillRect(0, 0, c.width, c.height);
         await page.render({ canvasContext: x, viewport: vp }).promise; page.cleanup();

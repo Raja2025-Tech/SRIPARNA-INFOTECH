@@ -3,7 +3,7 @@
    the KB range. Also prints passport-photo sheets. */
 (function () {
     'use strict';
-    const { $, num, kb, esc, download, drop, loadImage, event } = window.SIT;
+    const { $, num, kb, esc, download, drop, loadImage, event, openHtml, today } = window.SIT;
     const { encodeToRange, cleanSignature, Cropper } = window.SIIMG;
     if (!$('#epCanvas')) return;
 
@@ -117,7 +117,8 @@
         if (unit === 'mm') { w = w / 25.4 * dpi; h = h / 25.4 * dpi; }
         return { w: Math.max(20, Math.min(4000, Math.round(w))), h: Math.max(20, Math.min(4000, Math.round(h))) };
     }
-    function aspect() { const d = dims(); crop.setAspect(d.w, d.h); }
+    function aspect() { const d = dims(); crop.setAspect(d.w, el('epStamp') && el('epStamp').checked ? d.h - stripH(d.h) : d.h); }
+    const stripH = h => Math.max(18, Math.round(h * 0.16));
     function stale() { result = null; el('epDl').disabled = true; el('epMake').disabled = !crop.src; if (typeof guide === 'function') guide(); applyFilter(); }
     function applyFilter() { const b = +el('epBri').value, c = +el('epCon').value; el('epBriV').textContent = b; el('epConV').textContent = c; el('epCanvas').style.filter = 'brightness(' + (100 + b) + '%) contrast(' + (100 + c) + '%)'; }
     /* tone: brightness/contrast, and optional background brightening that
@@ -161,7 +162,7 @@
     ['epW', 'epH', 'epUnit', 'epDpi'].forEach(id => el(id).addEventListener('input', () => { el('epDpiWrap').hidden = el('epUnit').value === 'px'; aspect(); stale(); }));
     ['epMin', 'epMax', 'epFmt', 'epClean', 'epName', 'epDate', 'epWhite', 'epBri', 'epCon', 'epShowGuide'].forEach(id => el(id).addEventListener('input', stale));
     el('epTrim').addEventListener('change', () => { if (el('epTrim').checked && !autoTrim()) el('epOut').innerHTML = '<p class="t-warn">Could not find the signature. Crop it by hand.</p>'; stale(); });
-    el('epStamp').addEventListener('change', () => { el('epStampFields').hidden = !el('epStamp').checked; stale(); });
+    el('epStamp').addEventListener('change', () => { el('epStampFields').hidden = !el('epStamp').checked; aspect(); stale(); });
     document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', () => {
         const k = kind(), a = DEFAULT_ASPECT[k];
         el('epClean').checked = k === 'signature' || k === 'declaration';
@@ -171,7 +172,7 @@
     el('epZoom').addEventListener('input', e => { crop.setZoom(+e.target.value); stale(); });
     el('epRotate').addEventListener('click', () => { crop.rotate(); stale(); });
     el('epFit').addEventListener('click', () => { crop.fit = !crop.fit; crop.ox = crop.oy = 0; crop.draw(); stale(); });
-    if (!el('epDate').value) el('epDate').value = new Date().toISOString().slice(0, 10);
+    if (!el('epDate').value) el('epDate').value = today();
 
     drop(el('epDrop'), async files => {
         try {
@@ -190,7 +191,7 @@
         const { w, h } = dims();
         let canvas;
         if (el('epStamp').checked) {
-            const strip = Math.max(18, Math.round(h * 0.16));
+            const strip = stripH(h);
             canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
             const x = canvas.getContext('2d');
             x.drawImage(crop.render(w, h - strip), 0, 0);
@@ -252,10 +253,7 @@
         const url = crop.render(px, py).toDataURL('image/jpeg', 0.95);
         const border = el('shBorder').checked ? 'outline:0.2mm solid #999;' : '';
         const cells = Array.from({ length: s.count }, () => '<img src="' + url + '" alt="">').join('');
-        const w = window.open('', '_blank');
-        if (!w) { el('shInfo').textContent = 'Allow pop-ups for this site to print the sheet.'; return; }
-        w.document.write('<!DOCTYPE html><html><head><title>Photo sheet</title><style>@page{size:' + s.paper[0] + 'cm ' + s.paper[1] + 'cm;margin:0}body{margin:0}.g{display:grid;grid-template-columns:repeat(' + s.cols + ',' + s.pw + 'cm);gap:0.3cm;padding:0.6cm}img{width:' + s.pw + 'cm;height:' + s.ph + 'cm;display:block;' + border + '}</style></head><body><div class="g">' + cells + '</div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
-        w.document.close();
+        openHtml('<!DOCTYPE html><html><head><title>Photo sheet</title><style>@page{size:' + s.paper[0] + 'cm ' + s.paper[1] + 'cm;margin:0}body{margin:0}.g{display:grid;grid-template-columns:repeat(' + s.cols + ',' + s.pw + 'cm);gap:0.3cm;padding:0.6cm}img{width:' + s.pw + 'cm;height:' + s.ph + 'cm;display:block;' + border + '}</style></head><body><div class="g">' + cells + '</div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
         event('tool_print', { tool: 'passport-sheet' });
     });
 

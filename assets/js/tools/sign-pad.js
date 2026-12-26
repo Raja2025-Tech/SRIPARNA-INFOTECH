@@ -6,7 +6,9 @@
         opt = opt || {};
         this.c = canvas; this.x = canvas.getContext('2d'); this.color = opt.color || '#0b2a6b'; this.width = opt.width || 3; this.strokes = [];
         const dpr = Math.min(3, window.devicePixelRatio || 1); this.dpr = dpr;
-        const fit = () => { const r = canvas.getBoundingClientRect(); if (!r.width) return; canvas.width = r.width * dpr; canvas.height = r.height * dpr; this.redraw(); };
+        /* Keep strokes in CSS pixels so a resize (phone rotation) keeps the drawing in place. */
+        let lw = 0;
+        const fit = () => { const r = canvas.getBoundingClientRect(); if (!r.width || (Math.round(r.width) === lw && canvas.height === Math.round(r.height * dpr))) return; const k = lw ? r.width / lw : 1; lw = Math.round(r.width); canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); if (k !== 1) this.strokes.forEach(s => s.pts.forEach(p => { p.x *= k; p.y *= k; })); this.redraw(); };
         this.fit = fit; fit(); window.addEventListener('resize', fit);
         let cur = null;
         canvas.style.touchAction = 'none';
@@ -47,11 +49,11 @@
     }
     SignPad.prototype.export = function () { return trim(this.c, 10); };
     /* Draw text as a transparent PNG canvas (any script, any installed font). */
-    function textCanvas(text, font, color, px) {
-        px = px || 96; const m = document.createElement('canvas').getContext('2d'); m.font = px + 'px ' + font;
+    function textCanvas(text, font, color, px, italic) {
+        px = px || 96; const st = italic ? 'italic ' : ''; const m = document.createElement('canvas').getContext('2d'); m.font = st + px + 'px ' + font;
         const lines = String(text).split('\n'), w = Math.max(...lines.map(l => m.measureText(l).width)) + px, h = lines.length * px * 1.35 + px * 0.4;
         const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h);
-        const x = c.getContext('2d'); x.font = px + 'px ' + font; x.fillStyle = color; x.textBaseline = 'top';
+        const x = c.getContext('2d'); x.font = st + px + 'px ' + font; x.fillStyle = color; x.textBaseline = 'top';
         lines.forEach((l, i) => x.fillText(l, px / 2, px * 0.2 + i * px * 1.35));
         return trim(c, 6) || c;
     }

@@ -7,7 +7,7 @@
         const g = n => num(f1.elements[n].value), cost = g('cost'), pct = g('pct'), gst = g('gst'), base = f1.elements.base.value, round = f1.elements.round.value;
         let sp = base === 'margin' ? (pct >= 100 ? NaN : cost / (1 - pct / 100)) : cost * (1 + pct / 100);
         let withGst = sp * (1 + gst / 100);
-        if (round !== '0') { const r = +round; withGst = Math.ceil(withGst / r) * r - (r >= 10 ? 1 : 0); sp = withGst / (1 + gst / 100); }
+        if (round !== '0') { const r = +round; let w = Math.ceil(withGst / r) * r - (r >= 10 ? 1 : 0); if (w < withGst) w += r; withGst = w; sp = withGst / (1 + gst / 100); }
         const profit = sp - cost;
         $('#pfPriceOut').innerHTML = isFinite(sp) ? '<div class="t-stats">' + stat(inr(withGst, 2), 'selling price with ' + gst + '% GST', true) + stat(inr(sp, 2), 'price before GST') + stat(inr(profit, 2), 'profit per piece') + stat(fmt(profit / sp * 100, 1) + '%', 'margin on price') + stat(fmt(profit / cost * 100, 1) + '%', 'markup on cost') + stat(inr(withGst - sp, 2), 'GST to pay') + '</div>' : '<p class="t-warn">Margin must be below 100%.</p>';
     }; persist(f1, 'pf1'); f1.addEventListener('input', run); run(); }

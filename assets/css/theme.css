@@ -944,6 +944,8 @@ button { font-family: var(--f-body); }
     outline:none; transition:border-color .22s, background .22s;
 }
 .f-input::placeholder, .f-textarea::placeholder { color:var(--t600); }
+/* iPhones zoom into any field with text under 16px when it is tapped; keep fields at 16px on touch screens. */
+@media (pointer:coarse), (max-width:760px) { .f-input, .f-select, .f-textarea, main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), main select, main textarea { font-size:16px !important; } }
 .f-input:focus, .f-select:focus, .f-textarea:focus {
     border-color:rgba(0,102,255,0.5);
     background:#fff;

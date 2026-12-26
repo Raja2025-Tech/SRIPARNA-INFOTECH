@@ -33,6 +33,7 @@
     function palette() { // k-means on a sample
         const d = x.getImageData(0, 0, cv.width, cv.height).data, pts = []; const step = Math.max(1, Math.floor(d.length / 4 / 6000));
         for (let i = 0; i < d.length; i += 4 * step) if (d[i + 3] > 200) pts.push([d[i], d[i + 1], d[i + 2]]);
+        if (pts.length < 6) return;
         let cs = Array.from({ length: 6 }, (_, i) => pts[Math.floor(i * pts.length / 6)].slice());
         for (let it = 0; it < 10; it++) { const acc = cs.map(() => [0, 0, 0, 0]); pts.forEach(p => { let bi = 0, bd = 1e9; cs.forEach((c, i) => { const dd = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (dd < bd) { bd = dd; bi = i; } }); const a = acc[bi]; a[0] += p[0]; a[1] += p[1]; a[2] += p[2]; a[3]++; }); cs = acc.map((a, i) => a[3] ? [a[0] / a[3], a[1] / a[3], a[2] / a[3], a[3]] : cs[i]); }
         cs.sort((a, b) => (b[3] || 0) - (a[3] || 0));

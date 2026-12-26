@@ -7,7 +7,8 @@
     const msg = (t, c) => { const m = $('#brMsg'); m.className = c || 't-note'; m.textContent = t; };
     drop($('#brDrop'), async files => {
         const f = files.find(x => /^image\//.test(x.type)); if (!f) return msg('Please choose a photo.', 't-warn');
-        file = f; orig = cap(await loadImage(f), 2000); $('#brWork').hidden = false; await cutout();
+        try { orig = cap(await loadImage(f), 2000); } catch (e) { return msg(e.message, 't-warn'); }
+        file = f; $('#brWork').hidden = false; await cutout();
     });
     async function cutout() {
         const m = $('#brMethod').value; msg(m === 'auto' ? 'Finding the person… (first time takes a few seconds)' : 'Removing the plain background…');
@@ -27,8 +28,8 @@
     }
     function paint() { if (!res) return; view.width = res.width; view.height = res.height; compose(view, res.width, res.height); }
     ['brBg', 'brColor', 'brShadow'].forEach(id => $('#' + id).addEventListener('input', () => { $('#brColorW').hidden = $('#brBg').value !== 'color'; $('#brImgW').hidden = $('#brBg').value !== 'image'; paint(); }));
-    $('#brBgImg').addEventListener('change', async e => { const f = e.target.files[0]; if (f) { bgImg = await loadImage(f); paint(); } });
-    document.querySelectorAll('[name="brTool"]').forEach(r => r.addEventListener('change', () => { tool = r.value; view.style.cursor = tool === 'move' ? 'default' : 'crosshair'; }));
+    $('#brBgImg').addEventListener('change', async e => { const f = e.target.files[0]; if (f) { try { bgImg = await loadImage(f); paint(); } catch (er) { msg(er.message, 't-warn'); } } });
+    document.querySelectorAll('[name="brTool"]').forEach(r => r.addEventListener('change', () => { tool = r.value; view.style.cursor = tool === 'move' ? 'default' : 'crosshair'; view.style.touchAction = tool === 'move' ? 'auto' : 'none'; }));
     // brush
     let down = false;
     const pos = e => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left) * view.width / r.width, (e.clientY - r.top) * view.height / r.height]; };
@@ -38,10 +39,11 @@
         if (tool === 'erase') c.clearRect(x - rad, y - rad, rad * 2, rad * 2); else c.drawImage(orig, 0, 0);
         c.restore(); paint();
     }
-    view.style.touchAction = 'none';
+    view.style.touchAction = 'auto'; // the page can scroll until a brush is chosen
     view.addEventListener('pointerdown', e => { if (tool === 'move' || !res) return; down = true; view.setPointerCapture(e.pointerId); const s = document.createElement('canvas'); s.width = res.width; s.height = res.height; s.getContext('2d').drawImage(res, 0, 0); undo.push(s); if (undo.length > 15) undo.shift(); dab(e); });
     view.addEventListener('pointermove', e => { if (down) dab(e); });
     view.addEventListener('pointerup', () => { down = false; });
+    view.addEventListener('pointercancel', () => { down = false; });
     $('#brUndo').addEventListener('click', () => { const s = undo.pop(); if (s) { res = s; paint(); } });
     $('#brSave').addEventListener('click', async () => {
         if (!res) return; const mode = $('#brBg').value, c = document.createElement('canvas'); c.width = res.width; c.height = res.height; compose(c, c.width, c.height);

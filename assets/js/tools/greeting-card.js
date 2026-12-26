@@ -5,8 +5,8 @@
     const cv = $('#gcCanvas'), main = cv.getContext('2d'); let ctx = main;
     const FONTS = {
         en: { t: "700 italic {s}px Georgia, 'Times New Roman', serif", b: "{w} {s}px Georgia, 'Times New Roman', serif" },
-        bn: { t: "700 {s}px 'Noto Serif Bengali', 'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Bangla Sangam MN', 'Kohinoor Bangla', sans-serif", b: "{w} {s}px 'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Bangla Sangam MN', 'Kohinoor Bangla', sans-serif" },
-        hi: { t: "700 {s}px 'Noto Serif Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif", b: "{w} {s}px 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif" }
+        bn: { t: "700 {s}px 'SIT Serif Bengali', 'Noto Serif Bengali', 'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Bangla Sangam MN', 'Kohinoor Bangla', sans-serif", b: "{w} {s}px 'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Bangla Sangam MN', 'Kohinoor Bangla', sans-serif" },
+        hi: { t: "700 {s}px 'SIT Serif Devanagari', 'Noto Serif Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif", b: "{w} {s}px 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif" }
     };
     const THEMES = {
         confetti: ['#fff7ed', '#fde68a', '#f97316', '#7c2d12', ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7']],
@@ -21,6 +21,11 @@
         tricolor: ['#ffffff', '#f8fafc', '#1e3a8a', '#0f172a', ['#ff9933', '#138808', '#1e3a8a']]
     };
     let seed = 7, photo = null, logo = null, wishIdx = 0;
+    /* Bengali and Hindi title fonts ship with the site, so cards look the same on every phone. */
+    if (window.FontFace) [['SIT Serif Bengali', 'noto-serif-bengali-700'], ['SIT Serif Devanagari', 'noto-serif-devanagari-700']].forEach(([fam, file]) => {
+        const f = new FontFace(fam, 'url(/assets/vendor/cardfonts/' + file + '.woff2)', { weight: '700' });
+        f.load().then(ff => { document.fonts.add(ff); if (typeof draw === 'function') draw(); }).catch(() => {});
+    });
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const lang = () => form.elements.lang.value, occ = () => $('#gcOcc').value;
     const sizes = { portrait: [1080, 1350], square: [1080, 1080], story: [1080, 1920], wide: [1600, 1000] };
@@ -37,8 +42,8 @@
     form.addEventListener('change', e => { if (e.target.name === 'lang') { fillWishes(); draw(); } });
     $('#gcNext').addEventListener('click', () => { wishIdx = (wishIdx + 1) % W[occ()].w[lang()].length; fillWishes(); draw(); save(); });
     $('#gcShuffle').addEventListener('click', () => { seed = Math.floor(Math.random() * 1e6) + 1; form.elements.seed.value = seed; draw(); save(); });
-    $('#gcPhoto').addEventListener('change', async e => { const f = e.target.files[0]; photo = f ? await loadImage(f) : null; draw(); });
-    $('#gcLogo').addEventListener('change', async e => { const f = e.target.files[0]; logo = f ? await loadImage(f) : null; draw(); });
+    $('#gcPhoto').addEventListener('change', async e => { const f = e.target.files[0]; try { photo = f ? await loadImage(f) : null; } catch (er) { photo = null; } draw(); });
+    $('#gcLogo').addEventListener('change', async e => { const f = e.target.files[0]; try { logo = f ? await loadImage(f) : null; } catch (er) { logo = null; } draw(); });
     $('#gcPhotoX').addEventListener('click', () => { photo = null; $('#gcPhoto').value = ''; draw(); });
 
     function wrap(text, maxW) {

@@ -47,7 +47,7 @@
         if (!doc) return;
         const pages = pageList($('#pwPages').value, doc.numPages); if (!pages.length) return msg('No pages match.', 't-warn');
         const mode = $('#pwMode').value; $('#pwGo').disabled = true; out.innerHTML = '';
-        const blocks = []; let scanned = 0;
+        const blocks = []; let scanned = 0, ocrd = 0;
         try {
             for (let i = 0; i < pages.length; i++) {
                 msg('Reading page ' + pages[i] + ' (' + (i + 1) + ' of ' + pages.length + ')…');
@@ -56,7 +56,18 @@
                 const text = tc.items.map(t => t.str).join('').trim();
                 const isScan = text.length < 25;
                 if (isScan) scanned++;
-                if (mode === 'image' || isScan || mode === 'both') {
+                const ocr = isScan && mode !== 'image' && $('#pwOcr').checked && window.SIOCR;
+                if (ocr) {
+                    msg('Reading the scanned page ' + pages[i] + ' (' + (i + 1) + ' of ' + pages.length + ')… the first time takes a little longer.');
+                    const c = await renderPage(doc, pages[i], 250 / 72);
+                    try {
+                        const r = await window.SIOCR.read(c, $('#pwOcrLang').value, m => { if (m.status === 'recognizing text') msg('Reading the scanned page ' + pages[i] + '… ' + Math.round(m.progress * 100) + '%'); });
+                        if (mode === 'both') { blocks.push({ t: 'img', blob: await canvasBlob(c, 'image/jpeg', 0.8), w: c.width / 2.6, h: c.height / 2.6 }); blocks.push({ t: 'break' }); }
+                        r.text.split(/\n{2,}/).forEach(par => { if (par.trim()) blocks.push({ t: 'p', text: $('#pwLines').checked ? par : par.replace(/\n/g, ' '), size: 11 }); });
+                        ocrd++;
+                    } catch (e) { blocks.push({ t: 'img', blob: await canvasBlob(c, 'image/jpeg', 0.85), w: c.width / 2.6, h: c.height / 2.6 }); }
+                    c.width = 0;
+                } else if (mode === 'image' || isScan || mode === 'both') {
                     const c = await renderPage(doc, pages[i], 150 / 72);
                     blocks.push({ t: 'img', blob: await canvasBlob(c, 'image/jpeg', 0.85), w: c.width / 1.5625, h: c.height / 1.5625 });
                     c.width = 0;
@@ -69,7 +80,8 @@
             const name = baseName(file.name) + '.docx';
             const paras = blocks.filter(b => b.t === 'p').length;
             out.innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>' + pages.length + ' pages</b><span>' + esc(name) + '</span></div><div class="t-stat"><b>' + paras + '</b><span>paragraphs and headings</span></div><div class="t-stat"><b>' + kb(blob.size) + '</b><span>file size</span></div></div>' +
-                (scanned ? '<p class="t-warn">' + scanned + ' page' + (scanned > 1 ? 's look' : ' looks') + ' scanned (a photo with no text inside). ' + (scanned > 1 ? 'They were' : 'It was') + ' added as a picture. Typing it out needs OCR, which we can do at the shop.</p>' : '');
+                (ocrd ? '<p class="t-note">' + ocrd + ' scanned page' + (ocrd > 1 ? 's were' : ' was') + ' typed out by reading the page photo. Check names and numbers once.</p>' : '') +
+                (scanned > ocrd ? '<p class="t-warn">' + (scanned - ocrd) + ' page' + (scanned - ocrd > 1 ? 's look' : ' looks') + ' scanned (a photo with no text inside) and ' + (scanned - ocrd > 1 ? 'were' : 'was') + ' added as a picture. Tick "Type out scanned pages" to read the text from ' + (scanned - ocrd > 1 ? 'them' : 'it') + '.</p>' : '');
             const b = document.createElement('button'); b.type = 'button'; b.className = 't-btn primary'; b.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i> Download Word file';
             b.addEventListener('click', () => download(blob, name)); out.appendChild(b);
             msg('Done. Open it in Word, WPS Office or Google Docs.', 't-ok');

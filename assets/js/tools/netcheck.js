@@ -27,6 +27,12 @@
             $('#ncDown').textContent = fmt(best, 1); bar(20 + total * 6);
             if (sec > 4 || total > 10) break;
         }
+        /* One connection cannot fill a fast fibre line; measure fast lines with 4 at once, like big speed tests do. */
+        if (best > 30) {
+            const n = 4, bytes = best > 150 ? 2.5e7 : 1e7, s = now(); let got = 0;
+            await Promise.all(Array.from({ length: n }, async () => { const r = await fetch(CF + '/__down?bytes=' + bytes + '&r=' + Math.random(), { cache: 'no-store' }); got += (await r.arrayBuffer()).byteLength; }));
+            best = Math.max(best, got * 8 / ((now() - s) / 1000) / 1e6); $('#ncDown').textContent = fmt(best, 1); bar(65);
+        }
         return best;
     }
     async function up() {
@@ -37,6 +43,11 @@
             const sec = (now() - s) / 1000; const mbps = bytes * 8 / sec / 1e6; best = Math.max(best, mbps); total += sec;
             $('#ncUp').textContent = fmt(best, 1); bar(70 + total * 5);
             if (sec > 4 || total > 8) break;
+        }
+        if (best > 30) {
+            const n = 3, bytes = 8e6, s = now();
+            await Promise.all(Array.from({ length: n }, () => fetch(CF + '/__up', { method: 'POST', body: new Uint8Array(bytes), cache: 'no-store' })));
+            best = Math.max(best, n * bytes * 8 / ((now() - s) / 1000) / 1e6); $('#ncUp').textContent = fmt(best, 1);
         }
         return best;
     }

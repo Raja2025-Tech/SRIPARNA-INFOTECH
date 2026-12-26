@@ -21,8 +21,8 @@
         const L = +v, k = L / Math.max(w0, h0); return [Math.round(w0 * k), Math.round(h0 * k)];
     }
     function target() {
-        if (!img) return; const [w, h] = want(), mp = w * h / 1e6;
-        $('#upPlan').innerHTML = 'Output: <b>' + w + ' × ' + h + '</b> px · ' + fmt(mp, 1) + ' megapixels' + (mp > 16.7 ? ' · <span class="t-warn-inline">larger than most phones can hold (about 16.7 MP on iPhone). A computer works best.</span>' : '');
+        if (!img) return; const [w, h] = want(), mp = w * h / 1e6, phone = matchMedia('(pointer:coarse)').matches;
+        $('#upPlan').innerHTML = 'Output: <b>' + w + ' × ' + h + '</b> px · ' + fmt(mp, 1) + ' megapixels' + (mp > (phone ? 16 : 140) ? ' · <span class="t-warn-inline">' + (phone ? 'too big for most phones, which will make the largest size they safely can. For 8K–16K, use a computer.' : 'very large; needs a computer with plenty of memory.') + '</span>' : '');
     }
     $('#upTarget').addEventListener('input', target);
     /* Can this browser hold a canvas of w x h? (draw one pixel and read it back) */
@@ -47,8 +47,12 @@
         if (!img) return;
         let [W, H] = want(); const btn = $('#upGo'); btn.disabled = true; $('#upSave').disabled = true;
         let clamped = false;
+        /* Phones run out of memory long before the canvas limit: cap by the device's RAM. */
+        const mem = navigator.deviceMemory || (matchMedia('(pointer:coarse)').matches ? 4 : 8), cap = (matchMedia('(pointer:coarse)').matches ? { 1: 8, 2: 16, 4: 32, 8: 64 } : { 1: 16, 2: 36, 4: 80, 8: 140 })[Math.min(8, Math.max(1, mem))] || 32;
+        if (W * H > cap * 1e6) { const k = Math.sqrt(cap * 1e6 / (W * H)); W = Math.round(W * k); H = Math.round(H * k); clamped = true; }
         while (!canHold(W, H)) { W = Math.round(W * 0.85); H = Math.round(H * 0.85); clamped = true; if (W < 100) break; }
-        if (clamped) msg('This device can hold up to about <b>' + W + ' × ' + H + '</b> px in one picture, so that is the size you will get. Use a computer for bigger outputs.', 't-warn');
+        if (clamped) msg('This device can safely make up to about <b>' + W + ' × ' + H + '</b> px, so that is the size you will get. For 8K–16K, open this page on a computer.', 't-warn');
+        await tick();
         // optional light denoise of the source before enlarging
         let cur = document.createElement('canvas'); cur.width = img.naturalWidth; cur.height = img.naturalHeight;
         let cx = cur.getContext('2d'); if ($('#upDenoise').checked) { try { cx.filter = 'blur(0.6px)'; } catch (e) {} } cx.drawImage(img, 0, 0); cx.filter = 'none';
@@ -81,7 +85,7 @@
         k.imageSmoothingEnabled = true; k.drawImage(result, sx * fx, sy * fx, cs, cs, cs + 8, 0, cs, cs);
         k.fillStyle = 'rgba(0,0,0,.6)'; k.fillRect(0, cs - 26, 70, 26); k.fillRect(cs + 8, cs - 26, 70, 26); k.fillStyle = '#fff'; k.font = '600 13px Arial'; k.fillText('Before', 10, cs - 9); k.fillText('After', cs + 18, cs - 9);
         pv.innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>' + W + ' × ' + H + '</b><span>' + fmt(W * H / 1e6, 1) + ' MP · ' + (W / img.naturalWidth).toFixed(1) + '× larger</span></div><div class="t-stat"><b>' + ((performance.now() - t0) / 1000).toFixed(1) + ' s</b><span>' + step + ' enlarging steps</span></div></div>';
-        msg('Done. Choose a format and download.', 't-ok'); btn.disabled = false; $('#upSave').disabled = false;
+        msg((clamped ? 'Done at the largest size this device can safely make. ' : 'Done. ') + 'Choose a format and download.', clamped ? 't-warn' : 't-ok'); btn.disabled = false; $('#upSave').disabled = false;
     });
     $('#upSave').addEventListener('click', async () => {
         if (!result) return; const type = $('#upFmt').value, ext = type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg';
