@@ -1,0 +1,35 @@
+---
+layout: tool
+slug: age-calculator
+title: Age Calculator – Exact Age on Exam Cut-off Date | Sriparna Infotech
+description: Free age calculator. Find your exact age in years, months and days on any date, such as the cut-off date in a job or exam notice, and check if you are within the age limit.
+eyebrow: Age Calculator
+h1: Age Calculator for Forms & Exams
+subtitle: Exam and job notices ask for your age "as on" a fixed date. Enter your date of birth and that date to get your exact age and check the age limit.
+bn: নোটিসের নির্দিষ্ট তারিখে আপনার বয়স কত — বছর, মাস, দিন সহ।
+cta_title: Filling an online form?
+cta_text: We help with scanning, photo and signature sizing and uploading at our shop in Nabapally, Barasat.
+wa_text: Hi Sriparna Infotech, I need help filling an online form.
+scripts:
+  - /assets/js/tools/age.js
+faqs:
+  - q: How do I calculate age as on a cut-off date?
+    a: Enter your date of birth and set "Age as on" to the date given in the notice, for example 1 January or 1 August of the exam year. The tool shows your exact age in years, months and days on that date.
+  - q: The notice says age 18 to 32 as on 1 August. Am I eligible?
+    a: Enter the minimum and maximum age. You are within the limit if your age on that date is at least the minimum and has not gone above the maximum. Some notices also give birth-date ranges and category relaxations, which always take priority.
+  - q: Is my date of birth stored?
+    a: No. The calculation happens on your device and nothing is sent anywhere.
+---
+
+<form id="ageForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field"><label for="dob">Date of birth</label><input class="f-input" type="date" id="dob" name="dob" value="2000-01-01"></div>
+            <div class="t-field"><label for="on">Age as on</label><input class="f-input" type="date" id="on" name="on" data-no-persist></div>
+            <div class="t-field"><label for="minA">Minimum age (optional)</label><input class="f-input" type="number" id="minA" name="minA" min="0" max="100" inputmode="numeric" placeholder="e.g. 18"></div>
+            <div class="t-field"><label for="maxA">Maximum age (optional)</label><input class="f-input" type="number" id="maxA" name="maxA" min="0" max="100" inputmode="numeric" placeholder="e.g. 32"></div>
+            <div class="t-field"><label for="relax">Age relaxation (years)</label><input class="f-input" type="number" id="relax" name="relax" min="0" max="20" value="0" inputmode="numeric"><small>If your category gets extra years, per the notice</small></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite"><h2>Result</h2><div id="ageOut"></div></div>
+</form>

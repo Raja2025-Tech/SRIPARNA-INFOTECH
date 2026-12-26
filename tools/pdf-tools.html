@@ -1,0 +1,68 @@
+---
+layout: tool
+slug: pdf-tools
+title: Free PDF Tools – Merge, Photos to PDF, Split & Compress | Sriparna Infotech
+description: Merge PDF files, turn phone photos of documents into one PDF under a size limit, extract pages and compress scanned PDFs. Free, private, works on mobile.
+eyebrow: PDF Tools
+h1: Merge, Make, Split & Shrink PDFs
+subtitle: Combine documents for an application, turn phone photos into a single PDF under the size the form allows, pull out the pages you need, or shrink a scanned PDF.
+bn: ফোনে তোলা ডকুমেন্টের ছবি দিয়ে এক PDF বানান, PDF জোড়া লাগান বা ছোট করুন।
+cta_title: Need documents scanned properly?
+cta_text: Clear scans make smaller, sharper PDFs. Bring your papers to our shop in Nabapally, Barasat, and we scan and prepare them for any portal.
+wa_text: Hi Sriparna Infotech, I need help scanning documents into PDF.
+scripts:
+  - /assets/js/tools/pdf-tools.js
+faqs:
+  - q: How do I make one PDF from photos of documents taken on my phone?
+    a: Open the "Photos to PDF" tab, choose the photos in the right order, set the maximum size your form allows, and press Make PDF. Each photo becomes one A4 page and the file is kept under your limit.
+  - q: How can I reduce PDF size to under 200 KB or 1 MB?
+    a: For scanned PDFs, use the Compress tab and choose a smaller level. It rebuilds each page as a lighter image. For PDFs made from photos, the Photos to PDF tab lets you set the size limit directly.
+  - q: Will compressing remove the text I can select?
+    a: Yes, the Compress tab turns every page into an image, which is right for scans but makes typed text unselectable. Keep the original for anything you need to edit.
+  - q: Are my PDFs uploaded to a server?
+    a: No. The PDF tools run entirely in your browser, so your documents stay on your device.
+---
+
+<div class="t-panel">
+    <div class="t-tabs" role="tablist" aria-label="PDF tool">
+        <button type="button" class="t-tab" role="tab" id="tab-img" aria-controls="pan-img" aria-selected="true">Photos to PDF</button>
+        <button type="button" class="t-tab" role="tab" id="tab-merge" aria-controls="pan-merge" aria-selected="false" tabindex="-1">Merge PDFs</button>
+        <button type="button" class="t-tab" role="tab" id="tab-split" aria-controls="pan-split" aria-selected="false" tabindex="-1">Extract pages</button>
+        <button type="button" class="t-tab" role="tab" id="tab-zip" aria-controls="pan-zip" aria-selected="false" tabindex="-1">Compress</button>
+    </div>
+
+    <div id="pan-img" role="tabpanel" aria-labelledby="tab-img">
+        <label class="t-drop" id="imgDrop"><i class="fa-solid fa-camera" aria-hidden="true"></i><strong>Choose document photos</strong><span>Each photo becomes one page, in this order</span><input type="file" accept="image/*" multiple></label>
+        <ul class="t-filelist" id="imgList"></ul>
+        <div class="t-grid three t-gap">
+            <div class="t-field"><label for="imgMax">Maximum file size</label><div class="t-inline"><input class="f-input" type="number" id="imgMax" value="500" min="50" max="50000" inputmode="numeric"><span class="t-unit">KB</span></div></div>
+            <div class="t-field"><label for="imgPage">Page</label><select class="f-select" id="imgPage"><option value="a4">A4</option><option value="fit">Same as photo</option></select></div>
+            <div class="t-field"><label for="imgColor">Colour</label><select class="f-select" id="imgColor"><option value="color">Colour</option><option value="gray">Black &amp; white (smaller)</option></select></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="imgGo" disabled><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Make PDF</button></div>
+    </div>
+
+    <div id="pan-merge" role="tabpanel" aria-labelledby="tab-merge" hidden>
+        <label class="t-drop" id="mrgDrop"><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i><strong>Choose PDF files</strong><span>Use the arrows to set the order</span><input type="file" accept="application/pdf" multiple></label>
+        <ul class="t-filelist" id="mrgList"></ul>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="mrgGo" disabled><i class="fa-solid fa-object-group" aria-hidden="true"></i> Merge PDFs</button></div>
+    </div>
+
+    <div id="pan-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+        <label class="t-drop" id="splDrop"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><strong>Choose one PDF</strong><span id="splInfo">We'll show how many pages it has</span><input type="file" accept="application/pdf"></label>
+        <div class="t-field t-gap"><label for="splPages">Pages to keep</label><input class="f-input" id="splPages" placeholder="e.g. 1-3, 5, 8"><small>Page numbers and ranges, separated by commas</small></div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="splGo" disabled><i class="fa-solid fa-scissors" aria-hidden="true"></i> Extract pages</button></div>
+    </div>
+
+    <div id="pan-zip" role="tabpanel" aria-labelledby="tab-zip" hidden>
+        <label class="t-drop" id="zipDrop"><i class="fa-solid fa-file-zipper" aria-hidden="true"></i><strong>Choose a scanned PDF</strong><span id="zipInfo">Best for scans and photo-based PDFs</span><input type="file" accept="application/pdf"></label>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="zipLevel">Level</label><select class="f-select" id="zipLevel"><option value="1.6|0.7">Light (clear text)</option><option value="1.3|0.55" selected>Medium</option><option value="1|0.45">Small</option><option value="0.8|0.35">Smallest</option></select></div>
+            <div class="t-field"><label for="zipColor">Colour</label><select class="f-select" id="zipColor"><option value="color">Keep colour</option><option value="gray">Black &amp; white (smaller)</option></select></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="zipGo" disabled><i class="fa-solid fa-compress" aria-hidden="true"></i> Compress</button></div>
+    </div>
+
+    <p class="t-note" id="pdfMsg" aria-live="polite"></p>
+    <div id="pdfOut"></div>
+</div>

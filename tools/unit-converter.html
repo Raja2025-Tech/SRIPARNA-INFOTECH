@@ -1,0 +1,39 @@
+---
+layout: tool
+slug: unit-converter
+title: Tech Unit Converter – GB to TB, Mbps to MB/s, Watts to VA | Sriparna Infotech
+description: Free tech unit converter. Convert GB, TB and MB, Mbps to MB/s, file download time, watts to VA and amps, cm to pixels and feet to metres, with plain explanations.
+eyebrow: Unit Converter
+h1: Tech Unit Converter
+subtitle: The conversions people in IT and electronics need every day — storage, internet speed, download time, power, screen and print size, and length.
+bn: GB↔TB, Mbps↔MB/s, ওয়াট↔VA, সেমি↔পিক্সেল, ফুট↔মিটার।
+cta_title: Need a bigger disk or faster setup?
+cta_text: We upgrade storage, set up networks and size UPS systems for homes and offices in Barasat. Call or WhatsApp us.
+wa_text: Hi Sriparna Infotech, I have a question about storage / network / UPS.
+scripts:
+  - /assets/js/tools/units.js
+faqs:
+  - q: Why does my 1 TB hard disk show only 931 GB?
+    a: Disk makers count 1 TB as 1,000,000,000,000 bytes, while Windows counts in binary units where 1 GB is 1,073,741,824 bytes. The same space therefore shows as about 931 GB. Nothing is missing.
+  - q: My plan is 100 Mbps. Why do downloads show about 12 MB/s?
+    a: Internet speed is sold in megabits per second (Mbps) and downloads show megabytes per second (MB/s). One byte is 8 bits, so 100 Mbps is at most 12.5 MB/s, a little less in practice.
+  - q: How do I convert watts to VA for a UPS?
+    a: Divide the watts by the power factor. Most small UPS units have a power factor of about 0.6, so a 300 W load needs a UPS of at least 500 VA. Add some headroom on top.
+---
+
+<div class="t-panel">
+    <div class="t-tabs" role="tablist" aria-label="Category">
+        <button type="button" class="t-tab" role="tab" id="tab-st" aria-controls="pan-st" aria-selected="true">Storage</button>
+        <button type="button" class="t-tab" role="tab" id="tab-sp" aria-controls="pan-sp" aria-selected="false" tabindex="-1">Speed</button>
+        <button type="button" class="t-tab" role="tab" id="tab-dl" aria-controls="pan-dl" aria-selected="false" tabindex="-1">Download time</button>
+        <button type="button" class="t-tab" role="tab" id="tab-pw" aria-controls="pan-pw" aria-selected="false" tabindex="-1">Power</button>
+        <button type="button" class="t-tab" role="tab" id="tab-px" aria-controls="pan-px" aria-selected="false" tabindex="-1">cm ↔ pixels</button>
+        <button type="button" class="t-tab" role="tab" id="tab-ln" aria-controls="pan-ln" aria-selected="false" tabindex="-1">Length</button>
+    </div>
+    <div id="pan-st" role="tabpanel" aria-labelledby="tab-st" class="u-pan" data-k="st"></div>
+    <div id="pan-sp" role="tabpanel" aria-labelledby="tab-sp" class="u-pan" data-k="sp" hidden></div>
+    <div id="pan-dl" role="tabpanel" aria-labelledby="tab-dl" class="u-pan" data-k="dl" hidden></div>
+    <div id="pan-pw" role="tabpanel" aria-labelledby="tab-pw" class="u-pan" data-k="pw" hidden></div>
+    <div id="pan-px" role="tabpanel" aria-labelledby="tab-px" class="u-pan" data-k="px" hidden></div>
+    <div id="pan-ln" role="tabpanel" aria-labelledby="tab-ln" class="u-pan" data-k="ln" hidden></div>
+</div>

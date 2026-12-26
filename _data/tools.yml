@@ -1,0 +1,133 @@
+# Digital Tools catalogue: one entry per page in tools/.
+# Drives the /digital-tools hub cards and each tool page's "More tools" row.
+# group: solver = problem-solving tools you won't find elsewhere,
+#        everyday = common daily utilities.
+# accent picks the card colour class (sky / vio / em / amb).
+- slug: cctv-planner
+  group: solver
+  name: CCTV System Planner
+  bn: সিসিটিভি প্ল্যানার
+  icon: video
+  accent: sky
+  tag: PLAN
+  desc: Answer a few questions about your home or shop and get the full kit list — cameras, DVR/NVR, hard disk, cable and power backup — ready to send for a quote.
+- slug: problem-solver
+  group: solver
+  name: Device Problem Solver
+  bn: সমস্যা সমাধান গাইড
+  icon: stethoscope
+  accent: vio
+  tag: FIX
+  desc: Laptop slow, printer jammed, Wi-Fi gone or CCTV offline? Try the safe free fixes first, step by step. If it still fails, book a visit with the problem already explained.
+- slug: exam-photo-signature
+  group: solver
+  name: Exam Photo & Signature Maker
+  bn: ফর্মের ছবি ও সই
+  icon: id-card
+  accent: em
+  tag: FORMS
+  desc: Paste the photo rule from your exam notice and the tool reads the size, pixels and format for you. Cleans a phone photo of your signature and adds name and date when asked.
+- slug: upgrade-or-replace
+  group: solver
+  name: Upgrade or Replace Advisor
+  bn: সারাবো না নতুন কিনবো?
+  icon: scale-balanced
+  accent: amb
+  tag: DECIDE
+  desc: Find out whether an SSD or RAM upgrade will make your old laptop or PC feel new again, or whether buying new makes more sense.
+- slug: printer-cost
+  group: solver
+  name: Printer Cost per Page
+  bn: প্রিন্টের খরচ হিসাব
+  icon: print
+  accent: sky
+  tag: SAVE
+  desc: Compare ink tank, cartridge and laser printers by what each page really costs you, and see how much refilling saves in a year.
+- slug: power-backup
+  group: solver
+  name: Power Backup Calculator
+  bn: পাওয়ার ব্যাকআপ হিসাব
+  icon: car-battery
+  accent: vio
+  tag: POWER
+  desc: Keep Wi-Fi, CCTV or your computer running through power cuts. Pick your devices and hours to see the UPS or inverter size and battery you need.
+- slug: net-check
+  group: solver
+  name: Internet Speed & IP Check
+  bn: ইন্টারনেট চেক
+  icon: wifi
+  accent: em
+  tag: NET
+  desc: Test your speed and see your IP, then find out in plain words what that speed is enough for — CCTV on mobile, online classes, video calls and more.
+- slug: emi-calculator
+  group: solver
+  name: EMI & No-Cost EMI Checker
+  bn: ইএমআই হিসাব
+  icon: indian-rupee-sign
+  accent: amb
+  tag: MONEY
+  desc: Work out the monthly EMI and total interest, and see what a "no-cost EMI" offer really costs once processing fees and GST are added.
+- slug: image-compressor
+  group: everyday
+  name: Image Resize, Compress & Convert
+  bn: ছবি ছোট করুন
+  icon: image
+  accent: sky
+  tag: IMAGE
+  desc: Shrink photos to an exact KB size, resize by pixels or cm, and convert between JPG, PNG and WebP. Works on many photos at once.
+- slug: pdf-tools
+  group: everyday
+  name: PDF Tools
+  bn: পিডিএফ টুলস
+  icon: file-pdf
+  accent: vio
+  tag: PDF
+  desc: Merge PDFs, turn phone photos of documents into one PDF under a size limit, split pages, and shrink scanned PDFs.
+- slug: gst-calculator
+  group: everyday
+  name: GST Calculator
+  bn: জিএসটি হিসাব
+  icon: receipt
+  accent: em
+  tag: GST
+  desc: Add or remove GST at any rate and see the CGST, SGST or IGST split for your bill.
+- slug: qr-generator
+  group: everyday
+  name: QR Code Generator
+  bn: কিউআর কোড
+  icon: qrcode
+  accent: amb
+  tag: QR
+  desc: Make QR codes for UPI payments, Wi-Fi passwords, links, contact cards and text, and print a ready "Scan & Pay" card for your counter.
+- slug: password-generator
+  group: everyday
+  name: Password Generator
+  bn: পাসওয়ার্ড তৈরি
+  icon: key
+  accent: sky
+  tag: SAFE
+  desc: Create strong passwords or easy-to-remember passphrases, and check how strong your current password is.
+- slug: unit-converter
+  group: everyday
+  name: Tech Unit Converter
+  bn: ইউনিট কনভার্টার
+  icon: right-left
+  accent: vio
+  tag: UNITS
+  desc: GB to TB, Mbps to MB/s, download time, watts to VA, cm to pixels and feet to metres. Also explains why a 1 TB drive shows 931 GB.
+- slug: cctv-storage
+  group: everyday
+  name: CCTV Storage Calculator
+  bn: সিসিটিভি স্টোরেজ
+  icon: hard-drive
+  accent: em
+  tag: HDD
+  desc: Find the hard disk size for your cameras and the number of days you want to keep, or how many days your current disk will hold.
+- slug: age-calculator
+  group: everyday
+  name: Age Calculator
+  bn: বয়স হিসাব
+  icon: cake-candles
+  accent: amb
+  tag: AGE
+  desc: Your exact age in years, months and days on any date, such as the cut-off date in an exam or job notice.

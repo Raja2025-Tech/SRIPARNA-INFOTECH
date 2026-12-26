@@ -1,0 +1,50 @@
+---
+layout: tool
+slug: net-check
+title: Internet Speed Test & My IP – What Your Speed Is Enough For | Sriparna Infotech
+description: Free internet speed test with your IP address and provider. Then see in plain words what your speed is enough for — CCTV on mobile, online classes, video calls, streaming and more.
+eyebrow: Net Check · Only at Sriparna
+h1: Internet Speed & IP Check
+subtitle: Test your download, upload and delay, see your IP address, and find out in plain words what your connection can and cannot handle — including watching CCTV cameras on your phone.
+bn: নেটের স্পিড কত, আর সেই স্পিডে CCTV মোবাইলে দেখা, অনলাইন ক্লাস, ভিডিও কল চলবে কিনা।
+cta_title: Slow Wi-Fi in some rooms?
+cta_text: We set up routers, access points and wired network points so every room and every CCTV camera gets a steady connection. Call or WhatsApp us in Barasat.
+wa_text: Hi Sriparna Infotech, I need help with slow Wi-Fi / network.
+scripts:
+  - /assets/js/tools/netcheck.js
+faqs:
+  - q: How much internet speed do I need to watch CCTV on my mobile?
+    a: What matters is the upload speed at the place where the DVR or NVR is. Viewing one camera in standard quality needs about 0.5 Mbps of upload, and in HD about 2 Mbps. Run this test on a phone connected to the same Wi-Fi as the recorder.
+  - q: Why is my speed lower than my plan?
+    a: Wi-Fi loses speed through walls and with distance, and older phones and routers cannot reach high speeds. Test once standing next to the router, and once on a laptop with a LAN cable, to see where the loss is.
+  - q: Which server does this test use?
+    a: The test downloads and uploads data to Cloudflare's public speed test service from your browser. Your IP address is shown only to you and is not stored by Sriparna Infotech.
+  - q: What is ping or latency?
+    a: It is the delay for data to go to the server and back, in milliseconds. Under 40 ms feels instant; above 100 ms makes video calls and games lag even if the speed is high.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <h2>Your connection</h2>
+        <div class="t-stats" id="ncStats">
+            <div class="t-stat hl"><b id="ncDown">—</b><span>download (Mbps)</span></div>
+            <div class="t-stat"><b id="ncUp">—</b><span>upload (Mbps)</span></div>
+            <div class="t-stat"><b id="ncPing">—</b><span>delay (ms)</span></div>
+            <div class="t-stat"><b id="ncJit">—</b><span>jitter (ms)</span></div>
+        </div>
+        <div class="t-meter"><span id="ncBar"></span></div>
+        <p class="t-note" id="ncMsg" aria-live="polite">Press Start. The test takes about 20 seconds and uses roughly 30–60 MB of data.</p>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="ncGo"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Start test</button></div>
+        <h3>Your IP address</h3>
+        <div class="t-table-wrap"><table class="t-table"><tbody>
+            <tr><td>IP address</td><td id="ncIp">Press Start to check</td></tr>
+            <tr><td>Provider</td><td id="ncIsp">—</td></tr>
+            <tr><td>Connection</td><td id="ncType">—</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>What it's enough for</h2>
+        <div id="ncOut"><p class="t-note">Results appear here after the test.</p></div>
+        <div class="t-field t-gap"><label for="ncCams">CCTV cameras you want to watch at once</label><input class="f-input" type="number" id="ncCams" value="4" min="1" max="64" inputmode="numeric"><small>Run this test at the place where the recorder is</small></div>
+    </div>
+</div>

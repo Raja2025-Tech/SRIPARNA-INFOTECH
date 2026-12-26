@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Layout for every page in tools/ (one free browser tool per page).
+  The page supplies, in front matter:
+    title, description        <title> / meta description (also OG/Twitter)
+    slug                      matches the entry in _data/tools.yml
+    h1, eyebrow, subtitle     the page hero
+    bn                        optional Bengali line under the subtitle
+    cta_title, cta_text       service call-to-action under the tool
+    wa_text                   pre-filled WhatsApp message for that CTA
+    scripts                   list of extra script paths (deferred, in order)
+    faqs                      list of {q, a}; rendered visibly AND as FAQPage
+                              JSON-LD from the same strings, so they always match
+  and the tool's own markup as the page body.
+  Everything runs in the visitor's browser; nothing is uploaded.
+{%- endcomment -%}
+{%- assign tool = site.data.tools | where: "slug", page.slug | first -%}
+{%- assign canon = site.url | append: "/tools/" | append: page.slug -%}
+{%- assign v = site.time | date: '%Y%m%d%H%M%S' -%}
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+    <link rel="stylesheet" href="/assets/css/tools.css?v={{ v }}">
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <link rel="canonical" href="{{ canon }}">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canon }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description" content="{{ page.description }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "WebApplication",
+      "@id": "{{ canon }}#app",
+      "name": {{ tool.name | jsonify }},
+      "alternateName": {{ tool.bn | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": "{{ canon }}",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": ["en-IN", "bn-IN"],
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+      "provider": {"@id": "https://sriparnainfotech.com/#business"},
+      "isPartOf": {"@id": "https://sriparnainfotech.com/#website"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Digital Tools", "item": "https://sriparnainfotech.com/digital-tools"},
+        {"@type": "ListItem", "position": 3, "name": {{ tool.name | jsonify }}, "item": "{{ canon }}"}
+      ]
+    }{% if page.faqs %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canon }}#faq",
+      "mainEntity": [{% for f in page.faqs %}
+        {"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>
+</head>
+<body class="tool-page">
+
+{% include ambient.html %}
+
+{% include site-nav.html %}
+
+<main id="main-content">
+
+    <section class="page-hero tool-hero">
+        <div class="container">
+            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/digital-tools">Digital Tools</a></nav>
+            <p class="eyebrow">{{ page.eyebrow }}</p>
+            <h1>{{ page.h1 }}</h1>
+            <p class="subtitle">{{ page.subtitle }}</p>
+            {% if page.bn %}<p class="t-bn" lang="bn">{{ page.bn }}</p>{% endif %}
+            <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Free · Works on your phone · Your files never leave your device</p>
+        </div>
+    </section>
+
+    <section class="section tool-section">
+        <div class="container">
+            <div class="tool-shell" id="tool">
+                <noscript><p class="notice"><strong>Please turn on JavaScript</strong> to use this tool.</p></noscript>
+                {{ content }}
+            </div>
+        </div>
+    </section>
+
+    {% include tool-cta.html title=page.cta_title text=page.cta_text wa=page.wa_text %}
+
+    {% if page.faqs %}
+    <section class="section" aria-labelledby="faq-heading">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                {% for f in page.faqs %}<details class="faq-item"><summary class="faq-q">{{ f.q }}</summary><div class="faq-a">{{ f.a }}</div></details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="section section-alt" aria-labelledby="more-tools-heading">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <div class="eyebrow">Free Tools</div>
+                <h2 id="more-tools-heading" class="section-title">More Digital Tools</h2>
+            </div>
+            <div class="tools-grid compact">
+                {%- assign shown = 0 -%}
+                {%- for t in site.data.tools -%}
+                {%- if t.slug != page.slug and t.group == tool.group and shown < 4 -%}
+                {%- assign shown = shown | plus: 1 -%}
+                <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}">
+                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
+                    <span class="tool-card-name">{{ t.name }}</span>
+                    <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
+                </a>
+                {%- endif -%}
+                {%- endfor %}
+            </div>
+            <p class="t-center"><a class="btn btn-ghost" href="/digital-tools"><i class="fa-solid fa-grip" aria-hidden="true"></i> See all tools</a></p>
+        </div>
+    </section>
+
+</main>
+
+{% include site-footer.html %}
+
+<script src="/assets/js/site.js?v={{ v }}" defer></script>
+<script src="/assets/js/tools/common.js?v={{ v }}" defer></script>
+{% for s in page.scripts %}<script src="{{ s }}?v={{ v }}" defer></script>
+{% endfor %}
+</body>
+</html>

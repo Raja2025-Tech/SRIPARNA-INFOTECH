@@ -1,0 +1,45 @@
+---
+layout: tool
+slug: emi-calculator
+title: EMI Calculator & No-Cost EMI True Cost Checker | Sriparna Infotech
+description: Free EMI calculator for laptops, phones and loans, with total interest and fees. Also checks what a "no-cost EMI" really costs after processing fee, GST on interest and lost discount.
+eyebrow: EMI Checker · Only at Sriparna
+h1: EMI Calculator & No-Cost EMI Truth
+subtitle: See the monthly EMI and the full cost of a loan — and find out whether a "no-cost EMI" offer on a laptop or phone is really free.
+bn: '"নো-কস্ট EMI" আসলেই ফ্রি কিনা — প্রসেসিং ফি, সুদের উপর GST সব ধরে দেখুন।'
+cta_title: Buying a laptop or desktop?
+cta_text: Tell us your budget and use, and we will suggest the right configuration before you commit to EMI. Call or WhatsApp our Barasat team.
+wa_text: Hi Sriparna Infotech, I want advice on buying a laptop/desktop.
+scripts:
+  - /assets/js/tools/emi.js
+faqs:
+  - q: How is EMI calculated?
+    a: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the monthly interest rate (yearly rate ÷ 12 ÷ 100) and n is the number of months.
+  - q: Is no-cost EMI really free?
+    a: Usually not fully. The seller gives a discount equal to the interest, but the bank still charges 18% GST on the interest part, often a processing fee with GST, and you may lose a cash discount offered to full-payment buyers. The checker adds these up.
+  - q: What interest rate do credit card EMIs charge?
+    a: It varies by bank and card, often somewhere between 13% and 24% a year. Check the rate shown on the EMI option at checkout or in your bank's app and enter it here.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <div class="t-tabs" role="tablist" aria-label="EMI mode">
+            <button type="button" class="t-tab" role="tab" id="tab-emi" aria-controls="pan-emi" aria-selected="true">EMI calculator</button>
+            <button type="button" class="t-tab" role="tab" id="tab-nce" aria-controls="pan-nce" aria-selected="false" tabindex="-1">No-cost EMI check</button>
+        </div>
+        <form id="emiForm" autocomplete="off" onsubmit="return false">
+            <div class="t-grid">
+                <div class="t-field span-all"><label for="P" id="pLbl">Loan amount (₹)</label><input class="f-input" type="number" id="P" name="P" value="60000" min="0" inputmode="numeric"></div>
+                <div class="t-field"><label for="rate">Interest rate (% per year)</label><input class="f-input" type="number" id="rate" name="rate" value="15" min="0" max="60" step="0.01" inputmode="decimal"></div>
+                <div class="t-field"><label for="n">Tenure (months)</label><select class="f-select" id="n" name="n"><option>3</option><option selected>6</option><option>9</option><option>12</option><option>18</option><option>24</option><option>36</option><option>48</option><option>60</option></select></div>
+                <div class="t-field"><label for="fee">Processing fee (₹)</label><input class="f-input" type="number" id="fee" name="fee" value="199" min="0" inputmode="numeric"><small>As shown by the bank or store</small></div>
+                <div class="t-field" id="pan-emi" role="tabpanel" aria-labelledby="tab-emi"><label for="down">Down payment (₹)</label><input class="f-input" type="number" id="down" name="down" value="0" min="0" inputmode="numeric"></div>
+                <div class="t-field" id="pan-nce" role="tabpanel" aria-labelledby="tab-nce" hidden><label for="cash">Discount if you pay in full (₹)</label><input class="f-input" type="number" id="cash" name="cash" value="0" min="0" inputmode="numeric"><small>Card or cash offer you give up by taking EMI</small></div>
+            </div>
+        </form>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2 id="emiHead">Your EMI</h2>
+        <div id="emiOut"></div>
+    </div>
+</div>

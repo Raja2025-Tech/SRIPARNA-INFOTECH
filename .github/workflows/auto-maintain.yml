@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths:
       - "**/*.html"
+      - "assets/js/tools/**"
+      - "_data/tools.yml"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,34 @@
+---
+layout: tool
+slug: problem-solver
+title: Device Problem Solver – Fix Laptop, Printer, Wi-Fi & CCTV Problems | Sriparna Infotech
+description: Free step-by-step fixes for a slow or dead laptop, printer jams and blank prints, Wi-Fi with no internet, CCTV with no video and mobile charging problems. Book a visit if it still fails.
+eyebrow: Problem Solver · Only at Sriparna
+h1: What's Wrong With Your Device?
+subtitle: Pick the device and the problem. We walk you through the safe, free checks a technician would try first. Most problems end here. If yours doesn't, you can book a visit with the problem already explained.
+bn: ধাপে ধাপে নিজেই চেষ্টা করুন। না হলে এক ক্লিকে আমাদের জানান — আগে কী কী করেছেন সেটাও চলে যাবে।
+cta_title: Still not working?
+cta_text: Bring it to our shop in Nabapally, Barasat, or ask for a visit. Tell us what you already tried and we start from there.
+wa_text: Hi Sriparna Infotech, I tried your problem solver and still need help with my device.
+scripts:
+  - /assets/js/tools/problem-solver-data.js
+  - /assets/js/tools/problem-solver.js
+faqs:
+  - q: Is it safe to try these fixes myself?
+    a: Yes. Every step is a safe check that needs no tools and does not involve opening the device. Steps that need a technician, such as replacing parts, are never suggested as do-it-yourself.
+  - q: My laptop is very slow. What fixes it most often?
+    a: For laptops more than three or four years old, the most common cause is an old hard disk. Replacing it with an SSD usually makes the laptop many times faster. Too many startup programs and a full disk are the next most common causes.
+  - q: Why does my Wi-Fi show connected but no internet?
+    a: Usually the problem is with the internet line or the provider, not the Wi-Fi. Restarting the router and the fibre box (ONT) fixes most cases. If the red LOS light is on, the fibre line needs the provider.
+  - q: What happens when I click book a visit?
+    a: WhatsApp opens with a message that already lists your device, the problem and every step you tried. You only add your name and area and press send.
+---
+
+<div class="t-panel" id="ps">
+    <div id="psTrail" class="t-trail" aria-label="Your answers"></div>
+    <div id="psStage" aria-live="polite"></div>
+    <div class="t-actions t-noprint">
+        <button type="button" class="t-btn" id="psBack" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+        <button type="button" class="t-btn" id="psRestart" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Start again</button>
+    </div>
+</div>

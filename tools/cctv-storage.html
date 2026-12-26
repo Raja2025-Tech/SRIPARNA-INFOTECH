@@ -1,0 +1,74 @@
+---
+layout: tool
+slug: cctv-storage
+title: CCTV Storage Calculator – Hard Disk Size for DVR/NVR | Sriparna Infotech
+description: Free CCTV hard disk calculator. Find how many TB your DVR or NVR needs for your cameras and recording days, or how many days your current disk will hold.
+eyebrow: CCTV Storage Calculator
+h1: CCTV Hard Disk Calculator
+subtitle: Work out the hard disk size for your cameras and the days you want to keep — or check how many days your current disk will really hold.
+bn: কত TB হার্ড ডিস্ক লাগবে, বা আপনার ডিস্কে কত দিনের রেকর্ডিং থাকবে।
+cta_title: Recording stops after a few days?
+cta_text: We upgrade DVR/NVR hard disks and fix recording settings so your system keeps the days you need. Call or WhatsApp our Barasat team.
+wa_text: Hi Sriparna Infotech, I used your CCTV storage calculator and need help with my DVR/NVR hard disk.
+scripts:
+  - /assets/js/tools/cctv-model.js
+  - /assets/js/tools/cctv-storage.js
+faqs:
+  - q: How many days of recording does a 1 TB hard disk hold?
+    a: With four 2 MP cameras recording all day, a 1 TB disk holds roughly 10 days in H.265 and about 16 days in H.265+. With eight cameras it is about half that. Motion-only recording can stretch it two to three times.
+  - q: Why does my DVR hold fewer days than the shop told me?
+    a: Higher resolution, H.264 instead of H.265, a high frame rate, night-time noise and busy scenes all raise the bitrate. Checking the recording settings often recovers several days without a new disk.
+  - q: What is H.265+ or smart codec?
+    a: It is a newer compression mode on most recent DVRs and NVRs that cuts storage by roughly a third compared with plain H.265 for still scenes. Turn it on in the recorder's recording settings if your cameras support it.
+  - q: Does a 2 TB disk really give 2 TB?
+    a: No. Disks are sold in decimal terabytes, while recorders count in binary units, so a 2 TB disk shows about 1.8 TB. The calculator already accounts for this.
+---
+
+<form id="stForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <div class="t-tabs" role="tablist" aria-label="Calculator mode">
+            <button type="button" class="t-tab" role="tab" id="tab-need" aria-controls="pan-need" aria-selected="true">Disk size I need</button>
+            <button type="button" class="t-tab" role="tab" id="tab-days" aria-controls="pan-days" aria-selected="false" tabindex="-1">Days my disk holds</button>
+        </div>
+        <div class="t-grid">
+            <div class="t-field">
+                <label for="cams">Number of cameras</label>
+                <input class="f-input" type="number" id="cams" name="cams" min="1" max="128" value="4" inputmode="numeric">
+            </div>
+            <div class="t-field">
+                <label for="mp">Resolution</label>
+                <select class="f-select" id="mp" name="mp">
+                    <option value="1">1 MP (720p)</option><option value="2" selected>2 MP (1080p)</option><option value="3">3 MP</option><option value="4">4 MP</option><option value="5">5 MP</option><option value="6">6 MP</option><option value="8">8 MP (4K)</option><option value="12">12 MP</option>
+                </select>
+            </div>
+            <div class="t-field">
+                <label for="codec">Compression</label>
+                <select class="f-select" id="codec" name="codec">
+                    <option value="h265">H.265</option><option value="h265plus">H.265+ (smart)</option><option value="h264">H.264</option><option value="h264plus">H.264+ (smart)</option>
+                </select>
+                <small>Shown in the recorder's Record / Encode settings</small>
+            </div>
+            <div class="t-field">
+                <label for="duty">Recording</label>
+                <select class="f-select" id="duty" name="duty">
+                    <option value="1">All day (24 hours)</option><option value="0.5">Motion only, busy</option><option value="0.3">Motion only, quiet</option><option value="0.5001">12 hours a day</option>
+                </select>
+            </div>
+            <div class="t-field" id="pan-need" role="tabpanel" aria-labelledby="tab-need">
+                <label for="days">Days to keep</label>
+                <input class="f-input" type="number" id="days" name="days" min="1" max="365" value="30" inputmode="numeric">
+            </div>
+            <div class="t-field" id="pan-days" role="tabpanel" aria-labelledby="tab-days" hidden>
+                <label for="disk">My disk size</label>
+                <select class="f-select" id="disk" name="disk">
+                    <option value="0.5">500 GB</option><option value="1" selected>1 TB</option><option value="2">2 TB</option><option value="3">3 TB</option><option value="4">4 TB</option><option value="6">6 TB</option><option value="8">8 TB</option><option value="10">10 TB</option><option value="12">12 TB</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Result</h2>
+        <div id="stOut" class="t-result"></div>
+        <p class="t-note">Based on typical main-stream bitrates at 15–20 fps. Your recorder's actual bitrate is shown in its Encode settings; enter the same resolution and compression for the best estimate.</p>
+    </div>
+</form>

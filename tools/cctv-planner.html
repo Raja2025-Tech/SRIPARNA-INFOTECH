@@ -1,0 +1,122 @@
+---
+layout: tool
+slug: cctv-planner
+title: CCTV System Planner – Cameras, DVR/NVR, Hard Disk & Cable List | Sriparna Infotech
+description: Free CCTV planner for homes, shops and offices. Get the number and type of cameras, DVR or NVR size, hard disk, cable length and power backup you need, then ask for a quote.
+eyebrow: CCTV Planner · Only at Sriparna
+h1: Plan Your CCTV System in 2 Minutes
+subtitle: Tell us about your home, shop or office. You get a complete kit list — cameras, recorder, hard disk, cable and power backup — so you know exactly what to buy before anyone quotes you.
+bn: কতগুলো ক্যামেরা, কোন DVR, কত TB হার্ড ডিস্ক, কত মিটার তার লাগবে — সব এক জায়গায়।
+cta_title: Want this installed in Barasat?
+cta_text: Send your plan on WhatsApp and our team will visit, check the spots and give you a clear quote. We install and service CCTV across Barasat, Madhyamgram, New Barrackpore and North Kolkata.
+wa_text: Hi Sriparna Infotech, I used your CCTV planner and want a quote for CCTV installation.
+scripts:
+  - /assets/js/tools/cctv-model.js
+  - /assets/js/tools/cctv-planner.js
+faqs:
+  - q: How many CCTV cameras do I need for my home?
+    a: Most homes need 3 to 6 cameras — one at the main gate, one covering the road or front, one for the back or parking, and one or two inside on the staircase or main hall. The planner suggests a starting number for your type of place that you can change.
+  - q: Should I choose a DVR (HD analog) or an NVR (IP) system?
+    a: An HD analog system with a DVR costs less and suits most homes and small shops. An IP system with an NVR gives sharper pictures, longer cable runs over one network cable and easier upgrades, so it suits offices, larger shops and buildings.
+  - q: How much hard disk do I need for CCTV?
+    a: It depends on the number of cameras, their resolution and how many days you want to keep. As a rough guide, four 2 MP cameras recording all day for 30 days need about 2.5 TB with plain H.265 (a 3 TB disk), or about a third less with H.265+. The planner works it out for your exact setup.
+  - q: Will my CCTV keep recording during a power cut?
+    a: Only if the recorder, cameras and router are on a UPS or inverter. The planner estimates the power load and the backup you need for the hours you choose.
+  - q: Are the camera and hard disk figures exact?
+    a: They are careful estimates based on typical H.265 recording. Actual needs depend on the camera brand, settings, lighting and motion in the scene, so our technician confirms them during the site visit.
+---
+
+<form id="cctvForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <h2>1. About your place</h2>
+        <p class="t-sub">Pick the type of place first — we fill in a sensible starting plan that you can change. <span lang="bn">আপনার জায়গার ধরন বাছুন।</span></p>
+
+        <div class="t-field span-all">
+            <span class="t-label" id="lbl-place">Type of place</span>
+            <div class="t-seg" role="radiogroup" aria-labelledby="lbl-place">
+                <input type="radio" name="place" id="p-home" value="home" checked><label for="p-home"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</label>
+                <input type="radio" name="place" id="p-shop" value="shop"><label for="p-shop"><i class="fa-solid fa-store" aria-hidden="true"></i> Shop</label>
+                <input type="radio" name="place" id="p-office" value="office"><label for="p-office"><i class="fa-solid fa-building" aria-hidden="true"></i> Office</label>
+                <input type="radio" name="place" id="p-godown" value="godown"><label for="p-godown"><i class="fa-solid fa-warehouse" aria-hidden="true"></i> Godown / Factory</label>
+                <input type="radio" name="place" id="p-school" value="school"><label for="p-school"><i class="fa-solid fa-school" aria-hidden="true"></i> School / Coaching</label>
+                <input type="radio" name="place" id="p-apartment" value="apartment"><label for="p-apartment"><i class="fa-solid fa-city" aria-hidden="true"></i> Apartment building</label>
+            </div>
+        </div>
+
+        <h3>2. Where should cameras watch?</h3>
+        <div class="t-grid">
+            <div class="t-field">
+                <label for="outdoor">Outdoor cameras</label>
+                <input class="f-input" type="number" id="outdoor" name="outdoor" min="0" max="64" value="2" inputmode="numeric">
+                <small>Gate, road side, parking, backyard, roof</small>
+            </div>
+            <div class="t-field">
+                <label for="indoor">Indoor cameras</label>
+                <input class="f-input" type="number" id="indoor" name="indoor" min="0" max="64" value="2" inputmode="numeric">
+                <small>Staircase, hall, counter, rooms, aisles</small>
+            </div>
+            <div class="t-field">
+                <label for="floors">Floors to cover</label>
+                <select class="f-select" id="floors" name="floors">
+                    <option value="1">Ground only</option><option value="2" selected>2 floors</option><option value="3">3 floors</option><option value="4">4 floors</option><option value="5">5 or more</option>
+                </select>
+            </div>
+            <div class="t-field">
+                <label for="cableAvg">Average cable run per camera</label>
+                <div class="t-inline"><input class="f-input" type="number" id="cableAvg" name="cableAvg" min="5" max="150" value="20" inputmode="numeric"><span class="t-unit">metres</span></div>
+                <small>Distance from the recorder to a camera, by the wall</small>
+            </div>
+        </div>
+
+        <h3>3. Picture and recording</h3>
+        <div class="t-grid">
+            <div class="t-field span-all">
+                <span class="t-label" id="lbl-sys">System type</span>
+                <div class="t-seg" role="radiogroup" aria-labelledby="lbl-sys">
+                    <input type="radio" name="sys" id="s-hd" value="hd" checked><label for="s-hd">HD analog (DVR) · lower cost</label>
+                    <input type="radio" name="sys" id="s-ip" value="ip"><label for="s-ip">IP network (NVR) · sharper</label>
+                </div>
+            </div>
+            <div class="t-field">
+                <label for="res">Camera resolution</label>
+                <select class="f-select" id="res" name="res">
+                    <option value="2">2 MP (Full HD)</option><option value="4">4 MP</option><option value="5">5 MP</option><option value="8">8 MP (4K)</option>
+                </select>
+            </div>
+            <div class="t-field">
+                <label for="days">Keep recordings for</label>
+                <select class="f-select" id="days" name="days">
+                    <option value="7">7 days</option><option value="15">15 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option>
+                </select>
+            </div>
+            <div class="t-field">
+                <label for="rec">Recording mode</label>
+                <select class="f-select" id="rec" name="rec">
+                    <option value="1">All day (24 hours)</option><option value="0.5">Motion only (busy place)</option><option value="0.3">Motion only (quiet home)</option>
+                </select>
+            </div>
+            <div class="t-field">
+                <label for="backup">Power-cut backup wanted</label>
+                <select class="f-select" id="backup" name="backup">
+                    <option value="0">No backup</option><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="4">4 hours</option><option value="8">8 hours</option>
+                </select>
+            </div>
+            <label class="t-check span-all"><input type="checkbox" name="colour" id="colour"> Colour picture at night (full-colour cameras)</label>
+            <label class="t-check span-all"><input type="checkbox" name="audio" id="audio"> Record sound too (useful at cash counters)</label>
+            <label class="t-check span-all"><input type="checkbox" name="mobile" id="mobile" checked> Watch live on my mobile from anywhere</label>
+            <label class="t-check span-all"><input type="checkbox" name="monitor" id="monitor"> I need a monitor/TV screen at the site</label>
+        </div>
+    </div>
+
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Your CCTV kit list</h2>
+        <p class="t-sub">Updates as you change anything. <span lang="bn">যেকোনো কিছু বদলালেই তালিকা বদলাবে।</span></p>
+        <div id="cctvOut"></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn wa" id="cctvWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send plan for a quote</button>
+            <button type="button" class="t-btn" id="cctvCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy list</button>
+            <button type="button" class="t-btn" id="cctvPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / PDF</button>
+        </div>
+        <p class="t-note">Estimates for planning only. Camera choice, cable route and disk size are confirmed by our technician on site. Prices are not shown because they depend on the brand you choose.</p>
+    </div>
+</form>

@@ -1,0 +1,51 @@
+---
+layout: tool
+slug: printer-cost
+title: Printer Cost per Page Calculator – Ink Tank vs Cartridge vs Laser | Sriparna Infotech
+description: Compare ink tank, cartridge and laser printers by the real cost per page and the total cost over 1 to 5 years, including refills. Find the cheapest printer for your monthly printing.
+eyebrow: Printer Cost · Only at Sriparna
+h1: Which Printer Is Really Cheaper?
+subtitle: A cheap printer can cost the most once you buy ink. Enter how much you print and the prices you are quoted to compare cost per page and total cost over the years.
+bn: কোন প্রিন্টার আসলে সস্তা — প্রতি পাতার খরচ আর কয়েক বছরের মোট খরচ দেখুন।
+cta_title: Want to cut printing costs?
+cta_text: We refill laser toner, service ink tank printers and help you choose the right printer for your shop or office. Call or WhatsApp us in Barasat.
+wa_text: Hi Sriparna Infotech, I want advice on printer / toner refilling.
+scripts:
+  - /assets/js/tools/printer-cost.js
+faqs:
+  - q: Is an ink tank printer cheaper than a cartridge printer?
+    a: For most homes and offices that print more than a few pages a week, yes. Ink tank bottles print thousands of pages, so the cost per page is a fraction of a cartridge printer's, even though the printer costs more to buy.
+  - q: When is a laser printer the best choice?
+    a: For mostly black-and-white text in larger volumes, such as offices, shops and coaching centres. Laser toner does not dry out, prints fast, and refilling the toner keeps the cost per page low.
+  - q: Where do the default numbers come from?
+    a: They are example figures only. Printer, ink and toner prices change and differ by model, so replace them with the prices you are quoted and the page yield printed on the ink or toner box.
+---
+
+<form id="pcForm" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <h2>How much do you print?</h2>
+        <div class="t-grid three">
+            <div class="t-field"><label for="pages">Pages per month</label><input class="f-input" type="number" id="pages" name="pages" value="300" min="1" inputmode="numeric"></div>
+            <div class="t-field"><label for="color">Colour pages</label><div class="t-inline"><input class="f-input" type="number" id="color" name="color" value="10" min="0" max="100" inputmode="numeric"><span class="t-unit">%</span></div></div>
+            <div class="t-field"><label for="years">Compare over</label><select class="f-select" id="years" name="years"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></div>
+        </div>
+    </div>
+    <div class="t-panel">
+        <h2>Printer and ink prices</h2>
+        <p class="t-warn">The figures below are examples only. Replace them with the prices you are quoted and the page yield printed on the box.</p>
+        <div class="t-table-wrap"><table class="t-table">
+            <thead><tr><th></th><th>Ink tank</th><th>Cartridge inkjet</th><th>Laser (B&amp;W)</th></tr></thead>
+            <tbody>
+                <tr><td>Printer price (₹)</td><td><input class="f-input" type="number" name="tP" value="12000" aria-label="Ink tank printer price"></td><td><input class="f-input" type="number" name="cP" value="4000" aria-label="Cartridge printer price"></td><td><input class="f-input" type="number" name="lP" value="13000" aria-label="Laser printer price"></td></tr>
+                <tr><td>Black refill / cartridge (₹)</td><td><input class="f-input" type="number" name="tB" value="500" aria-label="Ink tank black bottle price"></td><td><input class="f-input" type="number" name="cB" value="900" aria-label="Black cartridge price"></td><td><input class="f-input" type="number" name="lB" value="600" aria-label="Toner refill price"></td></tr>
+                <tr><td>Black pages per refill</td><td><input class="f-input" type="number" name="tBy" value="4500" aria-label="Ink tank black yield"></td><td><input class="f-input" type="number" name="cBy" value="190" aria-label="Black cartridge yield"></td><td><input class="f-input" type="number" name="lBy" value="1500" aria-label="Toner yield"></td></tr>
+                <tr><td>Colour refill set / cartridge (₹)</td><td><input class="f-input" type="number" name="tC" value="1500" aria-label="Ink tank colour set price"></td><td><input class="f-input" type="number" name="cC" value="1100" aria-label="Colour cartridge price"></td><td class="t-note">Black only</td></tr>
+                <tr><td>Colour pages per refill</td><td><input class="f-input" type="number" name="tCy" value="7500" aria-label="Ink tank colour yield"></td><td><input class="f-input" type="number" name="cCy" value="150" aria-label="Colour cartridge yield"></td><td></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+    <div class="t-panel" aria-live="polite">
+        <h2>Result</h2>
+        <div id="pcOut"></div>
+    </div>
+</form>

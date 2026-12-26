@@ -70,6 +70,22 @@ Every public page shares **one** design system. There is no per-page styling lef
 
 **`.reveal` sets `opacity:0` until JavaScript adds `.in`** — but only under `html.js` (set inline in `head-assets.html`), so if `site.js` fails the content is still visible. Never put it on an LCP element — no page hero uses it, deliberately.
 
+### Digital Tools (`/digital-tools`, `tools/`)
+
+Free browser tools that bring local search traffic and end in a call/WhatsApp CTA. Everything runs client-side; no file is ever uploaded and there is no backend.
+
+| Piece | Role |
+|---|---|
+| `_data/tools.yml` | The catalogue: slug, group (`solver` = unique problem solvers, `everyday` = common utilities), name, Bengali name, icon, accent, card text. Drives the hub cards, each page's "More Digital Tools" row and the hub's `ItemList` JSON-LD. Every entry must have `tools/<slug>.html` (the link checker enforces it). |
+| `digital-tools.html` | The hub (CollectionPage + ItemList + FAQPage). Linked from the nav ("Tools") and the footer. Named `digital-tools`, not `tools`, because a `tools.html` next to the `tools/` folder would clash on GitHub Pages. |
+| `_layouts/tool.html` | Layout for every tool page: head, `WebApplication` + `BreadcrumbList` + `FAQPage` JSON-LD, hero, CTA, FAQ (visible text and JSON-LD come from the same `faqs` front matter, so they always match), related tools, scripts. A tool page is front matter + the tool's markup only — see the comment at the top of the layout for the fields. |
+| `_includes/tool-cta.html` | Call/WhatsApp banner under each tool (params `title`, `text`, `wa`). |
+| `assets/css/tools.css` | Tool components (`.t-panel`, `.t-grid`, `.t-seg`, `.t-result`, `.t-stat`, `.t-tabs`, `.t-drop`, `.tools-grid`…), built from `theme.css` tokens. Loaded only by tool pages so other pages don't pay for it. |
+| `assets/js/tools/common.js` | `window.SIT` helpers (WhatsApp links, download, copy, tabs, file drop, saving inputs to localStorage). Each tool has its own script, listed in its front matter `scripts`. Shared engines: `cctv-model.js` (bitrate/disk model for CCTV planner + storage calculator), `image-engine.js` (cropper, size-targeted JPEG, signature clean-up). |
+| `assets/vendor/` | Self-hosted libraries, loaded only by the tool that needs them: `qrcode.min.js` (MIT), `pdf-lib.min.js` (MIT) and `pdfjs/` (Apache-2.0, loaded on demand for PDF compression). |
+
+Rules: write icon classes in tool JS as full literal strings (`'fa-solid fa-check'`, never `'fa-solid fa-' + name`) so `build-icons.js` finds them; it also scans `_layouts/`, `tools/`, `assets/js/tools/` and the `icon:` fields of `_data/tools.yml`. Don't put prices for Sriparna's own services in tools — the owner hasn't published any; the printer-cost tool's figures are labelled examples the visitor replaces. The exam-photo "bank exams" preset comes from IBPS-style bank recruitment notices (photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 240×240 px 20–50 KB, declaration 800×400 px 50–100 KB); only add presets that can be checked against an official notice, and keep "paste the rule from your notice" as the main path. The internet check uses Cloudflare's public speed-test endpoints (`speed.cloudflare.com/__down`, `/__up`, `/meta`) and `api.ipify.org` from the visitor's browser.
+
 ### Lead form
 
 The homepage contact form (`#leadForm` in `index.html`) submits via `fetch` (JSON POST `{name, phone, service, message}`) to a Cloudflare Worker at `https://sriparna-infotech-lead-form.thetechachiever.workers.dev`, not a Jekyll/GitHub-hosted endpoint. The worker itself is not part of this repo.

@@ -1,0 +1,39 @@
+---
+layout: tool
+slug: power-backup
+title: UPS & Inverter Backup Calculator for Wi-Fi, CCTV and PC | Sriparna Infotech
+description: Free power backup calculator. Pick your router, CCTV, computer and other devices and the hours of power cut to get the UPS or inverter size (VA) and battery (Ah) you need.
+eyebrow: Power Backup · Only at Sriparna
+h1: Power Backup Calculator
+subtitle: Keep your Wi-Fi, CCTV and computer running through power cuts. Choose your devices and how many hours you need, and get the right backup — from a small router UPS to an inverter.
+bn: লোডশেডিংয়ে Wi-Fi, CCTV, কম্পিউটার চালু রাখতে কোন UPS/ইনভার্টার আর কত Ah ব্যাটারি লাগবে।
+cta_title: Need backup installed?
+cta_text: We install router UPS, CCTV power backup and computer UPS systems in Barasat and nearby. Call or WhatsApp us.
+wa_text: Hi Sriparna Infotech, I need a power backup (UPS) for my Wi-Fi / CCTV / computer.
+scripts:
+  - /assets/js/tools/power-backup.js
+faqs:
+  - q: How do I keep Wi-Fi working during a power cut?
+    a: A small DC mini UPS made for routers powers the router and the fibre box (ONT) directly at 12 V and runs them for a few hours, depending on its battery size. It is far cheaper than a big UPS for this job. Check that it has the right output plugs for your devices.
+  - q: Can a normal computer UPS run my CCTV for hours?
+    a: A normal 600 VA computer UPS has a small battery meant for 10 to 20 minutes. For hours of CCTV recording, use an inverter or a long-backup UPS with a larger external battery.
+  - q: How is battery size calculated?
+    a: Battery Ah ≈ load in watts × hours ÷ (battery volts × inverter efficiency × usable depth). The calculator uses 85% efficiency and 80% usable depth, then picks the next common battery size.
+---
+
+<form id="pbForm" class="t-split" autocomplete="off" onsubmit="return false">
+    <div class="t-panel">
+        <h2>What should stay on?</h2>
+        <div class="t-table-wrap"><table class="t-table" id="pbTable">
+            <thead><tr><th>Device</th><th class="num">Watts each</th><th class="num">How many</th></tr></thead>
+            <tbody></tbody>
+        </table></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="hours">Backup needed</label><select class="f-select" id="hours" name="hours"><option value="0.25">15 minutes (save work)</option><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="8">8 hours</option></select></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Backup you need</h2>
+        <div id="pbOut"></div>
+    </div>
+</form>
