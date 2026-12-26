@@ -33,9 +33,12 @@
     $('#psPrev').addEventListener('click', () => { pageNo--; show(); });
     $('#psNext').addEventListener('click', () => { pageNo++; show(); });
 
+    /* Keep placed pictures light: a phone photo as PNG can be 20 MB. */
+    function shrink(c, max) { const k = Math.min(1, max / Math.max(c.width, c.height)); if (k === 1) return c; const o = document.createElement('canvas'); o.width = Math.round(c.width * k); o.height = Math.round(c.height * k); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); return o; }
     function add(canvas, kind, wFrac) {
-        if (!doc) return;
-        const n = items.filter(i => i.page === pageNo).length, it = { page: pageNo, kind, url: canvas.toDataURL('image/png'), ar: canvas.height / canvas.width, x: 0.5 + (n % 3) * 0.04, y: 0.55 + (n % 5) * 0.08, w: wFrac || 0.28 };
+        if (!doc) return msg('Choose the PDF first.', 't-warn');
+        canvas = shrink(canvas, kind === 'Photo' ? 1400 : 1200);
+        const n = items.filter(i => i.page === pageNo).length, it = { page: pageNo, kind, url: kind === 'Photo' ? canvas.toDataURL('image/jpeg', 0.9) : canvas.toDataURL('image/png'), ar: canvas.height / canvas.width, x: 0.5 + (n % 3) * 0.04, y: 0.55 + (n % 5) * 0.08, w: wFrac || 0.28 };
         it.y = Math.min(it.y, 0.98 - it.w * it.ar * (stage.clientWidth / stage.clientHeight));
         items.push(it); mount(it); pick(it);
     }
@@ -57,6 +60,7 @@
             place(it);
         });
         el.addEventListener('pointerup', () => { mode = null; });
+        el.addEventListener('pointercancel', () => { mode = null; });
         el.addEventListener('keydown', e => {
             const s = e.shiftKey ? 0.02 : 0.005, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
             if (k) { e.preventDefault(); it.x += k[0]; it.y += k[1]; place(it); }
@@ -70,7 +74,7 @@
 
     $('#psAddSig').addEventListener('click', () => { const c = pad.export(); if (!c) return msg('Draw your signature in the box first.', 't-warn'); add(c, 'Signature', 0.25); });
     $('#psSigFile').addEventListener('change', async e => {
-        const f = e.target.files[0]; if (!f) return; const img = await window.SIT.loadImage(f);
+        const f = e.target.files[0]; if (!f) return; let img; try { img = await window.SIT.loadImage(f); } catch (er) { e.target.value = ''; return msg(er.message, 't-warn'); }
         const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0);
         if ($('#psClean').checked && window.SIIMG) { window.SIIMG.cleanSignature(c); makeTransparent(c); }
         add(c, 'Signature', 0.25); e.target.value = '';
@@ -81,11 +85,15 @@
         x.putImageData(d, 0, 0);
     }
     const font = () => $('#psFont').value, col = () => $('#psTxtColor').value;
-    $('#psAddText').addEventListener('click', () => { const t = $('#psText').value.trim(); if (!t) return msg('Type the text first.', 't-warn'); add(textCanvas(t, font(), col(), 96), 'Text', Math.min(0.6, 0.02 * t.split('\n').reduce((m, l) => Math.max(m, l.length), 0) + 0.04)); });
-    $('#psAddDate').addEventListener('click', () => { const d = new Date(), t = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); add(textCanvas(t, font(), col(), 96), 'Date', 0.16); });
+    /* Handwriting fonts ship with the site; load one before drawing with it. */
+    const FILES = { 'SIT Dancing Script': 'dancing-script', 'SIT Great Vibes': 'great-vibes' }, ready = {};
+    async function fontReady() { const m = font().match(/'(SIT [^']+)'/); if (!m || ready[m[1]] || !window.FontFace) return; try { const f = new FontFace(m[1], 'url(/assets/vendor/sigfonts/' + FILES[m[1]] + '.woff2)'); await f.load(); document.fonts.add(f); ready[m[1]] = 1; } catch (e) {} }
+    $('#psFont').addEventListener('change', fontReady);
+    $('#psAddText').addEventListener('click', async () => { await fontReady(); const t = $('#psText').value.trim(); if (!t) return msg('Type the text first.', 't-warn'); add(textCanvas(t, font(), col(), 96), 'Text', Math.min(0.6, 0.02 * t.split('\n').reduce((m, l) => Math.max(m, l.length), 0) + 0.04)); });
+    $('#psAddDate').addEventListener('click', async () => { await fontReady(); const d = new Date(), t = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); add(textCanvas(t, font(), col(), 96), 'Date', 0.16); });
     $('#psAddTick').addEventListener('click', () => add(textCanvas('✔', 'sans-serif', col(), 140), 'Tick', 0.04));
     $('#psAddCross').addEventListener('click', () => add(textCanvas('✘', 'sans-serif', col(), 140), 'Cross', 0.04));
-    $('#psImg').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const img = await window.SIT.loadImage(f); const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); add(c, 'Photo', 0.2); e.target.value = ''; });
+    $('#psImg').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; let img; try { img = await window.SIT.loadImage(f); } catch (er) { e.target.value = ''; return msg(er.message, 't-warn'); } const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); add(c, 'Photo', 0.2); e.target.value = ''; });
     $('#psAllPages').addEventListener('click', () => {
         if (!sel) return msg('Tap an item on the page first.', 't-warn');
         for (let p = 1; p <= doc.numPages; p++) if (p !== sel.page) items.push(Object.assign({}, sel, { page: p, el: null }));
@@ -100,7 +108,7 @@
             const cache = {};
             for (const it of items) {
                 const pg = pages[it.page - 1]; if (!pg) continue;
-                const img = cache[it.url] || (cache[it.url] = await pdf.embedPng(it.url));
+                const img = cache[it.url] || (cache[it.url] = it.url.startsWith('data:image/jpeg') ? await pdf.embedJpg(it.url) : await pdf.embedPng(it.url));
                 const { width: W, height: H } = pg.getSize(), rot = pg.getRotation().angle % 360;
                 const vw = rot % 180 ? H : W, vh = rot % 180 ? W : H; // what the user saw
                 const w = it.w * vw, h = w * it.ar, vx = it.x * vw, vy = it.y * vh;
@@ -117,5 +125,7 @@
         } catch (e) { msg(/encrypt/i.test(e.message) ? 'This PDF is locked against editing. Remove its password first with our PDF Password Remover, then sign it.' : 'Could not save: ' + e.message, 't-warn'); }
         $('#psSave').disabled = false;
     });
-    window.addEventListener('resize', () => { if (doc) show(); });
+    /* Re-draw only when the width really changes (phones fire resize when the keyboard or address bar moves). */
+    let lastW = stage.parentElement.clientWidth, rt = null;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = stage.parentElement.clientWidth; if (doc && Math.abs(w - lastW) > 30) { lastW = w; show(); } }, 250); });
 })();

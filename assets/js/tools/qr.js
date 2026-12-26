@@ -28,7 +28,8 @@
             case 'tel': { const n = g('tel').replace(/[^\d+]/g, ''); if (n.length < 6) return { err: 'Enter the phone number.' }; return { s: 'tel:' + n, title: 'Call us', sub: n, head: 'Scan to call' }; }
             case 'vcard': {
                 if (!g('vcName')) return { err: 'Enter a name.' };
-                const v = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + g('vcName'), g('vcOrg') && 'ORG:' + g('vcOrg'), g('vcTel') && 'TEL;TYPE=CELL:' + g('vcTel'), g('vcMail') && 'EMAIL:' + g('vcMail'), 'END:VCARD'].filter(Boolean).join('\n');
+                const ve = x => x.replace(/([\\;,])/g, '\\$1');
+                const v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + ve(g('vcName')) + ';;;;', 'FN:' + ve(g('vcName')), g('vcOrg') && 'ORG:' + ve(g('vcOrg')), g('vcTel') && 'TEL;TYPE=CELL:' + g('vcTel').replace(/[^\d+]/g, ''), g('vcMail') && 'EMAIL:' + g('vcMail'), 'END:VCARD'].filter(Boolean).join('\n');
                 return { s: v, title: g('vcName'), sub: g('vcOrg') || g('vcTel'), head: 'Scan to save contact' };
             }
             default: { if (!g('txt')) return { err: 'Type some text.' }; return { s: g('txt'), title: '', sub: '', head: 'Scan me' }; }
@@ -72,7 +73,10 @@
         if (p.err) { cur = null; const x = cv.getContext('2d'); x.fillStyle = '#F1F5F9'; x.fillRect(0, 0, cv.width, cv.height); $('#qrInfo').textContent = p.err; return; }
         try {
             const n = draw(cv, 560, p.s);
-            cur = p; $('#qrInfo').textContent = 'Ready · ' + n + '×' + n + ' modules' + (logo ? ' · with logo' : '') + '. Scan it once with your phone to check.'; $('#qrSvg').disabled = !!logo || val(form, 'qstyle') === 'round';
+            const lum = h => { const v = parseInt(String(h).slice(1), 16), c = [v >> 16, (v >> 8) & 255, v & 255].map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+            const lf = lum(val(form, 'qcol')), lb = lum(val(form, 'qbg')), ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+            const warn = lf > lb ? ' Light code on a dark background: many phone cameras cannot read this. Swap the colours.' : ratio < 4 ? ' The two colours are too close; some phones will not scan it. Use a darker code colour.' : '';
+            cur = p; $('#qrInfo').textContent = (warn ? '⚠' + warn : 'Ready · ' + n + '×' + n + ' modules' + (logo ? ' · with logo' : '') + '. Scan it once with your phone to check.'); $('#qrSvg').disabled = !!logo || val(form, 'qstyle') === 'round';
         } catch (e) { cur = null; $('#qrInfo').textContent = 'Too much text for one QR code. Shorten it.'; }
     }
     drop($('#qLogoDrop'), async files => { try { logo = await loadImage(files[0]); $('#qLogoInfo').textContent = files[0].name; $('#qLogoRm').hidden = false; run(); } catch (e) { $('#qLogoInfo').textContent = e.message; } });
@@ -88,9 +92,7 @@
     $('#qrPrint').addEventListener('click', () => {
         if (!cur) return;
         const c = document.createElement('canvas'); draw(c, 900, cur.s);
-        const w = window.open('', '_blank'); if (!w) { $('#qrInfo').textContent = 'Allow pop-ups for this site to print the card.'; return; }
-        w.document.write('<!DOCTYPE html><html><head><title>QR card</title><style>@page{size:A5;margin:12mm}body{font-family:Arial,sans-serif;text-align:center;color:#0b1220}.c{border:3px solid #0b1220;border-radius:18px;padding:22px 18px;max-width:115mm;margin:0 auto}h1{font-size:22pt;margin:4px 0 6px}h2{font-size:13pt;font-weight:600;margin:0 0 14px}img{width:85mm;height:85mm}p{font-size:12pt;margin:10px 0 0;word-break:break-all}</style></head><body><div class="c"><h2>' + esc(cur.head) + '</h2><img src="' + c.toDataURL() + '" alt=""><h1>' + esc(cur.title) + '</h1><p>' + esc(cur.sub) + '</p></div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
-        w.document.close(); event('tool_print', { tool: 'qr' });
+        window.SIT.openHtml('<!DOCTYPE html><html><head><title>QR card</title><style>@page{size:A5;margin:12mm}body{font-family:Arial,sans-serif;text-align:center;color:#0b1220}.c{border:3px solid #0b1220;border-radius:18px;padding:22px 18px;max-width:115mm;margin:0 auto}h1{font-size:22pt;margin:4px 0 6px}h2{font-size:13pt;font-weight:600;margin:0 0 14px}img{width:85mm;height:85mm}p{font-size:12pt;margin:10px 0 0;word-break:break-all}</style></head><body><div class="c"><h2>' + esc(cur.head) + '</h2><img src="' + c.toDataURL() + '" alt=""><h1>' + esc(cur.title) + '</h1><p>' + esc(cur.sub) + '</p></div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>'); event('tool_print', { tool: 'qr' });
     });
     run();
 })();

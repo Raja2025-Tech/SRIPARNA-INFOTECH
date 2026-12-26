@@ -81,22 +81,30 @@
     function Cropper(canvas, onChange) {
         this.c = canvas; this.ctx = canvas.getContext('2d'); this.img = null; this.src = null;
         this.zoom = 1; this.ox = 0; this.oy = 0; this.fit = false; this.onChange = onChange || (() => {});
-        let drag = null;
+        let drag = null; const pts = new Map(); let pinch = null;
         canvas.style.touchAction = 'none'; canvas.style.cursor = 'grab';
-        canvas.addEventListener('pointerdown', e => { if (!this.img) return; drag = { x: e.clientX, y: e.clientY, ox: this.ox, oy: this.oy }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+        const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+        canvas.addEventListener('pointerdown', e => {
+            if (!this.img && !this.src) return;
+            pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+            if (pts.size === 2) { drag = null; pinch = { d: dist(), z: this.zoom }; }
+            else if (pts.size === 1) { drag = { x: e.clientX, y: e.clientY, ox: this.ox, oy: this.oy }; canvas.style.cursor = 'grabbing'; }
+        });
         canvas.addEventListener('pointermove', e => {
+            if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (pinch && pts.size >= 2) { this.setZoom(pinch.z * dist() / pinch.d); this.onChange(true); return; }
             if (!drag) return;
             const r = canvas.getBoundingClientRect();
             this.ox = drag.ox + (e.clientX - drag.x) / r.width; this.oy = drag.oy + (e.clientY - drag.y) / r.height;
-            this.draw(); this.onChange();
+            this.clamp(); this.draw(); this.onChange();
         });
-        const end = () => { drag = null; canvas.style.cursor = 'grab'; };
+        const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (pts.size === 1) { const p = [...pts.values()][0]; drag = { x: p.x, y: p.y, ox: this.ox, oy: this.oy }; } else if (!pts.size) { drag = null; canvas.style.cursor = 'grab'; } };
         canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-        canvas.addEventListener('wheel', e => { if (!this.img) return; e.preventDefault(); this.setZoom(this.zoom * (e.deltaY < 0 ? 1.06 : 0.94)); this.onChange(true); }, { passive: false });
+        canvas.addEventListener('wheel', e => { if (!this.src) return; e.preventDefault(); this.setZoom(this.zoom * (e.deltaY < 0 ? 1.06 : 0.94)); this.onChange(true); }, { passive: false });
     }
     Cropper.prototype.load = function (img) {
         const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
-        c.getContext('2d').drawImage(img, 0, 0); this.src = c; this.zoom = 1; this.ox = this.oy = 0; this.fit = false; this.draw();
+        c.getContext('2d').drawImage(img, 0, 0); this.img = img; this.src = c; this.zoom = 1; this.ox = this.oy = 0; this.fit = false; this.draw();
     };
     Cropper.prototype.rotate = function () {
         if (!this.src) return;
@@ -108,9 +116,21 @@
         const W = 300, H = Math.round(300 * h / w);
         const max = 380; let cw = W, ch = H;
         if (ch > max) { ch = max; cw = Math.round(max * w / h); }
-        this.c.width = cw; this.c.height = ch; this.draw();
+        /* Sharp on high-density phone screens: draw at device pixels, show at CSS size. */
+        const dpr = Math.min(3, window.devicePixelRatio || 1);
+        this.c.width = Math.round(cw * dpr); this.c.height = Math.round(ch * dpr); this.c.style.width = cw + 'px'; this.c.style.aspectRatio = cw + ' / ' + ch;
+        if (this.onAspect) this.onAspect(); this.draw();
     };
-    Cropper.prototype.setZoom = function (z) { this.zoom = Math.min(6, Math.max(0.2, z)); this.draw(); };
+    Cropper.prototype.setZoom = function (z) { this.zoom = Math.min(6, Math.max(0.2, z)); this.clamp(); this.draw(); };
+    /* Keep the photo covering the whole frame (no white gaps) unless it is
+       zoomed out below the frame or "fit" is on. */
+    Cropper.prototype.clamp = function () {
+        if (!this.src || this.fit || this.free) return;
+        const W = this.c.width, H = this.c.height, iw = this.src.width, ih = this.src.height, s = Math.max(W / iw, H / ih) * this.zoom;
+        const mx = (iw * s - W) / (2 * W), my = (ih * s - H) / (2 * H);
+        if (mx >= 0) this.ox = Math.max(-mx, Math.min(mx, this.ox));
+        if (my >= 0) this.oy = Math.max(-my, Math.min(my, this.oy));
+    };
     Cropper.prototype.paint = function (ctx, W, H, bg) {
         ctx.fillStyle = bg || '#ffffff'; ctx.fillRect(0, 0, W, H);
         if (!this.src) return;
@@ -122,7 +142,7 @@
     };
     Cropper.prototype.draw = function () {
         const { c, ctx } = this;
-        if (!this.src) { ctx.fillStyle = '#F1F5F9'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#94A3B8'; ctx.font = '14px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Your photo appears here', c.width / 2, c.height / 2); return; }
+        if (!this.src) { ctx.fillStyle = '#F1F5F9'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#94A3B8'; ctx.font = Math.round(c.width / 21) + 'px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Your photo appears here', c.width / 2, c.height / 2); return; }
         this.paint(ctx, c.width, c.height);
     };
     /* Render the crop at an exact output size, with downscaling in steps

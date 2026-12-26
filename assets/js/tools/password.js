@@ -40,7 +40,8 @@
             if (/(19|20)\d{2}/.test(p) && p.length < 12) bits -= 8;
         }
         const secs = Math.pow(2, Math.max(0, bits)) / 1e10 / 2;
-        const t = secs < 1 ? 'less than a second' : secs < 3600 ? Math.round(secs / 60) + ' minutes' : secs < 86400 * 365 ? Math.round(secs / 86400) + ' days' : secs < 86400 * 365 * 1e6 ? Math.round(secs / 31536000).toLocaleString('en-IN') + ' years' : 'millions of years';
+        const pl = (n, u) => n + ' ' + u + (n === 1 ? '' : 's');
+        const t = secs < 1 ? 'less than a second' : secs < 60 ? pl(Math.round(secs), 'second') : secs < 3600 ? pl(Math.round(secs / 60), 'minute') : secs < 86400 ? pl(Math.round(secs / 3600), 'hour') : secs < 86400 * 365 ? pl(Math.round(secs / 86400), 'day') : secs < 86400 * 365 * 1e6 ? Math.round(secs / 31536000).toLocaleString('en-IN') + ' years' : 'millions of years';
         const label = bits < 35 ? 'Weak' : bits < 60 ? 'Fair' : bits < 80 ? 'Strong' : 'Very strong';
         return { bits, pct: Math.min(100, bits / 1.1), label, time: t };
     }

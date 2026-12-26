@@ -6,7 +6,13 @@
     const crop = new Cropper(cv, () => info());
     let base = null, file = null, flipH = false, flipV = false, angle = 0, rot = 0;
     const P = { free: null, sq: [1, 1, 1080, 1080], dp: [1, 1, 500, 500], ig: [4, 5, 1080, 1350], story: [9, 16, 1080, 1920], yt: [16, 9, 1280, 720], fb: [205, 78, 820, 312], wa: [16, 9, 1920, 1080], a4: [210, 297, 2480, 3508], p43: [4, 3, 0, 0], p32: [3, 2, 0, 0] };
-    drop($('#crDrop'), async files => { const f = files.find(x => /^image\//.test(x.type)); if (!f) return; file = f; const img = await loadImage(f); base = document.createElement('canvas'); base.width = img.naturalWidth; base.height = img.naturalHeight; base.getContext('2d').drawImage(img, 0, 0); flipH = flipV = false; angle = rot = 0; $('#crAngle').value = 0; $('#crWork').hidden = false; aspect(); rebuild(); });
+    drop($('#crDrop'), async files => {
+        const f = files.find(x => /^image\//.test(x.type) || /\.hei[cf]$/i.test(x.name)); if (!f) return; let img;
+        try { img = await loadImage(f); } catch (e) { $('#crInfo').textContent = e.message; return; }
+        file = f;
+        /* Phones cannot hold very large pictures in memory: cap at about 16 MP there. */
+        const lim = matchMedia('(pointer:coarse)').matches ? 16e6 : 64e6, k = Math.min(1, Math.sqrt(lim / (img.naturalWidth * img.naturalHeight)));
+        base = document.createElement('canvas'); base.width = Math.round(img.naturalWidth * k); base.height = Math.round(img.naturalHeight * k); const bx = base.getContext('2d'); bx.imageSmoothingQuality = 'high'; bx.drawImage(img, 0, 0, base.width, base.height); flipH = flipV = false; angle = rot = 0; $('#crAngle').value = 0; $('#crWork').hidden = false; aspect(); rebuild(); });
     function rebuild() {
         if (!base) return;
         const r = rot % 2 ? [base.height, base.width] : [base.width, base.height], a = angle * Math.PI / 180;
@@ -40,6 +46,6 @@
     $('#crSave').addEventListener('click', async () => {
         if (!crop.src) return; const [w, h] = outSize(), type = $('#crFmt').value;
         const c = document.createElement('canvas'); c.width = w; c.height = h; crop.paint(c.getContext('2d'), w, h, $('#crBg').value);
-        download(await canvasBlob(c, type, 0.92), baseName(file.name) + '-' + w + 'x' + h + (type === 'image/png' ? '.png' : '.jpg'));
+        download(await canvasBlob(c, type, 0.92), baseName(file.name) + '-' + w + 'x' + h + (type === 'image/png' ? '.png' : type === 'image/webp' ? '.webp' : '.jpg'));
     });
 })();

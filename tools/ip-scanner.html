@@ -35,8 +35,8 @@ last_modified_at: 2026-12-26
         <pre class="is-cmd t-gap" id="isCmd" aria-label="PowerShell scan command"></pre>
         <div class="t-actions"><button type="button" class="t-btn primary" id="isCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy command</button></div>
         <p class="t-note">The command only pings addresses on your own network (x.x.x.1–254), reads your PC's list of nearby devices and tries a few common ports. It changes nothing and sends nothing anywhere; the result goes to your clipboard.</p>
-        <h3>On a phone?</h3>
-        <p class="t-note">Open your router's page (often 192.168.0.1, 192.168.1.1 or 192.168.29.1 for JioFiber) and look for "Connected devices" or "DHCP clients". You can paste that list here too, one device per line as <span class="t-mono">IP, MAC</span>.</p>
+        <h3>On a phone, Mac or Linux?</h3>
+        <p class="t-note">Open your router's page (often 192.168.0.1, 192.168.1.1 or 192.168.29.1 for JioFiber) and copy its "Connected devices" or "DHCP clients" list, just as it is. On a Mac or Linux, open Terminal and run <span class="t-mono">arp -a</span>. Paste either one below: the page finds the IP and MAC addresses on each line by itself.</p>
         <h3>Look up one MAC address</h3>
         <div class="t-field"><label for="isMac">MAC address</label><input class="f-input t-mono" id="isMac" placeholder="e.g. C0:56:E3:12:34:56" spellcheck="false"></div>
         <p class="t-note" id="isMacOut" aria-live="polite"></p>

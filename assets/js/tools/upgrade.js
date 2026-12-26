@@ -54,6 +54,7 @@
         if (os) facts.push(os);
         let cpu = null;
         if (/Iris\(R\) Xe|Iris Xe|Arc|UHD Graphics (7|A7)\d\d/i.test(gpu)) cpu = 'new';
+        else if (/UHD Graphics (60[0-9]|610)\b/i.test(gpu)) cpu = 'low';   // Celeron/Pentium
         else if (/UHD Graphics (6[0-9]{2})/i.test(gpu)) cpu = 'new';
         else if (/HD Graphics (5[0-9]{2}|6[0-9]{2})\b/i.test(gpu)) cpu = 'mid2';
         else if (/HD Graphics (4[6-9]\d\d|5[0-9]{3}|6000|4400|4600|5500|6100)/i.test(gpu)) cpu = 'mid1';

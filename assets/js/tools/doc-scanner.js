@@ -9,7 +9,7 @@
     const view = $('#dsView'), vx = view.getContext('2d');
     const msg = (t, c) => { const m = $('#dsMsg'); m.className = c || 't-note'; m.textContent = t; };
     function capImg(img, max) { const w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h)); const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c; }
-    drop($('#dsDrop'), async files => { const f = files.find(x => /^image\//.test(x.type)); if (!f) return; src = capImg(await loadImage(f), 2600); pts = guess(); $('#dsWork').hidden = false; drawView(); process(); });
+    drop($('#dsDrop'), async files => { const f = files.find(x => /^image\//.test(x.type) || /\.hei[cf]$/i.test(x.name)); if (!f) return; try { src = capImg(await loadImage(f), 2600); } catch (e) { return msg(e.message, 't-warn'); } pts = guess(); $('#dsWork').hidden = false; drawView(); process(); });
     /* Guess the page: the bright region's bounding box, shrunk slightly. */
     function guess() {
         const s = 200, k = s / Math.max(src.width, src.height), w = Math.round(src.width * k), h = Math.round(src.height * k);
@@ -33,6 +33,7 @@
     view.addEventListener('pointerdown', e => { if (!src) return; const p = at(e), tol = src.width / view.getBoundingClientRect().width * 30; drag = pts.findIndex(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < tol); if (drag >= 0) view.setPointerCapture(e.pointerId); });
     view.addEventListener('pointermove', e => { if (drag < 0) return; const p = at(e); pts[drag] = [Math.max(0, Math.min(src.width, p[0])), Math.max(0, Math.min(src.height, p[1]))]; drawView(); });
     view.addEventListener('pointerup', () => { if (drag >= 0) { drag = -1; process(); } });
+    view.addEventListener('pointercancel', () => { if (drag >= 0) { drag = -1; process(); } });
     $('#dsReset').addEventListener('click', () => { pts = [[0, 0], [src.width, 0], [src.width, src.height], [0, src.height]]; drawView(); process(); });
     $('#dsAuto').addEventListener('click', () => { pts = guess(); drawView(); process(); });
     // homography mapping output (u,v) -> source (x,y)

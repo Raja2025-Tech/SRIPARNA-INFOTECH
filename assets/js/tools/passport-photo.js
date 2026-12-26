@@ -5,16 +5,18 @@
     const { auto, wall, onColor, cap } = window.SISEG;
     const cv = $('#ppCanvas'); if (!cv) return;
     const crop = new Cropper(cv, () => schedule());
+    crop.free = true; // the background colour fills any space, so the face can sit anywhere
     const SIZES = {
         in: [35, 45, 'India passport / visa'], us: [51, 51, 'US / OCI visa 2×2 in'], st: [20, 25, 'Stamp size'], pan: [25, 35, 'PAN card / small'],
         sch: [35, 45, 'Schengen / UK'], cn: [33, 48, 'China visa'], ca: [50, 70, 'Canada'], cu: [0, 0, 'Custom']
     };
     let orig = null, cut = null, method = null, timer = null;
+    const STRIP = 0.17; // share of the height used by the name/date strip
     const msg = (t, c) => { const m = $('#ppMsg'); m.className = c || 't-note'; m.textContent = t; };
     const mm = () => { const k = $('#ppSize').value; return k === 'cu' ? [+$('#ppW').value || 35, +$('#ppH').value || 45] : SIZES[k]; };
     const px = v => Math.round(v / 25.4 * +$('#ppDpi').value);
     const bg = () => { const v = $('#ppForm').elements.bg.value; return v === 'custom' ? $('#ppBgC').value : v === 'keep' ? null : v; };
-    function aspect() { const [w, h] = mm(); crop.setAspect(w, h); $('#ppGuide').style.width = (w === h ? 46 : 52) + '%'; schedule(); }
+    function aspect() { const [w, h] = mm(); crop.setAspect(w, $('#ppNameOn').checked ? h * (1 - STRIP) : h); $('#ppGuide').style.width = (w === h ? 46 : 52) + '%'; schedule(); }
     $('#ppSize').addEventListener('input', () => { $('#ppCustom').hidden = $('#ppSize').value !== 'cu'; aspect(); });
     ['ppW', 'ppH'].forEach(id => $('#' + id).addEventListener('input', aspect));
     $('#ppZoom').addEventListener('input', e => { crop.setZoom(+e.target.value / 100); schedule(); });
@@ -25,8 +27,36 @@
         const f = files.find(x => /^image\//.test(x.type)); if (!f) return msg('Please choose a photo.', 't-warn');
         try { const img = await loadImage(f); orig = cap(img, 1800); cut = null; method = null; }
         catch (e) { return msg(e.message, 't-warn'); }
-        $('#ppWork').hidden = false; aspect(); await makeBg(); $('#ppZoom').value = 100; crop.zoom = 1; crop.ox = crop.oy = 0; crop.draw();
+        $('#ppWork').hidden = false; aspect(); await makeBg(); $('#ppZoom').value = 100; crop.zoom = 1; crop.ox = crop.oy = 0;
+        if (!autoFace()) crop.draw(); schedule();
     });
+    /* Place the face like a studio would: top of the head near the top, chin
+       on the guide line (head about 70% of the photo height), centred. Uses
+       the person cut-out to find the head; the visitor can still adjust. */
+    function autoFace() {
+        if (!cut) return false;
+        const w0 = 160, k = w0 / cut.width, h0 = Math.round(cut.height * k), c = document.createElement('canvas'); c.width = w0; c.height = h0;
+        c.getContext('2d').drawImage(cut, 0, 0, w0, h0); const d = c.getContext('2d').getImageData(0, 0, w0, h0).data;
+        const W = [], L = [], R = [];
+        for (let y = 0; y < h0; y++) { let l = -1, r = -1, n = 0; for (let x = 0; x < w0; x++) if (d[(y * w0 + x) * 4 + 3] > 128) { n++; if (l < 0) l = x; r = x; } W.push(n); L.push(l); R.push(r); }
+        const top = W.findIndex(n => n >= w0 * 0.04); if (top < 0) return false;
+        let maxW = 0, minW = 1e9, neck = -1, end = h0 - 1;
+        for (let y = top; y < h0; y++) {
+            const n = W[y];
+            if (neck < 0 && n > maxW) maxW = n;
+            if (maxW && n < maxW * 0.86 && y - top > 6) { if (n < minW) { minW = n; neck = y; } }
+            if ((neck >= 0 && n > minW * 1.35) || (y - top > 8 && n > maxW * 1.6 && neck < 0)) { end = y; break; }
+        }
+        let headW = 0, cx = 0, cnt = 0; for (let y = top; y < Math.min(end, neck >= 0 ? neck : end); y++) { if (W[y] > headW) headW = W[y]; if (L[y] >= 0) { cx += (L[y] + R[y]) / 2; cnt++; } }
+        if (!headW || !cnt) return false; cx /= cnt;
+        let faceH = headW * 1.38; if (neck > 0) faceH = Math.min(faceH * 1.15, Math.max(faceH * 0.8, (neck - top) * 0.9));
+        const iw = crop.src.width, ih = crop.src.height, Wc = crop.c.width, Hc = crop.c.height, sc = cut.width / w0;
+        const topI = top * sc, faceI = faceH * sc, cxI = cx * sc * (iw / cut.width), base = Math.max(Wc / iw, Hc / ih);
+        const S = 0.70 * Hc / faceI; crop.fit = false; crop.zoom = Math.min(6, Math.max(0.2, S / base));
+        const s2 = base * crop.zoom; crop.ox = (iw * s2 / 2 - cxI * s2) / Wc; crop.oy = (0.10 * Hc - Hc / 2 + ih * s2 / 2 - topI * (ih / cut.height) * s2) / Hc;
+        $('#ppZoom').value = Math.round(crop.zoom * 100); crop.draw(); return true;
+    }
+    $('#ppAutoFit') && $('#ppAutoFit').addEventListener('click', () => { if (autoFace()) schedule(); else msg('Could not find the face automatically. Drag and zoom by hand.', 't-warn'); });
     async function makeBg() {
         if (!orig) return;
         const b = bg(), want = $('#ppMethod').value;
@@ -45,15 +75,18 @@
     }
     $('#ppForm').addEventListener('change', e => { if (/^(bg|ppMethod|ppTol|ppBgC)$/.test(e.target.name || e.target.id)) { if (e.target.id === 'ppTol' || e.target.id === 'ppMethod') cut = null; makeBg(); } });
     ['ppBr', 'ppCt'].forEach(id => $('#' + id).addEventListener('change', makeBg));
-    ['ppDpi', 'ppNameOn', 'ppName', 'ppDate', 'ppSheet', 'ppBorder'].forEach(id => $('#' + id).addEventListener('input', schedule));
+    ['ppDpi', 'ppName', 'ppDate', 'ppSheet', 'ppBorder'].forEach(id => $('#' + id).addEventListener('input', schedule));
+    $('#ppNameOn').addEventListener('input', aspect);
     function schedule() { clearTimeout(timer); timer = setTimeout(preview, 200); }
 
     /* Final single photo at exact print pixels, with optional name/date strip. */
     function single() {
-        const [w, h] = mm(), W = px(w), H = px(h);
-        const c = crop.render(W, H);
-        if ($('#ppNameOn').checked) {
-            const strip = Math.round(H * 0.17), x = c.getContext('2d');
+        const [w, h] = mm(), W = px(w), H = px(h), named = $('#ppNameOn').checked;
+        let c;
+        if (named) { c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(crop.render(W, H - Math.round(H * STRIP)), 0, 0); }
+        else c = crop.render(W, H);
+        if (named) {
+            const strip = Math.round(H * STRIP), x = c.getContext('2d');
             x.fillStyle = '#fff'; x.fillRect(0, H - strip, W, strip);
             x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
             const name = $('#ppName').value.trim(), date = $('#ppDate').value ? new Date($('#ppDate').value).toLocaleDateString('en-GB') : '';

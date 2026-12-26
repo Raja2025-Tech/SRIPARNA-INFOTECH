@@ -57,13 +57,13 @@ last_modified_at: 2026-12-26
             <div class="t-field"><label for="ppTol">Plain wall strength</label><input type="range" class="t-range" id="ppTol" min="15" max="80" value="38"></div>
         </div>
         <h2 class="t-gap">2. Position the face</h2>
-        <p class="t-note">Drag the photo so the face sits inside the oval and the chin is near the dashed line. Zoom with the slider.</p>
+        <p class="t-note">The face is placed for you. If needed, drag the photo so the face sits inside the oval and the chin is near the dashed line; zoom with two fingers or the slider.</p>
         <div class="t-canvas-wrap t-guide-wrap"><canvas id="ppCanvas" width="300" height="386" aria-label="Photo crop area, drag to move"></canvas><span class="t-guide" id="ppGuide" aria-hidden="true"></span></div>
         <div class="t-grid t-gap">
             <div class="t-field"><label for="ppZoom">Zoom</label><input type="range" class="t-range" id="ppZoom" min="40" max="400" value="100"></div>
             <div class="t-field"><label for="ppBr">Brightness</label><input type="range" class="t-range" id="ppBr" min="70" max="140" value="100"></div>
             <div class="t-field"><label for="ppCt">Contrast</label><input type="range" class="t-range" id="ppCt" min="70" max="140" value="100"></div>
-            <div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="ppRot"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Rotate</button></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><div class="t-inline"><button type="button" class="t-btn" id="ppAutoFit"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Auto-fit face</button><button type="button" class="t-btn" id="ppRot"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Rotate</button></div></div>
         </div>
     </div>
     <div class="t-panel t-sticky" aria-live="polite">

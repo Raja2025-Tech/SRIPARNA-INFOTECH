@@ -23,7 +23,7 @@
         if (L[cur]) sel.value = cur;
     }
     drop($('#clDrop'), async files => {
-        for (const f of files.filter(x => /^image\//.test(x.type))) { if (photos.length >= 9) { msg('Up to 9 photos.'); break; } photos.push({ img: await loadImage(f), ox: 0.5, oy: 0.5, z: 1 }); }
+        for (const f of files.filter(x => /^image\//.test(x.type) || /\.hei[cf]$/i.test(x.name))) { if (photos.length >= 9) { msg('Up to 9 photos.'); break; } try { photos.push({ img: await loadImage(f), ox: 0.5, oy: 0.5, z: 1 }); } catch (e) { msg(e.message); } }
         fillLayouts(); $('#clList').innerHTML = photos.map((p, i) => '<div class="t-thumb"><img alt="Photo ' + (i + 1) + '" src="' + esc(p.img.src) + '"><button type="button" class="t-btn" data-rm="' + i + '">Remove</button></div>').join('');
         draw();
     });
@@ -56,6 +56,7 @@
     cv.addEventListener('pointerdown', e => { const [px, py] = at(e), c = hit(px, py); if (!c) return; cv.setPointerCapture(e.pointerId); drag = { c, px, py, ox: c.p.ox, oy: c.p.oy }; });
     cv.addEventListener('pointermove', e => { if (!drag) return; const [px, py] = at(e), c = drag.c; c.p.ox = Math.max(0, Math.min(1, drag.ox - (px - drag.px) / c.CW)); c.p.oy = Math.max(0, Math.min(1, drag.oy - (py - drag.py) / c.CH)); draw(); });
     cv.addEventListener('pointerup', () => { drag = null; });
+    cv.addEventListener('pointercancel', () => { drag = null; });
     cv.addEventListener('wheel', e => { const [px, py] = at(e), c = hit(px, py); if (!c) return; e.preventDefault(); c.p.z = Math.max(1, Math.min(4, c.p.z * (e.deltaY < 0 ? 1.08 : 0.93))); draw(); }, { passive: false });
     ['clLayout', 'clSize', 'clBg', 'clGap', 'clRad', 'clCap', 'clCapC'].forEach(id => $('#' + id).addEventListener('input', draw));
     $('#clSave').addEventListener('click', async () => { if (photos.length) download(await canvasBlob(cv, $('#clFmt').value, 0.92), 'collage.' + ($('#clFmt').value === 'image/png' ? 'png' : 'jpg')); });

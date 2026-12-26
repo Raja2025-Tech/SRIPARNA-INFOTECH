@@ -14,4 +14,8 @@ All run in the visitor's browser; nothing is uploaded. Loaded only on the tool p
 | `peerjs.min.js` | PeerJS | 1.5.5 | MIT | Phone to PC Transfer (the public PeerJS server only introduces the two devices; files go device to device over WebRTC) |
 | `oui-lite.json` | MAC maker list built from oui-data (IEEE registry), trimmed to makers seen in homes and shops, with a device-type hint | oui-data 1.1 | BSD-2-Clause | IP Scanner |
 
+| `ocr/` | Tesseract.js (engine, worker, LSTM cores) + language data eng, ben, hin (`4.0.0_best_int`) | tesseract.js 5.1.1, core 5.1.1 | Apache-2.0 (tessdata Apache-2.0) | Image to Text, PDF to Word (scanned pages) |
+| `sigfonts/` | Great Vibes, Allura, Dancing Script, Alex Brush, Mr Dafoe, Sacramento (latin, 400) via @fontsource | — | SIL OFL 1.1 (`OFL.txt`) | Signature Maker, Sign PDF |
+| `cardfonts/` | Noto Serif Bengali 700, Noto Serif Devanagari 700 via @fontsource | — | SIL OFL 1.1 (`OFL.txt`) | Greeting Card titles |
+
 Update by downloading the same package version from npm and replacing the files; keep the file names, since the tool scripts load them by path.

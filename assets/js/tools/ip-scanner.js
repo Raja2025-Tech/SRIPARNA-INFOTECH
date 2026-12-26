@@ -45,8 +45,25 @@
         const head = lines[0].startsWith('SIT-SCAN') ? lines.shift().split(',') : null;
         const myIp = head ? head[1] : '', gw = head ? head[2] : '';
         await loadOui();
-        const devs = lines.map(l => { const [ip, mac = '', host = '', ports = ''] = l.split(','); const m = mac.toUpperCase().replace(/[^0-9A-F]/g, ''); const i = oui.m[m.slice(0, 6)]; const rand = m.length === 12 && (parseInt(m[1], 16) & 2) === 2;
-            return { ip: ip.trim(), mac: m.length === 12 ? m.match(/../g).join(':') : '', host: host.trim(), ports: ports.trim() ? ports.trim().split(/\s+/).map(Number) : [], vendor: i != null ? oui.n[i] : rand ? 'Private (random) MAC' : '', vt: i != null ? oui.t[i] : rand ? 'phone' : '', rand }; }).filter(d => /^\d+\.\d+\.\d+\.\d+$/.test(d.ip));
+        const seen = new Set(), devs = [];
+        lines.forEach(l => {
+            let ip, mac = '', host = '', ports = '';
+            const csv = l.split(',');
+            if (csv.length >= 2 && /^\d+\.\d+\.\d+\.\d+$/.test(csv[0].trim())) [ip, mac = '', host = '', ports = ''] = csv;
+            else { // any other list: router "connected devices", arp -a (Windows/Mac/Linux), DHCP table
+                const im = l.match(/\b(\d{1,3}(?:\.\d{1,3}){3})\b/), mm = l.match(/\b([0-9a-f]{1,2}(?:[:-][0-9a-f]{1,2}){5}|[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}|[0-9a-f]{12})\b/i);
+                if (!im) return; ip = im[1];
+                if (mm) mac = mm[1].includes(':') || mm[1].includes('-') ? mm[1].split(/[:-]/).map(x => x.padStart(2, '0')).join('') : mm[1];
+                host = l.replace(im[0], ' ').replace(mm ? mm[0] : '', ' ').replace(/[()?\[\]]/g, ' ').split(/\s+/).filter(w => w && !/^(dynamic|static|ether|ethernet|on|at|ifscope|permanent|reachable|stale|delay|lladdr|dev|incomplete|wired|wireless|online|offline|connected|yes|no|-+|\d+[smhd]?|\d+:\d+(:\d+)?|(en|eth|wlan|br|lan|wl|ra)\d*|wlp\S*|enp\S*|\d+(\.\d+)?\s*[kmg]?b(ps)?|2\.4g(hz)?|5g(hz)?)$/i.test(w)).join(' ').slice(0, 40);
+                if (/^(interface|internet|address|ip|mac|type|hostname|name)\b/i.test(host) && !mm) return;
+            }
+            ip = ip.trim(); if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip) || ip.split('.').some(x => +x > 255) || /\.(0|255)$/.test(ip) || /^(224|239|255|0|127)\./.test(ip) || seen.has(ip)) return;
+            const m = mac.toUpperCase().replace(/[^0-9A-F]/g, ''); if (/^0{12}$|^F{12}$|^01005E/.test(m)) return; seen.add(ip);
+            const i = m.length === 12 ? oui.m[m.slice(0, 6)] : undefined, rand = m.length === 12 && (parseInt(m[1], 16) & 2) === 2;
+            devs.push({ ip, mac: m.length === 12 ? m.match(/../g).join(':') : '', host: host.trim(), ports: ports.trim() ? ports.trim().split(/\s+/).map(Number).filter(n => n > 0) : [], vendor: i != null ? oui.n[i] : rand ? 'Private (random) MAC' : '', vt: i != null ? oui.t[i] : rand ? 'phone' : '', rand });
+        });
+        devs.sort((a, b) => a.ip.split('.').reduce((s, x) => s * 256 + +x, 0) - b.ip.split('.').reduce((s, x) => s * 256 + +x, 0));
+        if (!devs.length) { out.innerHTML = '<p class="t-warn">No IP addresses found in what you pasted. Paste the result of the command above, or your router\'s list of connected devices.</p>'; last = null; $('#isSave').disabled = $('#isCsv').disabled = true; return; }
         devs.forEach(d => { d.type = guess(d, gw); });
         let prev = []; try { prev = JSON.parse(localStorage.getItem('sit:ipscan') || '[]'); } catch (e) {}
         const known = new Set(prev.map(p => p.mac || p.ip)), isNew = d => prev.length && !known.has(d.mac || d.ip);

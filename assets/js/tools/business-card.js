@@ -6,7 +6,7 @@
     const g = n => (form.elements[n] ? String(form.elements[n].value).trim() : '');
     const TH = { navy: ['#0b1f4d', '#1d4ed8', '#ffffff', '#0b1f4d'], teal: ['#064e4b', '#0d9488', '#ffffff', '#064e4b'], maroon: ['#4c0519', '#be123c', '#ffffff', '#4c0519'], black: ['#111827', '#f59e0b', '#ffffff', '#111827'], white: ['#ffffff', '#0066ff', '#0f172a', '#0f172a'] };
     const FONT = "Arial, 'Noto Sans Bengali', 'Nirmala UI', sans-serif";
-    $('#vcLogo').addEventListener('change', async e => { const f = e.target.files[0]; logo = f ? await loadImage(f) : null; draw(); });
+    $('#vcLogo').addEventListener('change', async e => { const f = e.target.files[0]; try { logo = f ? await loadImage(f) : null; } catch (er) { logo = null; } draw(); });
     function vcard() { return ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + g('name'), g('org') && 'ORG:' + g('org'), g('title') && 'TITLE:' + g('title'), g('phone') && 'TEL;TYPE=CELL:' + g('phone'), g('phone2') && 'TEL;TYPE=WORK:' + g('phone2'), g('email') && 'EMAIL:' + g('email'), g('web') && 'URL:' + g('web'), g('addr') && 'ADR:;;' + g('addr').replace(/[;,]/g, ' ') + ';;;;', 'END:VCARD'].filter(Boolean).join('\n'); }
     function qr(x, X, Y, S, dark) {
         if (!window.qrcode) return; const q = window.qrcode(0, 'M'); q.addData(form.elements.qr.value === 'web' && g('web') ? g('web') : form.elements.qr.value === 'wa' && g('phone') ? 'https://wa.me/' + g('phone').replace(/\D/g, '').replace(/^(\d{10})$/, '91$1') : vcard(), 'Byte'); q.make();
@@ -46,7 +46,7 @@
         if (hasQr && lay === 'center') qr(b, W - 190, H - 190, 150, bg);
     }
     function wrapText(x, t, X, y, maxW, lh) { if (!t) return y; let line = ''; t.split(' ').forEach(w => { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > maxW && line) { x.fillText(line, X, y); y += lh; line = w; } else line = tt; }); x.fillText(line, X, y); return y; }
-    $('#vcPng').addEventListener('click', async () => { download(await canvasBlob(front, 'image/png'), 'visiting-card-front.png'); download(await canvasBlob(back, 'image/png'), 'visiting-card-back.png'); });
+    $('#vcPng').addEventListener('click', async () => { download(await canvasBlob(front, 'image/png'), 'visiting-card-front.png'); const b = await canvasBlob(back, 'image/png'); setTimeout(() => download(b, 'visiting-card-back.png'), 800); /* phones block two downloads at the same instant */ });
     $('#vcPrint').addEventListener('click', () => {
         const side = g('sheet'), img = (side === 'back' ? back : front).toDataURL('image/png'), cell = '<div class="c"><img src="' + img + '" alt=""></div>';
         printDoc('Visiting cards', '.g{display:grid;grid-template-columns:repeat(2,89mm);grid-auto-rows:51mm;gap:3mm;justify-content:center}.c{border:0.2mm dashed #aaa}.c img{width:100%;height:100%;display:block}', '<div class="g">' + cell.repeat(10) + '</div>', { margin: '10mm' });

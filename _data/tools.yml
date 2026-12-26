@@ -204,7 +204,7 @@
   icon: file-word
   accent: sky
   tag: DOCX
-  desc: "Convert a PDF to an editable Word file. Text, headings and paragraphs are kept; you can also keep each page's exact look as a picture."
+  desc: "Convert a PDF to an editable Word file. Text, headings and paragraphs are kept, and scanned pages are typed out in English, Bengali or Hindi."
   keys: pdf to word docx doc convert edit
 - slug: pdf-sign
   cat: pdf
@@ -596,3 +596,13 @@
   tag: CLEAN
   desc: "Remove date stamps, text, wires and unwanted objects from your own photos. Paint over them or tap a colour, and the gap is filled from around it."
   keys: remove date stamp text object eraser inpaint clean photo retouch blemish
+- slug: image-to-text
+  cat: text
+  group: everyday
+  name: Image to Text (OCR)
+  bn: ছবি থেকে লেখা তুলুন
+  icon: file-lines
+  accent: sky
+  tag: OCR
+  desc: "Copy Bengali, Hindi or English text from a photo, screenshot or scanned PDF. Edit it, copy it or save as Word — nothing uploaded."
+  keys: ocr image to text photo to text bengali ocr bangla hindi scan pdf to text copy text from image extract

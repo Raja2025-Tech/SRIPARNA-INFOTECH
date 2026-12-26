@@ -101,7 +101,7 @@
             const { PDFDocument } = await lib(); splFile = files[0];
             const d = await PDFDocument.load(await splFile.arrayBuffer(), { ignoreEncryption: true }); splCount = d.getPageCount();
             $('#splInfo').textContent = splFile.name + ' · ' + splCount + ' pages'; $('#splGo').disabled = false;
-            if (!$('#splPages').value) $('#splPages').value = '1-' + splCount;
+            $('#splPages').value = '1-' + splCount;
         } catch (e) { fail(new Error('This PDF could not be opened.')); }
     });
     function pages(spec, n) {
@@ -185,28 +185,51 @@
     /* ---------- compress (re-render pages as JPEG) ---------- */
     let zipFile = null;
     drop($('#zipDrop'), files => { zipFile = files[0]; $('#zipInfo').textContent = zipFile.name + ' · ' + kb(zipFile.size); $('#zipGo').disabled = false; });
+    $('#zipLevel').addEventListener('change', () => { $('#zipTargetWrap').hidden = $('#zipLevel').value !== 'target'; });
+    $('#zipTargetWrap').hidden = $('#zipLevel').value !== 'target';
+    async function compressAt(src, PDFDocument, scale, q, gray, label) {
+        const doc = await PDFDocument.create();
+        for (let i = 1; i <= src.numPages; i++) {
+            msg(label + 'page ' + i + ' of ' + src.numPages + '…');
+            const page = await src.getPage(i), vp1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale });
+            const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+            const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+            await page.render({ canvasContext: x, viewport: vp }).promise;
+            if (gray) { const g = document.createElement('canvas'); g.width = c.width; g.height = c.height; const gx = g.getContext('2d'); gx.filter = 'grayscale(1)'; gx.drawImage(c, 0, 0); x.drawImage(g, 0, 0); g.width = 0; }
+            const jpg = await doc.embedJpg(await (await toBlob(c, q)).arrayBuffer()); c.width = 0;
+            doc.addPage([vp1.width, vp1.height]).drawImage(jpg, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+        }
+        return doc.save();
+    }
     $('#zipGo').addEventListener('click', async () => {
+        const btn = $('#zipGo'); btn.disabled = true;
         try {
-            const [scale, q] = $('#zipLevel').value.split('|').map(Number), gray = $('#zipColor').value === 'gray';
+            const lv = $('#zipLevel').value, gray = $('#zipColor').value === 'gray';
             msg('Loading PDF engine…');
             const pj = await js(); const { PDFDocument } = await lib();
             const src = await pj.getDocument({ data: new Uint8Array(await zipFile.arrayBuffer()) }).promise;
-            const doc = await PDFDocument.create();
-            for (let i = 1; i <= src.numPages; i++) {
-                msg('Compressing page ' + i + ' of ' + src.numPages + '…');
-                const page = await src.getPage(i), vp1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale });
-                const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
-                const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-                await page.render({ canvasContext: x, viewport: vp }).promise;
-                if (gray) { const g = document.createElement('canvas'); g.width = c.width; g.height = c.height; const gx = g.getContext('2d'); gx.filter = 'grayscale(1)'; gx.drawImage(c, 0, 0); x.drawImage(g, 0, 0); }
-                const jpg = await doc.embedJpg(await (await toBlob(c, q)).arrayBuffer());
-                doc.addPage([vp1.width, vp1.height]).drawImage(jpg, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+            let bytes, extra = '';
+            if (lv === 'target') {
+                const max = Math.max(20, num($('#zipTarget').value, 500)) * 1024;
+                const steps = [[1.6, 0.72], [1.4, 0.6], [1.25, 0.52], [1.1, 0.45], [1, 0.4], [0.9, 0.34], [0.8, 0.3], [0.7, 0.26], [0.6, 0.22], [0.5, 0.2]];
+                if (zipFile.size <= max) { bytes = new Uint8Array(await zipFile.arrayBuffer()); extra = '<p class="t-ok">This PDF is already under ' + kb(max) + '. Nothing needed to change.</p>'; }
+                else {
+                    for (let k = 0; k < steps.length; k++) {
+                        bytes = await compressAt(src, PDFDocument, steps[k][0], steps[k][1], gray, 'Try ' + (k + 1) + ': ');
+                        if (bytes.length <= max) break;
+                        if (k === 0 && bytes.length > max * 3) k = Math.min(steps.length - 2, k + 3); // far off: jump ahead
+                    }
+                    extra = bytes.length <= max ? '<p class="t-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> ' + kb(zipFile.size) + ' → ' + kb(bytes.length) + ', under your ' + kb(max) + ' limit. Zoom in to check the text is still clear.</p>' :
+                        '<p class="t-warn">The smallest we could make is ' + kb(bytes.length) + ', still above ' + kb(max) + '. Try black &amp; white, or remove pages you don\'t need (Extract pages tab).</p>';
+                }
+            } else {
+                const [scale, q] = lv.split('|').map(Number);
+                bytes = await compressAt(src, PDFDocument, scale, q, gray, 'Compressing ');
+                extra = bytes.length < zipFile.size ? '<p class="t-ok">' + kb(zipFile.size) + ' → ' + kb(bytes.length) + ' (' + Math.round((1 - bytes.length / zipFile.size) * 100) + '% smaller).</p>' :
+                    '<p class="t-warn">This PDF is already compact — the result is not smaller. Try a smaller level or black &amp; white.</p>';
             }
-            const bytes = await doc.save(); msg('');
-            const smaller = bytes.length < zipFile.size;
-            result(bytes, zipFile.name.replace(/\.pdf$/i, '') + '-compressed.pdf',
-                smaller ? '<p class="t-ok">' + kb(zipFile.size) + ' → ' + kb(bytes.length) + ' (' + Math.round((1 - bytes.length / zipFile.size) * 100) + '% smaller).</p>' :
-                    '<p class="t-warn">This PDF is already compact — the result is not smaller. Try a smaller level or black &amp; white.</p>');
-        } catch (e) { fail(new Error('This PDF could not be compressed. It may be damaged or password protected.')); }
+            msg(''); result(bytes, zipFile.name.replace(/\.pdf$/i, '') + '-compressed.pdf', extra);
+        } catch (e) { fail(new Error(/password/i.test(e && e.message || '') ? 'This PDF is password protected. Remove the password first with our PDF Password Remover.' : 'This PDF could not be compressed. It may be damaged or password protected.')); }
+        btn.disabled = false;
     });
 })();
