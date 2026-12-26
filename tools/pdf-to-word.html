@@ -1,0 +1,56 @@
+---
+layout: tool
+slug: pdf-to-word
+title: PDF to Word (DOCX) Converter – Editable, Free, Private | Sriparna Infotech
+description: 'Convert PDF to an editable Word DOCX file with headings and paragraphs, or keep each page''s exact look as a picture. Handles locked PDFs with the password. Runs in your browser.'
+eyebrow: PDF to Word
+h1: Convert PDF to Word (DOCX)
+subtitle: Get the text of a PDF into Word so you can edit a letter, a form or a quotation, without retyping it.
+bn: PDF থেকে এডিট করা যায় এমন Word ফাইল — টাইপ না করেই।
+cta_title: Need a document typed or edited?
+cta_text: We type, edit and print letters, forms and documents in English and Bengali at our Barasat shop.
+wa_text: Hi Sriparna Infotech, I need a document typed or converted.
+scripts:
+  - /assets/js/tools/pdf-open.js
+  - /assets/js/tools/docx.js
+  - /assets/js/tools/pdf-to-word.js
+faqs:
+  - q: Will the Word file look exactly like the PDF?
+    a: In Editable text mode you get the words, headings and paragraphs, ready to edit, but tables and columns become plain text. Choose Exact look to put each page into Word as a picture, or Both to get the picture followed by the editable text.
+  - q: My PDF is a scanned copy. Why is the text missing?
+    a: A scanned PDF is a photo of paper with no text inside. The tool detects such pages and adds them as pictures. Turning a photo into typed text needs OCR, which we do at the shop.
+  - q: Does it work with Bengali and Hindi PDFs?
+    a: It works when the PDF stores real Unicode text, which most new PDFs do. Older PDFs made with Bengali fonts like Bijoy can come out as strange letters, because the file does not store the real characters. Use Exact look for those.
+  - q: Is my PDF uploaded?
+    a: No. The conversion runs in your browser and the Word file is made on your device.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <label class="t-drop" id="pwDrop">
+            <i class="fa-solid fa-file-word" aria-hidden="true"></i>
+            <strong>Choose a PDF</strong>
+            <span>or drop it here</span>
+            <input type="file" accept="application/pdf,.pdf">
+        </label>
+        <div id="pwPass" class="t-gap" hidden></div>
+        <p class="t-note" id="pwInfo"></p>
+        <div class="t-grid">
+            <div class="t-field"><label for="pwMode">Convert as</label><select class="f-select" id="pwMode"><option value="text">Editable text</option><option value="both">Both: page picture + editable text</option><option value="image">Exact look (page pictures)</option></select></div>
+            <div class="t-field"><label for="pwPages">Pages</label><input class="f-input" id="pwPages" value="all" placeholder="all or 1-3, 5"></div>
+            <label class="t-check span-all"><input type="checkbox" id="pwLines"> Keep the PDF's line breaks (for addresses, lists and forms)</label>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="pwGo" disabled><i class="fa-solid fa-file-word" aria-hidden="true"></i> Convert to Word</button></div>
+        <p class="t-note" id="pwMsg" aria-live="polite"></p>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Result</h2>
+        <div id="pwOut"><p class="t-note">Your Word file will appear here.</p></div>
+        <h3>Good to know</h3>
+        <ul class="t-list">
+            <li>Bigger text becomes headings you can jump to in Word's navigation pane.</li>
+            <li>Scanned pages are kept as pictures, so nothing is lost.</li>
+            <li>Opens in MS Word, WPS Office, LibreOffice and Google Docs.</li>
+        </ul>
+    </div>
+</div>

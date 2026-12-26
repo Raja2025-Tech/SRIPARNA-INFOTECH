@@ -133,7 +133,7 @@
             <div class="tools-grid compact">
                 {%- assign shown = 0 -%}
                 {%- for t in site.data.tools -%}
-                {%- if t.slug != page.slug and t.group == tool.group and shown < 4 -%}
+                {%- if t.slug != page.slug and t.cat == tool.cat and shown < 4 -%}
                 {%- assign shown = shown | plus: 1 -%}
                 <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}">
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>

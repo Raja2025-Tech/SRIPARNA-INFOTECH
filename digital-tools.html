@@ -1,6 +1,6 @@
 ---
-title: Free Digital Tools – CCTV Planner, Photo Resizer, PDF & More | Sriparna Infotech
-description: Free online tools from Sriparna Infotech, Barasat. Plan a CCTV system, fix device problems step by step, resize exam photos and signatures, PDF, GST, EMI, QR and more.
+title: 56 Free Digital Tools – PDF, Photo, CCTV, GST, Wishes & More | Sriparna Infotech
+description: 56 free online tools from Sriparna Infotech, Barasat — PDF unlock and convert, passport photo with background change, CCTV planner, GST bill, greeting cards in Bengali and Hindi, device tests and more.
 last_modified_at: 2026-12-26
 ---
 
@@ -83,52 +83,36 @@ last_modified_at: 2026-12-26
         <div class="container">
             <p class="eyebrow">Free Digital Tools</p>
             <h1>Digital Tools That Solve Real Problems</h1>
-            <p class="subtitle">Plan a CCTV system, fix a slow laptop or a jammed printer step by step, get your exam photo and signature accepted first time, and handle PDFs, GST, EMI and QR codes — all free.</p>
+            <p class="subtitle">56 free tools for PDFs, photos, forms, shop accounts, CCTV and computers, device tests and festival wishes — built in Barasat, working right on your phone.</p>
             <p class="t-bn" lang="bn">সব টুল ফ্রি, ফোনেই চলে। আপনার ছবি বা ফাইল কোথাও আপলোড হয় না।</p>
             <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> No sign-up · No upload · No watermark</p>
-            <div class="t-hubsearch"><label for="hubQ" class="sr-only">Search tools</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="f-input" id="hubQ" type="search" placeholder="Search tools — e.g. photo KB, CCTV, PDF, GST bill, EMI" autocomplete="off"></div>
+            <div class="t-hubsearch"><label for="hubQ" class="sr-only">Search tools</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="f-input" id="hubQ" type="search" placeholder="Search 56 tools — e.g. passport photo, unlock PDF, CCTV, wishes" autocomplete="off"></div>
             <p class="t-note" id="hubNone" hidden>No tool matches. Try another word, or call us — we may still be able to help.</p>
         </div>
     </section>
 
-    <section class="section tool-section" aria-labelledby="solver-heading">
+    <section class="section tool-section hub-top">
         <div class="container">
-            <div class="tools-group-head">
-                <div>
-                    <div class="eyebrow">Problem Solvers</div>
-                    <h2 id="solver-heading" class="section-title">Tools You Won't Find Elsewhere</h2>
-                    <p class="section-lede">Built from the questions our customers in Barasat ask us every day. Each one ends with a clear answer, not just a number.</p>
-                </div>
-                <span class="t-unique"><i class="fa-solid fa-star" aria-hidden="true"></i> Made by Sriparna Infotech</span>
-            </div>
-            <div class="tools-grid">
-                {%- for t in site.data.tools -%}{%- if t.group == "solver" %}
-                <a class="glass tool-card {{ t.accent }} reveal" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase }} {{ t.keys | downcase | escape }} {{ t.bn | escape }}">
-                    <span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>
-                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
-                    <span class="tool-card-name">{{ t.name }}</span>
-                    <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
-                    <span class="c-desc">{{ t.desc }}</span>
-                    <span class="t-open">Open tool <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                {%- endif -%}{%- endfor %}
-            </div>
+            <nav class="t-catnav" aria-label="Tool categories">
+                {%- for c in site.data.tool_cats -%}
+                {%- assign n = site.data.tools | where: "cat", c.key | size %}
+                <a href="#{{ c.key }}" class="t-catchip"><i class="fa-solid fa-{{ c.icon }}" aria-hidden="true"></i> {{ c.name }} <span>{{ n }}</span></a>
+                {%- endfor %}
+            </nav>
+            <p class="t-center t-note"><span class="t-unique"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span> marks tools built from our customers' real problems that you won't find on other tool sites.</p>
         </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="everyday-heading">
+    {%- for c in site.data.tool_cats %}
+    <section class="section hub-cat{% cycle '', ' section-alt' %}" id="{{ c.key }}" aria-labelledby="h-{{ c.key }}">
         <div class="container">
             <div class="tools-group-head">
-                <div>
-                    <div class="eyebrow">Everyday Tools</div>
-                    <h2 id="everyday-heading" class="section-title">Daily Office &amp; Home Utilities</h2>
-                    <p class="section-lede">The tools you need most often, made fast and simple, without ads or watermarks.</p>
-                </div>
+                <h2 id="h-{{ c.key }}" class="section-title hub-h"><i class="fa-solid fa-{{ c.icon }}" aria-hidden="true"></i> {{ c.name }}</h2>
             </div>
             <div class="tools-grid">
-                {%- for t in site.data.tools -%}{%- if t.group == "everyday" %}
-                <a class="glass tool-card {{ t.accent }} reveal" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase }} {{ t.keys | downcase | escape }} {{ t.bn | escape }}">
-                    <span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>
+                {%- for t in site.data.tools -%}{%- if t.cat == c.key %}
+                <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase | escape }} {{ t.keys | downcase | escape }} {{ t.bn | escape }} {{ c.name | downcase | escape }}">
+                    {% if t.group == "solver" %}<span class="t-unique t-onlyhere"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span>{% else %}<span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>{% endif %}
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
                     <span class="tool-card-name">{{ t.name }}</span>
                     <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
@@ -139,6 +123,7 @@ last_modified_at: 2026-12-26
             </div>
         </div>
     </section>
+    {%- endfor %}
 
     {% include tool-cta.html title="A tool can only go so far" text="When a tool says your device needs a technician, our team in Barasat can help. Computers, laptops, CCTV, printers and mobiles — open every day, 8 AM to 10 PM." %}
 

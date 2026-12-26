@@ -175,6 +175,25 @@
         };
         return 'Rupees ' + conv(r) + (p ? ' and ' + two(p) + ' Paise' : '') + ' Only';
     }
+    /* PDF libraries, loaded on first use. */
+    let _pj = null;
+    async function pdfjs() { if (!_pj) { _pj = await import('/assets/vendor/pdfjs/pdf.min.mjs'); _pj.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.mjs'; } return _pj; }
+    async function pdflib() { await loadScript('/assets/vendor/pdf-lib.min.js'); return window.PDFLib; }
+    /* qpdf (WebAssembly) for real PDF encryption and decryption. */
+    let _qp = null;
+    async function qpdf() {
+        if (!_qp) { await loadScript('/assets/vendor/qpdf/qpdf.js'); _qp = window.Module; }
+        const errs = [], outs = [];
+        const m = await _qp({ locateFile: () => '/assets/vendor/qpdf/qpdf.wasm', noInitialRun: true, print: t => outs.push(t), printErr: t => errs.push(t) });
+        m.errs = errs; m.outs = outs;
+        /* This build writes errors straight to the console, so catch them during a run. */
+        m.run = args => {
+            const ce = console.error, cw = console.warn; console.error = console.warn = (...a) => errs.push(a.join(' '));
+            try { return m.callMain(args); } finally { console.error = ce; console.warn = cw; }
+        };
+        return m;
+    }
+    const baseName = n => String(n || 'file').replace(/\.[^.]+$/, '').replace(/[^\w\u0980-\u09FF\u0900-\u097F-]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
     const val = (form, name) => {
         const el = form.elements[name];
         if (!el) return undefined;
@@ -183,7 +202,7 @@
         return el.value;
     };
 
-    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words };
+    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, qpdf, baseName };
     tabs(document);
     wireButtons(document);
 })();

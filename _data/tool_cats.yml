@@ -1,0 +1,26 @@
+# Hub sections for the Digital Tools, in display order. Each tool in
+# _data/tools.yml names one of these keys as its `cat`.
+- key: pdf
+  name: PDF Tools
+  icon: file-pdf
+- key: photo
+  name: Photo & Image
+  icon: image
+- key: forms
+  name: Forms, CV & Letters
+  icon: id-card
+- key: money
+  name: Business & Money
+  icon: indian-rupee-sign
+- key: tech
+  name: CCTV, Computer & Power
+  icon: video
+- key: test
+  name: Device, Network & Security
+  icon: stethoscope
+- key: text
+  name: Wishes, Text & Voice
+  icon: gift
+- key: daily
+  name: Everyday Utilities
+  icon: calculator

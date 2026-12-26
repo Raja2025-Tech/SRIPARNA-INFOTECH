@@ -1,0 +1,71 @@
+---
+layout: tool
+slug: greeting-card
+title: Wishes & Greeting Card Maker in Bengali, Hindi, English – Puja, Diwali, Eid, Birthday | Sriparna Infotech
+description: 'Ready wishes for birthday, anniversary, Durga Puja, Bijoya, Diwali, Poila Baisakh, Eid, Christmas, Holi, Rakhi, Bhai Phonta and more in Bengali, Hindi and English. Make a card with photo and your shop name and send on WhatsApp.'
+eyebrow: Wishes & Greeting Cards
+h1: Wishes and Greeting Card Maker
+subtitle: Pick an occasion and a language, choose a ready wish or write your own, add a photo, and send a beautiful card on WhatsApp in a minute.
+bn: জন্মদিন, পুজো, দীপাবলি, ঈদ, নববর্ষ — বাংলা, হিন্দি, ইংরেজিতে শুভেচ্ছা কার্ড।
+cta_title: Want printed cards or festival banners for your shop?
+cta_text: We design and print greeting cards, invitations and flex banners in Barasat.
+wa_text: Hi Sriparna Infotech, I want greeting cards or a banner printed.
+scripts:
+  - /assets/js/tools/greeting-data.js
+  - /assets/js/tools/greeting-card.js
+faqs:
+  - q: Which occasions and languages are included?
+    a: 18 occasions, including birthday, anniversary, wedding, Durga Puja and Bijoya, Diwali and Kali Puja, Poila Baisakh, New Year, Eid, Christmas, Holi, Raksha Bandhan, Bhai Phonta, Saraswati Puja, Independence Day, shop opening, congratulations, get well soon and thank you, each in Bengali, Hindi and English.
+  - q: Can shop owners send festival greetings to customers?
+    a: Yes. Tick Add my shop details to put your shop name, logo, phone and address in a strip at the bottom of every card, then send it to customers on WhatsApp or post it as your status.
+  - q: How do I send the card on WhatsApp?
+    a: Tap Send on WhatsApp. On most phones the share menu opens with the card attached; pick WhatsApp. If your browser cannot share pictures, the card is saved and WhatsApp opens with the wish text ready, so you just attach the saved card.
+  - q: The Bengali letters look wrong on my computer. What should I do?
+    a: Your computer may be missing a Bengali font. Windows has Nirmala UI built in; on older systems install the free Noto Sans Bengali font. Phones show Bengali and Hindi correctly.
+---
+
+<form id="gcForm" class="t-split" onsubmit="return false" autocomplete="off">
+    <input type="hidden" name="seed" value="7">
+    <div class="t-panel">
+        <div class="t-grid">
+            <div class="t-field"><label for="gcOcc">Occasion</label><select class="f-select" id="gcOcc" name="occ"></select></div>
+            <div class="t-field"><span class="t-label" id="lbl-lang">Language</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-lang">
+                <input type="radio" name="lang" id="lg-bn" value="bn" checked><label for="lg-bn">বাংলা</label>
+                <input type="radio" name="lang" id="lg-hi" value="hi"><label for="lg-hi">हिन्दी</label>
+                <input type="radio" name="lang" id="lg-en" value="en"><label for="lg-en">English</label>
+            </div></div>
+        </div>
+        <h3>Pick a wish</h3>
+        <div class="gc-wishes" id="gcWishes"></div>
+        <div class="t-grid t-gap">
+            <div class="t-field span-all"><label for="gcTitle">Heading</label><input class="f-input" id="gcTitle" name="title" maxlength="60"></div>
+            <div class="t-field span-all"><label for="gcMsg">Message (edit freely)</label><textarea class="f-input" id="gcMsg" name="msg" rows="4" maxlength="400"></textarea></div>
+            <div class="t-field"><label for="gcTo">To (name)</label><input class="f-input" id="gcTo" name="to" maxlength="40" placeholder="e.g. Riya"></div>
+            <div class="t-field"><label for="gcFrom">From</label><input class="f-input" id="gcFrom" name="from" maxlength="50" placeholder="Your name or family"></div>
+            <div class="t-field"><label for="gcTheme">Design</label><select class="f-select" id="gcTheme" name="theme"><option value="confetti">Confetti</option><option value="hearts">Hearts</option><option value="petals">Petals</option><option value="mandala">Alpana / Mandala</option><option value="lights">Diya lights</option><option value="sparkle">Night sparkle</option><option value="crescent">Moon and stars</option><option value="snow">Winter snow</option><option value="colors">Holi colours</option><option value="tricolor">Tricolour</option></select></div>
+            <div class="t-field"><label for="gcSize">Card size</label><select class="f-select" id="gcSize" name="size"><option value="portrait">Portrait (WhatsApp, Facebook)</option><option value="square">Square (Instagram)</option><option value="story">Status / Story</option><option value="wide">Wide (print, email)</option></select></div>
+            <div class="t-field"><label for="gcPhoto">Photo (optional)</label><input class="f-input" type="file" id="gcPhoto" accept="image/*" data-no-persist></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><button type="button" class="t-btn" id="gcPhotoX"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Remove photo</button></div>
+            <label class="t-check span-all"><input type="checkbox" name="biz" id="gcBiz"> Add my shop details (for sending to customers)</label>
+        </div>
+        <div class="t-grid" id="gcBizW" hidden>
+            <div class="t-field"><label for="gcShop">Shop / business name</label><input class="f-input" id="gcShop" name="shop" maxlength="50"></div>
+            <div class="t-field"><label for="gcPhone">Phone</label><input class="f-input" id="gcPhone" name="phone" maxlength="30" inputmode="tel"></div>
+            <div class="t-field"><label for="gcAddr">Area / address</label><input class="f-input" id="gcAddr" name="addr" maxlength="60"></div>
+            <div class="t-field"><label for="gcLogo">Logo (optional)</label><input class="f-input" type="file" id="gcLogo" accept="image/*" data-no-persist></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky">
+        <h2>Your card</h2>
+        <div class="gc-preview"><canvas id="gcCanvas" width="1080" height="1350" role="img" aria-label="Greeting card preview"></canvas></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="gcShare"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp</button>
+            <button type="button" class="t-btn" id="gcSave"><i class="fa-solid fa-download" aria-hidden="true"></i> PNG</button>
+            <button type="button" class="t-btn" id="gcSaveJpg"><i class="fa-solid fa-download" aria-hidden="true"></i> JPG</button>
+            <button type="button" class="t-btn" id="gcNext"><i class="fa-solid fa-forward" aria-hidden="true"></i> Another wish</button>
+            <button type="button" class="t-btn" id="gcShuffle"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> New design</button>
+            <button type="button" class="t-btn" id="gcCopy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy text</button>
+        </div>
+        <p class="t-note" id="gcMsg" aria-live="polite"></p>
+    </div>
+</form>

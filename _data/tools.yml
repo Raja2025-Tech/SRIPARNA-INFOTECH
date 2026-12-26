@@ -3,7 +3,9 @@
 # group: solver = problem-solving tools you won't find elsewhere,
 #        everyday = common daily utilities.
 # accent picks the card colour class (sky / vio / em / amb).
+# cat is the hub section (keys in _data/tool_cats.yml).
 - slug: cctv-planner
+  cat: tech
   group: solver
   name: CCTV System Planner
   bn: সিসিটিভি প্ল্যানার
@@ -13,6 +15,7 @@
   desc: "Plan by quick count or area by area. Get cameras with the right lens, DVR/NVR, hard disk, cable, power and backup — then print it or send it for a quote."
   keys: quote camera lens dvr nvr installation security
 - slug: problem-solver
+  cat: test
   group: solver
   name: Device Problem Solver
   bn: সমস্যা সমাধান গাইড
@@ -22,6 +25,7 @@
   desc: "28 common problems across laptops, printers, Wi-Fi, CCTV and phones. Search in your own words, try the safe free fixes step by step, and book a visit with everything already explained."
   keys: repair troubleshoot fix slow not working hang error
 - slug: exam-photo-signature
+  cat: forms
   group: solver
   name: Exam Photo & Signature Maker
   bn: ফর্মের ছবি ও সই
@@ -31,6 +35,7 @@
   desc: "Paste the photo rule from your notice and it reads pixels, KB and format. Auto-crops and cleans signatures, brightens photos, adds name and date, and prints passport photo sheets."
   keys: resize kb exam form ssc upsc ibps bank wbjee passport photo sheet signature resize
 - slug: upgrade-or-replace
+  cat: tech
   group: solver
   name: Upgrade or Replace Advisor
   bn: সারাবো না নতুন কিনবো?
@@ -40,6 +45,7 @@
   desc: "Detects your computer's details in one tap, then tells you whether an SSD or RAM upgrade will make it feel new again — or whether buying new makes more sense."
   keys: ssd ram laptop old slow buy new windows 11
 - slug: printer-cost
+  cat: tech
   group: solver
   name: Printer Cost per Page
   bn: প্রিন্টের খরচ হিসাব
@@ -49,6 +55,7 @@
   desc: "Compare ink tank, cartridge and laser printers by real cost per page, with a cost-over-time chart and payback period."
   keys: ink tank cartridge laser toner refill epson hp canon brother
 - slug: power-backup
+  cat: tech
   group: solver
   name: Power Backup Calculator
   bn: পাওয়ার ব্যাকআপ হিসাব
@@ -58,6 +65,7 @@
   desc: "Size a UPS, inverter or router mini-UPS for your devices and power-cut hours, or find how long your current battery will last."
   keys: ups inverter battery ah va power cut load shedding router
 - slug: net-check
+  cat: test
   group: solver
   name: Internet Speed & IP Check
   bn: ইন্টারনেট চেক
@@ -67,6 +75,7 @@
   desc: "Test speed and see your IP, then learn what it is enough for — CCTV on mobile, classes, calls. Save tests room by room to find Wi-Fi dead spots."
   keys: speed test internet wifi ip ping broadband jio airtel
 - slug: emi-calculator
+  cat: money
   group: solver
   name: EMI & No-Cost EMI Checker
   bn: ইএমআই হিসাব
@@ -76,6 +85,7 @@
   desc: "Monthly EMI with full schedule and CSV, part-payment savings, the real cost of a \"no-cost EMI\", and what a flat interest rate really means."
   keys: loan emi no cost emi flat rate interest laptop phone
 - slug: image-compressor
+  cat: photo
   group: everyday
   name: Image Resize, Compress & Convert
   bn: ছবি ছোট করুন
@@ -85,6 +95,7 @@
   desc: "Shrink many photos to an exact KB size, resize, convert JPG/PNG/WebP, add a watermark and download all as one ZIP. Removes hidden location data."
   keys: compress resize kb jpg png webp watermark zip batch
 - slug: pdf-tools
+  cat: pdf
   group: everyday
   name: PDF Tools
   bn: পিডিএফ টুলস
@@ -94,6 +105,7 @@
   desc: "Photos to PDF under a size limit, merge, organize and rotate pages, add page numbers or a watermark, extract pages and shrink scans."
   keys: pdf merge split compress rotate page number watermark jpg to pdf
 - slug: gst-calculator
+  cat: money
   group: everyday
   name: GST Calculator
   bn: জিএসটি হিসাব
@@ -103,6 +115,7 @@
   desc: "Add or remove GST at the new rates — and make a proper GST bill, estimate or quotation with HSN, tax split and amount in words."
   keys: gst bill invoice quotation estimate hsn cgst sgst igst
 - slug: qr-generator
+  cat: money
   group: everyday
   name: QR Code Generator
   bn: কিউআর কোড
@@ -112,6 +125,7 @@
   desc: "QR codes for UPI, Wi-Fi, WhatsApp, links and contacts — with your logo, colours and caption. Download PNG or SVG, or print a counter card."
   keys: qr upi payment wifi whatsapp vcard logo
 - slug: password-generator
+  cat: test
   group: everyday
   name: Password Generator
   bn: পাসওয়ার্ড তৈরি
@@ -121,6 +135,7 @@
   desc: "Strong passwords and passphrases, ten at once if you like. Check strength and whether a password has appeared in a data leak."
   keys: password strong generator leak pwned wifi password
 - slug: unit-converter
+  cat: daily
   group: everyday
   name: Tech Unit Converter
   bn: ইউনিট কনভার্টার
@@ -130,6 +145,7 @@
   desc: "GB/TB, Mbps to MB/s, download time, watts to VA, cm to pixels, screen size, power bank mAh and appliance electricity cost."
   keys: convert gb tb mbps watt va screen size mah electricity bill
 - slug: cctv-storage
+  cat: tech
   group: everyday
   name: CCTV Storage Calculator
   bn: সিসিটিভি স্টোরেজ
@@ -139,6 +155,7 @@
   desc: "Mix different cameras, frame rates and bitrates to find the hard disk you need, or how many days your disk will hold."
   keys: hdd hard disk dvr nvr recording days tb
 - slug: age-calculator
+  cat: forms
   group: everyday
   name: Age Calculator
   bn: বয়স হিসাব
@@ -147,3 +164,405 @@
   tag: AGE
   desc: "Exact age on an exam cut-off date with age-limit and relaxation check, days between dates and working days."
   keys: age date difference days cut off exam eligibility working days
+
+# ---- added in the second batch ----
+- slug: pdf-unlock
+  cat: pdf
+  group: everyday
+  name: PDF Password Remover
+  bn: পিডিএফ আনলক
+  icon: lock-open
+  accent: sky
+  tag: PDF
+  desc: "Remove the password from a PDF you can open — bank statements, e-Aadhaar, salary slips — so it opens without asking every time. You need the password once."
+  keys: unlock pdf password remove decrypt bank statement aadhaar
+- slug: pdf-protect
+  cat: pdf
+  group: everyday
+  name: Protect PDF with Password
+  bn: পিডিএফে পাসওয়ার্ড
+  icon: lock
+  accent: vio
+  tag: PDF
+  desc: "Lock a PDF with a password using strong AES-256 encryption, and choose whether printing and copying are allowed."
+  keys: encrypt pdf password lock secure
+- slug: pdf-to-image
+  cat: pdf
+  group: everyday
+  name: PDF to JPG / PNG
+  bn: পিডিএফ থেকে ছবি
+  icon: file-image
+  accent: em
+  tag: PDF
+  desc: "Turn every page of a PDF into a sharp JPG or PNG at the quality you choose, and download them one by one or as a ZIP."
+  keys: pdf to jpg png image convert pages
+- slug: pdf-to-word
+  cat: pdf
+  group: everyday
+  name: PDF to Word (DOCX)
+  bn: পিডিএফ থেকে ওয়ার্ড
+  icon: file-word
+  accent: sky
+  tag: DOCX
+  desc: "Convert a PDF to an editable Word file. Text, headings and paragraphs are kept; you can also keep each page's exact look as a picture."
+  keys: pdf to word docx doc convert edit
+- slug: pdf-sign
+  cat: pdf
+  group: everyday
+  name: Sign & Fill PDF
+  bn: পিডিএফে সই
+  icon: file-signature
+  accent: amb
+  tag: SIGN
+  desc: "Place your signature, text, date or a tick anywhere on a PDF, page by page, and save a new PDF — no printing and scanning."
+  keys: sign pdf fill form signature add text
+- slug: passport-photo
+  cat: photo
+  group: solver
+  name: Passport Photo Maker
+  bn: পাসপোর্ট সাইজ ছবি
+  icon: user
+  accent: sky
+  tag: PHOTO
+  desc: "Turn any photo into a passport, visa or stamp size photo with a white, blue or any background. Change the background automatically, then download or print a sheet."
+  keys: passport size photo background change white blue visa stamp remove background
+- slug: image-upscaler
+  cat: photo
+  group: everyday
+  name: Image Upscaler (up to 16K)
+  bn: ছবি বড় করুন
+  icon: up-right-and-down-left-from-center
+  accent: vio
+  tag: HD
+  desc: "Enlarge photos to 2×, 4×, 8× or up to 16K with step-by-step smoothing, sharpening and noise control. Shows what your device can handle."
+  keys: upscale enlarge increase resolution hd 4k 8k 16k sharpen
+- slug: background-remover
+  cat: photo
+  group: everyday
+  name: Background Remover
+  bn: ব্যাকগ্রাউন্ড মুছুন
+  icon: wand-magic-sparkles
+  accent: em
+  tag: AI
+  desc: "Remove or replace the background of a photo of a person on your own device, with a brush to touch up. Save as transparent PNG or with any colour."
+  keys: remove background transparent png cutout change background
+- slug: image-crop
+  cat: photo
+  group: everyday
+  name: Crop, Rotate & Flip
+  bn: ছবি ক্রপ করুন
+  icon: crop-simple
+  accent: amb
+  tag: EDIT
+  desc: "Crop to any shape or a ready size (WhatsApp DP, YouTube thumbnail, A4, square), straighten, rotate and flip a photo."
+  keys: crop rotate flip straighten aspect ratio dp thumbnail
+- slug: photo-collage
+  cat: photo
+  group: everyday
+  name: Photo Collage Maker
+  bn: ছবির কোলাজ
+  icon: table-cells-large
+  accent: sky
+  tag: COLLAGE
+  desc: "Put 2 to 9 photos into one picture with ready layouts, spacing, rounded corners and a caption — great for shop posts and events."
+  keys: collage grid combine photos layout
+- slug: heic-to-jpg
+  cat: photo
+  group: everyday
+  name: HEIC to JPG
+  bn: আইফোনের ছবি JPG করুন
+  icon: mobile-screen
+  accent: vio
+  tag: IPHONE
+  desc: "Convert iPhone HEIC photos to JPG or PNG that every form, printer and website accepts — many at once."
+  keys: heic heif iphone to jpg convert apple photo
+- slug: photo-redact
+  cat: photo
+  group: solver
+  name: Hide Details on Photo
+  bn: তথ্য ঢেকে দিন
+  icon: eye-slash
+  accent: em
+  tag: PRIVACY
+  desc: "Blur, pixelate or black out numbers, faces and addresses before you share a document photo — like masking an Aadhaar number."
+  keys: blur pixelate hide redact mask aadhaar number privacy black out
+- slug: doc-scanner
+  cat: photo
+  group: solver
+  name: Document Scanner
+  bn: ডকুমেন্ট স্ক্যানার
+  icon: file-lines
+  accent: amb
+  tag: SCAN
+  desc: "Straighten a tilted phone photo of a page by dragging its four corners, make it clean black-and-white, and save as JPG or PDF."
+  keys: scan document photo straighten perspective crop black white camscanner
+- slug: color-picker
+  cat: photo
+  group: everyday
+  name: Colour Picker & Converter
+  bn: রং বাছাই
+  icon: eye-dropper
+  accent: sky
+  tag: COLOUR
+  desc: "Pick colours from any photo or logo, get HEX, RGB and HSL codes, matching shades and a palette for your shop branding."
+  keys: color colour picker hex rgb hsl palette code
+- slug: signature-maker
+  cat: forms
+  group: everyday
+  name: Signature Maker
+  bn: সই তৈরি
+  icon: signature
+  accent: vio
+  tag: SIGN
+  desc: "Draw your signature with a finger or type it in a handwriting style, and download a clean transparent PNG for forms and PDFs."
+  keys: signature draw create transparent png sign online
+- slug: biodata-maker
+  cat: forms
+  group: everyday
+  name: CV & Biodata Maker
+  bn: সিভি ও বায়োডাটা
+  icon: id-badge
+  accent: em
+  tag: CV
+  desc: "Make a neat job CV or a marriage biodata with photo in minutes, choose a design and print or save as PDF."
+  keys: resume cv biodata marriage job print pdf
+- slug: letter-templates
+  cat: forms
+  group: everyday
+  name: Letter & Application Writer
+  bn: চিঠি ও দরখাস্ত
+  icon: envelope-open-text
+  accent: amb
+  tag: LETTER
+  desc: "Fill-in templates for leave, bank, school, police, electricity and job applications in English and Bengali — ready to print."
+  keys: application letter leave bank school electricity complaint template bengali
+- slug: typing-test
+  cat: forms
+  group: everyday
+  name: Typing Speed Test
+  bn: টাইপিং টেস্ট
+  icon: keyboard
+  accent: sky
+  tag: WPM
+  desc: "Practise for government typing tests with 1, 2, 5 or 10-minute tests, net WPM, accuracy and mistake review."
+  keys: typing speed test wpm practice govt exam ssc
+- slug: profit-calculator
+  cat: money
+  group: everyday
+  name: Profit, Margin & Discount
+  bn: লাভ ও ডিসকাউন্ট
+  icon: chart-line
+  accent: amb
+  tag: SHOP
+  desc: "Set selling prices from cost and margin, see real profit after discount and GST, and compare markup with margin."
+  keys: profit margin markup discount selling price mrp shop
+- slug: investment-calculator
+  cat: money
+  group: everyday
+  name: FD, RD & SIP Calculator
+  bn: সঞ্চয় হিসাব
+  icon: piggy-bank
+  accent: em
+  tag: SAVE
+  desc: "See what your fixed deposit, recurring deposit or SIP grows to, with a year-by-year table and growth chart."
+  keys: fd rd sip mutual fund maturity interest compound savings
+- slug: income-tax
+  cat: money
+  group: everyday
+  name: Income Tax Calculator
+  bn: আয়কর হিসাব
+  icon: scale-unbalanced
+  accent: vio
+  tag: TAX
+  desc: "Compare tax under the new and old regime for FY 2026-27, with standard deduction, rebate and the cheaper option."
+  keys: income tax new old regime slab 87a salary
+- slug: business-card
+  cat: money
+  group: everyday
+  name: Visiting Card Maker
+  bn: ভিজিটিং কার্ড
+  icon: address-card
+  accent: sky
+  tag: CARD
+  desc: "Design a visiting card with your logo and a QR code, then print 10 cards on one A4 sheet at the right size."
+  keys: business card visiting card print qr logo
+- slug: barcode-generator
+  cat: money
+  group: everyday
+  name: Barcode Generator
+  bn: বারকোড তৈরি
+  icon: barcode
+  accent: amb
+  tag: SHOP
+  desc: "Make Code 128 and EAN-13 barcodes for products and stock, and print a sheet of labels with price."
+  keys: barcode ean code128 label product stock print
+- slug: number-to-words
+  cat: money
+  group: everyday
+  name: Number to Words
+  bn: সংখ্যা কথায়
+  icon: spell-check
+  accent: em
+  tag: CHEQUE
+  desc: "Write any amount in words in English, Bengali and Hindi, Indian lakh-crore style — for cheques, bills and receipts."
+  keys: number to words amount cheque rupees bengali hindi lakh crore
+- slug: cctv-lens-calculator
+  cat: tech
+  group: solver
+  name: CCTV Lens & Face Detail
+  bn: সিসিটিভি লেন্স হিসাব
+  icon: crosshairs
+  accent: vio
+  tag: LENS
+  desc: "See how wide a camera sees and whether faces or number plates will be recognisable at a distance, for any lens and resolution."
+  keys: cctv lens fov field of view ppm pixel density face recognition distance
+- slug: pc-buying-guide
+  cat: tech
+  group: solver
+  name: Laptop & PC Buying Guide
+  bn: কোন ল্যাপটপ কিনবো
+  icon: laptop-code
+  accent: sky
+  tag: BUY
+  desc: "Tell us your work and budget and get the exact specs to ask for — processor, RAM, SSD, screen — and what to avoid."
+  keys: laptop buy guide which laptop desktop specs budget student office
+- slug: data-usage
+  cat: tech
+  group: everyday
+  name: Data Usage Calculator
+  bn: ডেটা খরচ হিসাব
+  icon: signal
+  accent: em
+  tag: DATA
+  desc: "Estimate monthly GB for streaming, video calls, classes and CCTV viewing, and pick the right internet or mobile plan size."
+  keys: data usage gb per month plan streaming cctv mobile data
+- slug: screen-test
+  cat: test
+  group: everyday
+  name: Screen & Dead Pixel Test
+  bn: স্ক্রিন টেস্ট
+  icon: display
+  accent: amb
+  tag: TEST
+  desc: "Full-screen colours, gradients and patterns to spot dead pixels, backlight bleed and colour problems on a laptop, monitor or phone."
+  keys: dead pixel screen test monitor display backlight bleed
+- slug: keyboard-test
+  cat: test
+  group: everyday
+  name: Keyboard Tester
+  bn: কিবোর্ড টেস্ট
+  icon: keyboard
+  accent: sky
+  tag: TEST
+  desc: "Press every key to see which ones work, with a full laptop layout, key-repeat and stuck-key detection."
+  keys: keyboard test keys not working laptop
+- slug: mic-camera-test
+  cat: test
+  group: everyday
+  name: Mic & Webcam Test
+  bn: মাইক ও ক্যামেরা টেস্ট
+  icon: video
+  accent: vio
+  tag: TEST
+  desc: "Check your webcam and microphone before an online class or interview — live preview, sound level meter and a test recording."
+  keys: webcam mic microphone camera test online class zoom
+- slug: speaker-test
+  cat: test
+  group: everyday
+  name: Speaker & Sound Test
+  bn: স্পিকার টেস্ট
+  icon: volume-high
+  accent: em
+  tag: TEST
+  desc: "Test left and right speakers, bass and treble with tones and a frequency sweep, and check for rattles or a dead channel."
+  keys: speaker sound test left right stereo audio bass
+- slug: subnet-calculator
+  cat: test
+  group: everyday
+  name: IP Subnet Calculator
+  bn: সাবনেট হিসাব
+  icon: network-wired
+  accent: amb
+  tag: IP
+  desc: "Work out network, broadcast, host range and mask for any IPv4 address and prefix — handy for routers, NVRs and office networks."
+  keys: ip subnet cidr mask network calculator ipv4
+- slug: file-hash
+  cat: test
+  group: everyday
+  name: File Checksum (SHA-256)
+  bn: ফাইল চেকসাম
+  icon: fingerprint
+  accent: sky
+  tag: HASH
+  desc: "Check a downloaded file is genuine and undamaged by comparing its SHA-256, SHA-1 or SHA-512 checksum."
+  keys: checksum hash sha256 sha1 md5 verify file iso
+- slug: greeting-card
+  cat: text
+  group: solver
+  name: Wishes & Greeting Card Maker
+  bn: শুভেচ্ছা ও কার্ড
+  icon: gift
+  accent: vio
+  tag: WISH
+  desc: "Ready wishes for birthdays, Puja, Diwali, Eid, weddings and more in English, Bengali and Hindi, on a beautiful card you can download or send on WhatsApp."
+  keys: wishes greeting card birthday anniversary durga puja diwali eid new year bengali hindi shubho bijoya
+- slug: text-tools
+  cat: text
+  group: everyday
+  name: Word Counter & Text Tools
+  bn: শব্দ গণনা
+  icon: font
+  accent: em
+  tag: TEXT
+  desc: "Count words and characters in English, Bengali and Hindi, change case, remove extra spaces and duplicate lines, and sort text."
+  keys: word count character counter case converter remove spaces text
+- slug: voice-typing
+  cat: text
+  group: everyday
+  name: Voice Typing & Read Aloud
+  bn: বলে লিখুন
+  icon: microphone
+  accent: amb
+  tag: VOICE
+  desc: "Speak to type in Bengali, Hindi or English, and have any text read aloud — helpful for letters, messages and learning pronunciation."
+  keys: voice typing speech to text text to speech bengali hindi english read aloud dictation
+- slug: percentage-calculator
+  cat: daily
+  group: everyday
+  name: Percentage Calculator
+  bn: শতাংশ হিসাব
+  icon: percent
+  accent: sky
+  tag: "%"
+  desc: "Every percentage question in one place — X% of Y, percentage change, marks percentage and CGPA to percentage."
+  keys: percentage percent marks increase decrease cgpa
+- slug: lucky-draw
+  cat: daily
+  group: everyday
+  name: Lucky Draw & Random Picker
+  bn: লাকি ড্র
+  icon: dice
+  accent: vio
+  tag: DRAW
+  desc: "Pick winners fairly for shop offers and events, make random numbers, split teams or spin a wheel — with a record of each draw."
+  keys: lucky draw random picker winner spin wheel team
+- slug: stopwatch-timer
+  cat: daily
+  group: everyday
+  name: Stopwatch & Timer
+  bn: স্টপওয়াচ ও টাইমার
+  icon: stopwatch
+  accent: em
+  tag: TIME
+  desc: "Stopwatch with laps and a countdown timer with alarm that keeps time even if you switch tabs — for study, cooking and exams."
+  keys: stopwatch timer countdown alarm lap pomodoro
+- slug: notepad
+  cat: daily
+  group: everyday
+  name: Online Notepad
+  bn: নোটপ্যাড
+  icon: note-sticky
+  accent: amb
+  tag: NOTES
+  desc: "Quick notes that save on your device automatically, with several notes, search and download as text."
+  keys: notepad notes write save offline text

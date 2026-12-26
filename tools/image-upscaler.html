@@ -1,0 +1,54 @@
+---
+layout: tool
+slug: image-upscaler
+title: Image Upscaler up to 16K – Enlarge Photo 2×, 4×, 8×, 4K, 8K Free | Sriparna Infotech
+description: 'Enlarge photos to 2x, 4x, 8x or 4K, 8K and 16K with step-by-step smoothing and edge sharpening. Checks what your device can handle and shows a before and after zoom. Free, on your device.'
+eyebrow: Image Upscaler
+h1: Upscale an Image up to 16K
+subtitle: Make a small photo bigger for printing a banner, a poster or a frame, with smooth edges and controlled sharpening instead of blocky pixels.
+bn: ছোট ছবি বড় করুন — 2×, 4×, 8× থেকে 16K পর্যন্ত, ধার ঝকঝকে রেখে।
+cta_title: Printing a banner or a photo frame?
+cta_text: We print photos, posters and frames, and can tell you the size your photo will look good at.
+wa_text: Hi Sriparna Infotech, I want to print a big photo.
+scripts:
+  - /assets/js/tools/image-upscaler.js
+faqs:
+  - q: Is this an AI upscaler?
+    a: No. It uses careful step-by-step resampling and edge-aware sharpening, which gives smooth, clean enlargements without blocky pixels. AI upscalers guess new detail, which needs a powerful server and changes faces. This tool runs on your own device and never invents detail that was not in the photo.
+  - q: Can my phone really make a 16K image?
+    a: A 16K picture is about 15360 × 8640 pixels, roughly 130 megapixels. Most phones can hold only about 16 to 50 megapixels in one picture, so the tool checks your device and makes the biggest size it can hold. For full 16K, use a laptop or desktop with Chrome or Edge.
+  - q: What size do I need for printing?
+    a: For good prints, aim for 300 pixels per inch at the print size, or 150 for large posters seen from a distance. A 12 × 18 inch photo needs about 3600 × 5400 pixels; an 8 × 3 feet flex banner looks fine at about 7200 × 2700.
+  - q: Which format should I save in?
+    a: JPG for photos, which keeps files small. PNG for logos and screenshots with text. Very large PNGs can be hundreds of MB.
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <label class="t-drop" id="upDrop">
+            <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>
+            <strong>Choose a photo</strong>
+            <span>or drop it here · JPG, PNG, WebP</span>
+            <input type="file" accept="image/*">
+        </label>
+        <p class="t-note" id="upInfo"></p>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="upTarget">Make it</label><select class="f-select" id="upTarget"><option value="x2">2× bigger</option><option value="x4" selected>4× bigger</option><option value="x8">8× bigger</option><option value="1920">Full HD (1920 px)</option><option value="3840">4K (3840 px)</option><option value="7680">8K (7680 px)</option><option value="15360">16K (15360 px)</option></select></div>
+            <div class="t-field"><label for="upFmt">Save as</label><select class="f-select" id="upFmt"><option value="image/jpeg">JPG (photos)</option><option value="image/png">PNG (logos, text)</option><option value="image/webp">WebP (smallest)</option></select></div>
+            <div class="t-field"><label for="upSharp">Sharpening <span id="upSharpV">55</span>%</label><input type="range" class="t-range" id="upSharp" min="0" max="100" value="55"></div>
+            <label class="t-check"><input type="checkbox" id="upDenoise" checked> Reduce grain first</label>
+        </div>
+        <p class="t-note" id="upPlan" aria-live="polite"></p>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="upGo" disabled><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Upscale</button>
+            <button type="button" class="t-btn" id="upSave" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button>
+        </div>
+        <p class="t-note" id="upMsg" aria-live="polite"></p>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Result</h2>
+        <div id="upOut"><p class="t-note">The new size and a before / after zoom appear here.</p></div>
+        <div class="t-canvas-wrap t-gap"><canvas id="upCmp" width="10" height="10" aria-label="Before and after comparison"></canvas></div>
+        <p class="t-note">Not AI: no faces or text are changed or made up. Edges are smoothed and sharpened.</p>
+    </div>
+</div>
