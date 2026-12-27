@@ -406,3 +406,17 @@ tr.is-new td { background:#fff7ed; }
 .hub-all { font-size:0.85rem; }
 .t-catchip.on { border-color:var(--sky); color:var(--sky); background:var(--bg-alt); }
 .t-printbar { position:fixed; left:12px; right:12px; bottom:84px; z-index:60; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; padding:12px; border-radius:14px; background:var(--bg-raised); box-shadow:0 8px 30px rgba(0,0,0,.18); border:1px solid var(--border); font-weight:600; }
+
+/* Hub: "use the tools like an app" card (install + save for offline, app.js) */
+.app-card { max-width:860px; margin:22px auto 0; }
+.app-card-head { display:flex; gap:16px; align-items:flex-start; }
+.app-card-head img { width:64px; height:64px; border-radius:16px; flex:none; box-shadow:0 6px 18px rgba(0,102,255,0.18); }
+.app-card-head h2 { margin:0 0 4px; }
+.app-card-head p { margin:0; color:var(--t400); line-height:1.6; font-size:0.95rem; }
+.app-card-head p + p { margin-top:4px; }
+.app-card .t-meter > span { background:linear-gradient(90deg, var(--sky), var(--vio)); }
+@media (max-width:560px) { .app-card-head img { width:48px; height:48px; border-radius:12px; } }
+/* Cards for tools that always need a connection */
+.t-online { position:absolute; top:20px; right:20px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:rgba(245,158,11,0.12); color:#92400E; font-size:0.72rem; font-weight:800; }
+.tool-card .t-online ~ .t-onlyhere { top:52px; }
+.hub-bn { padding-top:48px; padding-bottom:8px; }

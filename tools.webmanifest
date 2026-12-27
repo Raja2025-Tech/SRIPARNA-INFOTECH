@@ -1,0 +1,24 @@
+{
+  "id": "/digital-tools",
+  "name": "SI Digital Tools – Sriparna Infotech",
+  "short_name": "SI Tools",
+  "description": "Free tools that run on your phone: resize photo in KB, passport photo, exam photo and signature, PDF unlock and convert, Bengali image to text, CCTV and GST calculators. Most work without internet once saved.",
+  "start_url": "/digital-tools?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7FAFF",
+  "theme_color": "#0066FF",
+  "lang": "en-IN",
+  "categories": ["utilities", "productivity", "photo"],
+  "icons": [
+    { "src": "/assets/img/app/tools-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/tools-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/tools-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ছবি KB-তে ছোট করুন", "short_name": "Photo KB", "url": "/bn/tools/image-compressor?source=pwa" },
+    { "name": "পাসপোর্ট সাইজ ছবি", "short_name": "Passport", "url": "/bn/tools/passport-photo?source=pwa" },
+    { "name": "PDF Tools", "short_name": "PDF", "url": "/free-pdf-tools?source=pwa" },
+    { "name": "Call Sriparna Infotech", "short_name": "Call", "url": "tel:+917003872122" }
+  ]
+}

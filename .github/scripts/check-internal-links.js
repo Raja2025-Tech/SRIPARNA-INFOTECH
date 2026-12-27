@@ -18,9 +18,10 @@ function listHtmlFiles(dir) {
     .map((f) => path.join(dir, f));
 }
 
-// Pages live at the root and, for the Digital Tools, in tools/ (served as
-// /tools/<slug>). Shared markup lives in _includes/ and _layouts/.
-const PAGE_DIRS = ["", "tools"];
+// Pages live at the root, the Digital Tools in tools/ (served as
+// /tools/<slug>), Bengali pages in bn/ and bn/tools/, and the tips articles
+// in tips/. Shared markup lives in _includes/ and _layouts/.
+const PAGE_DIRS = ["", "tools", "bn", "bn/tools", "tips"];
 const files = [
   ...PAGE_DIRS.flatMap((d) => listHtmlFiles(path.join(ROOT, d))),
   ...listHtmlFiles(path.join(ROOT, "_includes")),
@@ -83,6 +84,14 @@ if (fs.existsSync(toolsYml)) {
     if (!existingPages.has("tools/" + m[1])) {
       broken++;
       console.error(`Missing tool page: tools/${m[1]}.html (listed in _data/tools.yml)`);
+    }
+  }
+  // Entries with `bn_page: true` must have their Bengali copy in bn/tools/.
+  for (const m of fs.readFileSync(toolsYml, "utf8").matchAll(/^- slug:\s*([a-z0-9-]+)\s*\n\s+bn_page:\s*true\s*$/gm)) {
+    checked++;
+    if (!existingPages.has("bn/tools/" + m[1])) {
+      broken++;
+      console.error(`Missing Bengali tool page: bn/tools/${m[1]}.html (bn_page: true in _data/tools.yml)`);
     }
   }
 }

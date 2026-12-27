@@ -11,14 +11,25 @@
     scripts                   list of extra script paths (deferred, in order)
     faqs                      list of {q, a}; rendered visibly AND as FAQPage
                               JSON-LD from the same strings, so they always match
+    lang: bn                  optional: the Bengali copy of a tool, kept at
+                              /bn/tools/<slug>.html. Canonical points at itself,
+                              hreflang links pair it with the English page
+                              (the English page links back when its entry in
+                              _data/tools.yml has `bn_page: true`), the frame's
+                              text is Bengali, and bn-strings.js (listed first
+                              in its `scripts`) translates the run-time messages.
   and the tool's own markup as the page body.
   Everything runs in the visitor's browser; nothing is uploaded.
 {%- endcomment -%}
 {%- assign tool = site.data.tools | where: "slug", page.slug | first -%}
 {%- assign tcat = site.data.tool_cats | where: "key", tool.cat | first -%}
-{%- assign canon = site.url | append: "/tools/" | append: page.slug -%}
+{%- assign is_bn = false -%}{%- if page.lang == "bn" -%}{%- assign is_bn = true -%}{%- endif -%}
+{%- assign en_url = site.url | append: "/tools/" | append: page.slug -%}
+{%- assign bn_url = site.url | append: "/bn/tools/" | append: page.slug -%}
+{%- if is_bn -%}{%- assign canon = bn_url -%}{%- else -%}{%- assign canon = en_url -%}{%- endif -%}
+{%- assign has_bn = false -%}{%- if is_bn or tool.bn_page -%}{%- assign has_bn = true -%}{%- endif -%}
 {%- assign v = site.time | date: '%Y%m%d%H%M%S' -%}
-<html lang="en-IN">
+<html lang="{% if is_bn %}bn-IN{% else %}en-IN{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,9 +39,15 @@
     <title>{{ page.title }}</title>
     <meta name="description" content="{{ page.description }}">
     <link rel="canonical" href="{{ canon }}">
+    {%- if has_bn %}
+    <link rel="alternate" hreflang="en-IN" href="{{ en_url }}">
+    <link rel="alternate" hreflang="bn-IN" href="{{ bn_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ en_url }}">
+    {%- endif %}
     <meta name="robots" content="index, follow">
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="website">{% if is_bn %}
+    <meta property="og:locale" content="bn_IN">{% endif %}
     <meta property="og:url" content="{{ canon }}">
     <meta property="og:title" content="{{ page.title }}">
     <meta property="og:description" content="{{ page.description }}">
@@ -49,14 +66,14 @@
     {
       "@type": "WebApplication",
       "@id": "{{ canon }}#app",
-      "name": {{ tool.name | jsonify }},
-      "alternateName": {{ tool.bn | jsonify }},
+      "name": {% if is_bn %}{{ page.h1 | jsonify }}{% else %}{{ tool.name | jsonify }}{% endif %},
+      "alternateName": {% if is_bn %}{{ tool.name | jsonify }}{% else %}{{ tool.bn | jsonify }}{% endif %},
       "description": {{ page.description | jsonify }},
       "url": "{{ canon }}",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (runs in a web browser)",
       "browserRequirements": "Requires JavaScript",
-      "inLanguage": ["en-IN", "bn-IN"],
+      "inLanguage": {% if is_bn %}"bn-IN"{% else %}["en-IN", "bn-IN"]{% endif %},
       "isAccessibleForFree": true,
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
       "provider": {"@id": "https://sriparnainfotech.com/#business"},
@@ -65,10 +82,10 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
-        {"@type": "ListItem", "position": 2, "name": "Digital Tools", "item": "https://sriparnainfotech.com/digital-tools"},
+        {"@type": "ListItem", "position": 1, "name": "{% if is_bn %}হোম{% else %}Home{% endif %}", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "{% if is_bn %}ডিজিটাল টুলস{% else %}Digital Tools{% endif %}", "item": "https://sriparnainfotech.com/digital-tools"},
         {"@type": "ListItem", "position": 3, "name": {{ tcat.name | jsonify }}, "item": "https://sriparnainfotech.com/{{ tcat.slug }}"},
-        {"@type": "ListItem", "position": 4, "name": {{ tool.name | jsonify }}, "item": "{{ canon }}"}
+        {"@type": "ListItem", "position": 4, "name": {% if is_bn %}{{ tool.bn | jsonify }}{% else %}{{ tool.name | jsonify }}{% endif %}, "item": "{{ canon }}"}
       ]
     }{% if page.faqs %},
     {
@@ -92,31 +109,35 @@
 
     <section class="page-hero tool-hero">
         <div class="container">
-            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/digital-tools">Digital Tools</a><span aria-hidden="true">/</span><a href="/{{ tcat.slug }}">{{ tcat.name }}</a></nav>
+            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">{% if is_bn %}হোম{% else %}Home{% endif %}</a><span aria-hidden="true">/</span><a href="/digital-tools">{% if is_bn %}ডিজিটাল টুলস{% else %}Digital Tools{% endif %}</a><span aria-hidden="true">/</span><a href="/{{ tcat.slug }}">{{ tcat.name }}</a></nav>
             <p class="eyebrow">{{ page.eyebrow }}</p>
             <h1>{{ page.h1 }}</h1>
             <p class="subtitle">{{ page.subtitle }}</p>
-            {% if page.bn %}<p class="t-bn" lang="bn">{{ page.bn }}</p>{% endif %}
-            <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Free · Works on your phone · Your files never leave your device</p>
+            {% if page.bn and is_bn == false %}<p class="t-bn" lang="bn">{{ page.bn }}</p>{% endif %}
+            {% if is_bn %}<p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> ফ্রি · ফোনেই চলে · আপনার ফাইল কোথাও যায় না</p>
+            <p class="lang-switch"><i class="fa-solid fa-globe" aria-hidden="true"></i> <a href="/tools/{{ page.slug }}" hreflang="en" lang="en">Use this tool in English</a></p>
+            {% else %}<p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Free · Works on your phone · Your files never leave your device</p>
+            {% if tool.bn_page %}<p class="lang-switch"><i class="fa-solid fa-globe" aria-hidden="true"></i> <a href="/bn/tools/{{ page.slug }}" hreflang="bn" lang="bn">এই টুল বাংলায় ব্যবহার করুন</a></p>{% endif %}
+            {% endif %}
         </div>
     </section>
 
     <section class="section tool-section">
         <div class="container">
             <div class="tool-shell" id="tool">
-                <noscript><p class="notice"><strong>Please turn on JavaScript</strong> to use this tool.</p></noscript>
+                <noscript><p class="notice">{% if is_bn %}<strong>এই টুল ব্যবহার করতে JavaScript চালু করুন।</strong>{% else %}<strong>Please turn on JavaScript</strong> to use this tool.{% endif %}</p></noscript>
                 {{ content }}
             </div>
         </div>
     </section>
 
-    {% include tool-cta.html title=page.cta_title text=page.cta_text wa=page.wa_text %}
+    {% include tool-cta.html title=page.cta_title text=page.cta_text wa=page.wa_text bn=is_bn %}
 
     {% if page.faqs %}
     <section class="section" aria-labelledby="faq-heading">
         <div class="container">
             <div class="section-header centered reveal">
-                <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+                <h2 id="faq-heading" class="section-title">{% if is_bn %}সাধারণ প্রশ্ন{% else %}Frequently Asked Questions{% endif %}</h2>
             </div>
             <div class="faq-list">
                 {% for f in page.faqs %}<details class="faq-item"><summary class="faq-q">{{ f.q }}</summary><div class="faq-a">{{ f.a }}</div></details>
@@ -129,23 +150,24 @@
     <section class="section section-alt" aria-labelledby="more-tools-heading">
         <div class="container">
             <div class="section-header centered reveal">
-                <div class="eyebrow">Free Tools</div>
-                <h2 id="more-tools-heading" class="section-title">More {{ tcat.name }}</h2>
+                <div class="eyebrow">{% if is_bn %}ফ্রি টুল{% else %}Free Tools{% endif %}</div>
+                <h2 id="more-tools-heading" class="section-title">{% if is_bn %}আরও টুল{% else %}More {{ tcat.name }}{% endif %}</h2>
             </div>
             <div class="tools-grid compact">
                 {%- assign shown = 0 -%}
                 {%- for t in site.data.tools -%}
                 {%- if t.slug != page.slug and t.cat == tool.cat and shown < 8 -%}
                 {%- assign shown = shown | plus: 1 -%}
-                <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}">
+                <a class="glass tool-card {{ t.accent }}" href="{% if is_bn and t.bn_page %}/bn/tools/{{ t.slug }}{% else %}/tools/{{ t.slug }}{% endif %}">
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
-                    <span class="tool-card-name">{{ t.name }}</span>
-                    <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
+                    {% if is_bn %}<span class="tool-card-name">{{ t.bn }}</span>
+                    <span class="tool-card-bn" lang="en">{{ t.name }}</span>{% else %}<span class="tool-card-name">{{ t.name }}</span>
+                    <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>{% endif %}
                 </a>
                 {%- endif -%}
                 {%- endfor %}
             </div>
-            <p class="t-center"><a class="btn btn-ghost" href="/{{ tcat.slug }}"><i class="fa-solid fa-{{ tcat.icon }}" aria-hidden="true"></i> All {{ tcat.name }}</a> <a class="btn btn-ghost" href="/digital-tools"><i class="fa-solid fa-grip" aria-hidden="true"></i> See all {{ site.data.tools | size }} tools</a></p>
+            <p class="t-center">{% if is_bn %}<a class="btn btn-ghost" href="/bn/laptop-cctv-service-barasat"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> বারাসাতে ল্যাপটপ ও CCTV সার্ভিস</a> <a class="btn btn-ghost" href="/digital-tools"><i class="fa-solid fa-grip" aria-hidden="true"></i> সব {{ site.data.tools | size }}টা টুল দেখুন</a>{% else %}<a class="btn btn-ghost" href="/{{ tcat.slug }}"><i class="fa-solid fa-{{ tcat.icon }}" aria-hidden="true"></i> All {{ tcat.name }}</a> <a class="btn btn-ghost" href="/digital-tools"><i class="fa-solid fa-grip" aria-hidden="true"></i> See all {{ site.data.tools | size }} tools</a>{% endif %}</p>
         </div>
     </section>
 

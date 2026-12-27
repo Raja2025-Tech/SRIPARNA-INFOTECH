@@ -1,0 +1,24 @@
+{%- comment -%}
+  WhatsApp link with a pre-filled message, so every chat says which page the
+  customer came from. Output is the bare URL (use inside href="...").
+    msg   optional message; otherwise the page's `wa_msg` (or a tool page's
+          `wa_text`) front matter,
+          otherwise a general greeting.
+  A "(From: sriparnainfotech.com/<page>)" line is added under the message so
+  the shop can see which page brought the lead even if the customer edits
+  the first line. Bengali pages (front matter `lang: bn`) get Bengali text.
+{%- endcomment -%}
+{%- assign wa_path = page.url | replace: ".html", "" | replace: "/index", "/" -%}
+{%- if page.lang == "bn" -%}
+{%- assign wa_default = "নমস্কার Sriparna Infotech, আপনাদের ওয়েবসাইট দেখে যোগাযোগ করছি।" -%}
+{%- assign wa_from = "(পেজ: sriparnainfotech.com" | append: wa_path | append: ")" -%}
+{%- else -%}
+{%- assign wa_default = "Hello Sriparna Infotech, I found you on your website and need help." -%}
+{%- assign wa_from = "(From: sriparnainfotech.com" | append: wa_path | append: ")" -%}
+{%- endif -%}
+{%- assign wa_body = include.msg | default: page.wa_msg | default: page.wa_text | default: wa_default -%}
+{%- assign wa_full = wa_body | append: "
+
+" | append: wa_from -%}
+{%- assign wa_enc = wa_full | url_encode | replace: "+", "%20" -%}
+{{- "https://wa.me/917003872122?text=" | append: wa_enc -}}

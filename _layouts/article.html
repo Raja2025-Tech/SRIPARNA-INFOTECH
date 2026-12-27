@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Layout for the tips articles in tips/ (Bengali, practical how-to advice
+  that local customers search for). Front matter:
+    title, description     <title> / meta description (also OG/Twitter)
+    h1, eyebrow, subtitle  page hero
+    date                   first published (YYYY-MM-DD) -> datePublished
+    last_modified_at       stamped by auto-maintain.yml -> dateModified
+    read_min               reading time shown under the title
+    wa_msg                 pre-filled WhatsApp message for the CTA buttons
+    cta_title, cta_text    service call-to-action under the article
+    tools                  optional list of tool slugs to show as "useful tools"
+    faqs                   optional list of {q, a}: visible AND FAQPage JSON-LD
+  The article body is the page content (HTML, styled by .prose).
+  Only write advice that is generally true; no prices, no brand rankings.
+{%- endcomment -%}
+{%- assign canon = site.url | append: page.url | remove: ".html" -%}
+{%- assign v = site.time | date: '%Y%m%d%H%M%S' -%}
+<html lang="bn-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+    <link rel="stylesheet" href="/assets/css/tools.css?v={{ v }}">
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <link rel="canonical" href="{{ canon }}">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="bn_IN">
+    <meta property="og:url" content="{{ canon }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+    <meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description" content="{{ page.description }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ canon }}#article",
+      "headline": {{ page.h1 | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "bn-IN",
+      "url": "{{ canon }}",
+      "mainEntityOfPage": "{{ canon }}",
+      "image": "https://sriparnainfotech.com/og-image.jpg",
+      "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+      "dateModified": "{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}",
+      "author": {"@id": "https://sriparnainfotech.com/#business"},
+      "publisher": {"@id": "https://sriparnainfotech.com/#business"},
+      "isPartOf": {"@id": "https://sriparnainfotech.com/#website"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "হোম", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "টিপস", "item": "https://sriparnainfotech.com/tech-tips"},
+        {"@type": "ListItem", "position": 3, "name": {{ page.h1 | jsonify }}, "item": "{{ canon }}"}
+      ]
+    }{% if page.faqs %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canon }}#faq",
+      "mainEntity": [{% for f in page.faqs %}
+        {"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>
+</head>
+<body>
+
+{% include ambient.html %}
+
+{% include site-nav.html %}
+
+<main id="main-content">
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="t-crumbs" aria-label="Breadcrumb"><a href="/">হোম</a><span aria-hidden="true">/</span><a href="/tech-tips">টিপস</a></nav>
+            <p class="eyebrow">{{ page.eyebrow }}</p>
+            <h1>{{ page.h1 }}</h1>
+            <p class="subtitle">{{ page.subtitle }}</p>
+            <p class="article-meta"><span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i>{{ page.date | date: '%d.%m.%Y' }}</span><span><i class="fa-solid fa-clock" aria-hidden="true"></i>পড়তে {{ page.read_min }} মিনিট</span><span><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Sriparna Infotech, বারাসাত</span></p>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <article class="prose">
+                {{ content }}
+            </article>
+        </div>
+    </section>
+
+    {% if page.tools %}
+    <section class="section section-alt" aria-labelledby="art-tools">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <div class="eyebrow">ফ্রি টুল</div>
+                <h2 id="art-tools" class="section-title">কাজে লাগবে এমন টুল</h2>
+            </div>
+            <div class="tools-grid compact">
+                {%- for slug in page.tools -%}
+                {%- assign t = site.data.tools | where: "slug", slug | first -%}
+                {%- if t %}
+                <a class="glass tool-card {{ t.accent }}" href="{% if t.bn_page %}/bn/tools/{{ t.slug }}{% else %}/tools/{{ t.slug }}{% endif %}">
+                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
+                    <span class="tool-card-name">{{ t.bn }}</span>
+                    <span class="tool-card-bn" lang="en">{{ t.name }}</span>
+                </a>
+                {%- endif -%}
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="section tool-cta-section">
+        <div class="container">
+            <div class="contact-cta-banner reveal">
+                <h2>{{ page.cta_title | default: "নিজে না পারলে আমরা আছি" }}</h2>
+                <p>{{ page.cta_text | default: "বারাসাত, নবপল্লী, মধ্যমগ্রাম আর আশেপাশে কম্পিউটার, ল্যাপটপ, CCTV, প্রিন্টার আর মোবাইলের কাজ। ডায়াগনসিস ফ্রি, রোজ সকাল ৮টা থেকে রাত ১০টা।" }}</p>
+                <div class="hero-btns">
+                    <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tips Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন +91 70038 72122</a>
+                    <a href="{% include wa-url.html %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tips WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp করুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if page.faqs %}
+    <section class="section" aria-labelledby="faq-heading">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 id="faq-heading" class="section-title">সাধারণ প্রশ্ন</h2>
+            </div>
+            <div class="faq-list">
+                {% for f in page.faqs %}<details class="faq-item"><summary class="faq-q">{{ f.q }}</summary><div class="faq-a">{{ f.a }}</div></details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="section section-alt" aria-labelledby="more-tips">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 id="more-tips" class="section-title">আরও টিপস</h2>
+            </div>
+            <div class="card-grid">
+                {%- assign arts = site.pages | where: "layout", "article" | sort: "date" | reverse -%}
+                {%- for a in arts -%}{%- if a.url != page.url %}
+                <article class="glass reveal">
+                    <h3 class="c-title">{{ a.h1 }}</h3>
+                    <p class="c-desc">{{ a.subtitle }}</p>
+                    <a href="{{ a.url | remove: '.html' }}" class="c-link cl-sky">পড়ুন <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                </article>
+                {%- endif -%}{%- endfor %}
+            </div>
+            <p class="t-center"><a class="btn btn-ghost" href="/bn/laptop-cctv-service-barasat"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> বারাসাতে ল্যাপটপ ও CCTV সার্ভিস</a></p>
+        </div>
+    </section>
+
+</main>
+
+{% include site-footer.html %}
+
+<script src="/assets/js/site.js?v={{ v }}" defer></script>
+</body>
+</html>

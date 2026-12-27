@@ -1,0 +1,92 @@
+---
+layout: tool
+lang: bn
+slug: passport-photo
+title: "পাসপোর্ট সাইজ ছবি বানান – সাদা বা নীল ব্যাকগ্রাউন্ড, প্রিন্ট শিট | Sriparna Infotech"
+description: "যেকোনো ছবি থেকে পাসপোর্ট, ভিসা বা স্ট্যাম্প সাইজ ছবি বানান। ব্যাকগ্রাউন্ড নিজে থেকেই সাদা, নীল বা যেকোনো রঙে বদলান, নাম-তারিখ যোগ করুন, এক শিটে ৮ বা ৩০টা ছবি প্রিন্ট করুন। ফ্রি, ফোনেই চলে।"
+eyebrow: "পাসপোর্ট ছবি"
+h1: পাসপোর্ট সাইজ ছবি, ব্যাকগ্রাউন্ড বদল সহ
+subtitle: "ফোনে ছবি তুলুন, ব্যাকগ্রাউন্ড সাদা বা নীল করুন, পাসপোর্ট বা ভিসার ঠিক মাপে কাটুন, তারপর যেকোনো ফটো ল্যাবে পুরো শিট প্রিন্ট করান।"
+cta_title: "ফটো পেপারে প্রিন্ট চান?"
+cta_text: "শিটটা নিয়ে আসুন বা WhatsApp-এ পাঠান। নবপল্লী, বারাসাতে আমাদের দোকানে গ্লসি ফটো পেপারে পাসপোর্ট ছবি প্রিন্ট হয়।"
+wa_text: "নমস্কার Sriparna Infotech, পাসপোর্ট সাইজ ছবি প্রিন্ট করাতে চাই।"
+faqs:
+  - q: "ভারতীয় পাসপোর্টের ছবির মাপ কত?"
+    a: "৩৫ মিমি চওড়া আর ৪৫ মিমি উঁচু, সাদা সাদামাটা ব্যাকগ্রাউন্ড, মুখ উচ্চতার মোটামুটি ৭০ থেকে ৮০ শতাংশ জুড়ে। ৩০০ DPI-তে সেটা ৪১৩ × ৫৩১ পিক্সেল। \"ভারতীয় পাসপোর্ট / ভিসা\" বাছলে টুল নিজেই এই মাপ নেয়।"
+  - q: "ব্যাকগ্রাউন্ড বদল কীভাবে কাজ করে?"
+    a: "ফোনের ভেতরেই চলা একটা AI মডেল ছবিতে মানুষটিকে খুঁজে বাকি সবকিছু আপনার বাছা রঙে বদলে দেয়। চুল আর কাঁধের ধারগুলো একবার দেখে নিন। সাদামাটা দেওয়ালের সামনে তোলা ছবি হলে \"দেওয়াল-পদ্ধতি\" আরও পরিষ্কার ধার দিতে পারে।"
+  - q: "ঠিক মাপে প্রিন্ট করব কীভাবে?"
+    a: "ফটো ল্যাবের জন্য ৪×৬ শিট JPG হিসেবে, আর বাড়ির প্রিন্টারের জন্য PDF ডাউনলোড করুন। প্রিন্ট করুন ১০০% বা \"Actual size\"-এ, কখনো \"Fit to page\"-এ নয়। ৪×৬ ইঞ্চি শিটে ৮টা আর A4 শিটে ৩০টা পাসপোর্ট ছবি ধরে।"
+  - q: "কিছু পরীক্ষায় ছবিতে নাম আর তারিখ চায়। যোগ করা যায়?"
+    a: "হ্যাঁ। \"ছবির নিচে নাম ও তারিখ\" টিক দিয়ে লিখুন। অনেক নিয়োগ নোটিসে যেমন চায়, নিচে সাদা পট্টিতে তেমন ছাপা হয়।"
+  - q: "আমার ছবি কি আপলোড হয়?"
+    a: "না। কাট-আউট, ক্রপ আর প্রিন্ট শিট সব আপনার ফোনেই তৈরি হয়।"
+scripts:
+  - /assets/js/tools/bn-strings.js
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/segment.js
+  - /assets/js/tools/passport-photo.js
+last_modified_at: 2026-12-27
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="ppDrop">
+        <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+        <strong>একটা ছবি বেছে নিন</strong>
+        <span>সোজা ক্যামেরার দিকে তাকিয়ে, ভালো আলোয়, কাঁধ দেখা যায় এমন ছবি</span>
+        <input type="file" accept="image/*">
+    </label>
+    <p class="t-note" id="ppMsg" aria-live="polite"></p>
+</div>
+<form id="ppForm" onsubmit="return false" autocomplete="off">
+<div id="ppWork" class="t-split t-gap" hidden>
+    <div class="t-panel">
+        <h2>১. মাপ আর ব্যাকগ্রাউন্ড</h2>
+        <div class="t-grid">
+            <div class="t-field"><label for="ppSize">ছবির মাপ</label><select class="f-select" id="ppSize"><option value="in">ভারতীয় পাসপোর্ট / ভিসা · 35×45 mm</option><option value="us">US / OCI ভিসা · 2×2 ইঞ্চি</option><option value="sch">শেনজেন / UK · 35×45 mm</option><option value="cn">চীনের ভিসা · 33×48 mm</option><option value="ca">কানাডা · 50×70 mm</option><option value="pan">ছোট / PAN · 25×35 mm</option><option value="st">স্ট্যাম্প সাইজ · 20×25 mm</option><option value="cu">নিজের মাপ…</option></select></div>
+            <div class="t-field" id="ppCustom" hidden><label for="ppW">চওড়া × উচ্চতা (mm)</label><div class="t-inline"><input class="f-input" type="number" id="ppW" value="35" min="10" max="150" aria-label="চওড়া, mm"><span class="t-unit">×</span><input class="f-input" type="number" id="ppH" value="45" min="10" max="150" aria-label="উচ্চতা, mm"></div></div>
+            <div class="t-field span-all"><span class="t-label" id="lbl-bg">ব্যাকগ্রাউন্ড</span><div class="t-seg" role="radiogroup" aria-labelledby="lbl-bg">
+                <input type="radio" name="bg" id="bg1" value="#ffffff" checked><label for="bg1">সাদা</label>
+                <input type="radio" name="bg" id="bg2" value="#dbeafe"><label for="bg2">হালকা নীল</label>
+                <input type="radio" name="bg" id="bg3" value="#2563eb"><label for="bg3">নীল</label>
+                <input type="radio" name="bg" id="bg4" value="#c81e1e"><label for="bg4">লাল</label>
+                <input type="radio" name="bg" id="bg5" value="custom"><label for="bg5">অন্য রঙ</label>
+                <input type="radio" name="bg" id="bg6" value="keep"><label for="bg6">আগের মতো</label>
+            </div></div>
+            <div class="t-field"><label for="ppBgC">অন্য রঙ বাছুন</label><input class="f-input" type="color" id="ppBgC" value="#e5e7eb"></div>
+            <div class="t-field"><label for="ppMethod">কাট-আউটের পদ্ধতি</label><select class="f-select" id="ppMethod"><option value="auto">অটোমেটিক (AI, যেকোনো ব্যাকগ্রাউন্ড)</option><option value="wall">দেওয়াল-পদ্ধতি (সাদামাটা দেওয়ালের সামনে তোলা)</option></select></div>
+            <div class="t-field"><label for="ppTol">দেওয়াল-পদ্ধতির জোর</label><input type="range" class="t-range" id="ppTol" min="15" max="80" value="38"></div>
+        </div>
+        <h2 class="t-gap">২. মুখ ঠিক জায়গায় বসান</h2>
+        <p class="t-note">মুখ নিজে থেকেই বসানো হয়। দরকার হলে ছবিটা টেনে মুখ ডিমের আকারের দাগের মধ্যে আর থুতনি ড্যাশ-লাইনের কাছে আনুন; দুই আঙুলে বা স্লাইডারে জুম করুন।</p>
+        <div class="t-canvas-wrap t-guide-wrap"><canvas id="ppCanvas" width="300" height="386" aria-label="ছবি কাটার জায়গা, সরাতে টানুন"></canvas><span class="t-guide" id="ppGuide" aria-hidden="true"></span></div>
+        <div class="t-grid t-gap">
+            <div class="t-field"><label for="ppZoom">জুম</label><input type="range" class="t-range" id="ppZoom" min="40" max="400" value="100"></div>
+            <div class="t-field"><label for="ppBr">উজ্জ্বলতা</label><input type="range" class="t-range" id="ppBr" min="70" max="140" value="100"></div>
+            <div class="t-field"><label for="ppCt">কনট্রাস্ট</label><input type="range" class="t-range" id="ppCt" min="70" max="140" value="100"></div>
+            <div class="t-field"><span class="t-label">&nbsp;</span><div class="t-inline"><button type="button" class="t-btn" id="ppAutoFit"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> মুখ নিজে বসান</button><button type="button" class="t-btn" id="ppRot"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> ঘোরান</button></div></div>
+        </div>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>৩. ডাউনলোড বা প্রিন্ট</h2>
+        <div id="ppInfo"></div>
+        <div class="t-canvas-wrap"><canvas id="ppOne" aria-label="তৈরি ছবির প্রিভিউ"></canvas></div>
+        <div class="t-grid t-gap">
+            <label class="t-check span-all"><input type="checkbox" id="ppNameOn"> ছবির নিচে নাম ও তারিখ</label>
+            <div class="t-field"><label for="ppName">নাম</label><input class="f-input" id="ppName" maxlength="40"></div>
+            <div class="t-field"><label for="ppDate">তারিখ</label><input class="f-input" type="date" id="ppDate"></div>
+            <label class="t-check span-all"><input type="checkbox" id="ppBorder"> সরু বর্ডার</label>
+            <div class="t-field"><label for="ppDpi">প্রিন্টের কোয়ালিটি</label><select class="f-select" id="ppDpi"><option value="300" selected>300 DPI (ল্যাব, ফর্ম)</option><option value="600">600 DPI (আরও ঝকঝকে)</option><option value="200">200 DPI (ছোট ফাইল)</option></select></div>
+            <div class="t-field"><label for="ppKb">সর্বোচ্চ ফাইল সাইজ (KB, দরকার হলে)</label><input class="f-input" type="number" id="ppKb" min="10" max="5000" placeholder="যেমন 50"></div>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="ppSave"><i class="fa-solid fa-download" aria-hidden="true"></i> ছবি ডাউনলোড</button></div>
+        <h3>প্রিন্ট শিট</h3>
+        <div class="t-field"><label for="ppSheet">শিট</label><select class="f-select" id="ppSheet"><option value="4x6">4×6 ইঞ্চি ফটো পেপার</option><option value="5x7">5×7 ইঞ্চি ফটো পেপার</option><option value="a4">A4 কাগজ</option></select></div>
+        <div class="t-canvas-wrap t-gap"><canvas id="ppSheetPv" aria-label="প্রিন্ট শিটের প্রিভিউ"></canvas></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn" id="ppSaveSheet"><i class="fa-solid fa-image" aria-hidden="true"></i> শিট JPG হিসেবে</button>
+            <button type="button" class="t-btn" id="ppSavePdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> শিট PDF হিসেবে</button>
+        </div>
+    </div>
+</div>
+</form>

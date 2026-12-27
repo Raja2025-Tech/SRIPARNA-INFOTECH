@@ -1688,3 +1688,45 @@ a.chip { text-decoration:none; }
 .hero-badges .open-status:empty, .page-hero .open-status:empty { display:inline-flex; visibility:hidden; }
 
 .page-hero .area-bn { margin-top:12px; font-size:1rem; }
+
+/* =========================================================
+   BENGALI PAGES (lang="bn-IN": /bn/..., /tips/..., Bengali tools)
+   The self-hosted fonts are Latin-only, so Bengali letters fall
+   through to the phone's own Bengali font (Noto Sans Bengali on
+   Android, Kohinoor/Bangla Sangam on Apple, Nirmala UI on Windows).
+   Negative letter-spacing breaks Bengali joined letters, so it is
+   reset, and lines get a little more height for the vowel signs.
+========================================================= */
+html:lang(bn) {
+    --f-disp: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Hind Siliguri', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Nirmala UI', 'Vrinda', system-ui, sans-serif;
+    --f-body: 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Nirmala UI', 'Vrinda', system-ui, sans-serif;
+}
+html:lang(bn) h1, html:lang(bn) h2, html:lang(bn) h3,
+html:lang(bn) .section-title, html:lang(bn) .c-title, html:lang(bn) .prose h2, html:lang(bn) .prose h3 { letter-spacing:0; line-height:1.4; }
+html:lang(bn) .prose p, html:lang(bn) .prose li, html:lang(bn) .c-desc, html:lang(bn) .faq-a { line-height:1.85; }
+html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spacing:0.02em; text-transform:none; }
+
+/* Small "English / বাংলা" switch under a hero */
+.lang-switch { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 14px; border-radius:999px; border:1px solid var(--border); background:rgba(255,255,255,0.7); font-size:0.88rem; font-weight:600; color:var(--t400); }
+.lang-switch a { color:var(--sky); }
+.lang-switch a:hover { text-decoration:underline; }
+
+/* Tips articles (_layouts/article.html) */
+.article-meta { margin-top:14px; color:var(--t600); font-size:0.9rem; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:center; }
+.article-meta i { margin-right:6px; color:var(--sky); }
+.prose .tip-steps { counter-reset:tip; list-style:none; padding-left:0; }
+.prose .tip-steps > li { counter-increment:tip; position:relative; padding:18px 20px 18px 64px; border:1px solid var(--border); border-radius:var(--r-m); background:rgba(255,255,255,0.7); }
+.prose .tip-steps > li + li { margin-top:12px; }
+.prose .tip-steps > li::before { content:counter(tip); position:absolute; left:18px; top:16px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-disp); font-weight:800; color:#fff; background:linear-gradient(135deg, var(--sky), var(--vio)); }
+.prose .tip-steps > li > strong:first-child { display:block; color:var(--t100); font-family:var(--f-disp); font-size:1.04rem; margin-bottom:4px; }
+.prose .tip-tool { display:flex; gap:12px; align-items:flex-start; padding:16px 20px; border-radius:var(--r-m); border:1px dashed rgba(0,102,255,0.35); background:rgba(0,102,255,0.04); }
+.prose .tip-tool i { color:var(--sky); margin-top:4px; font-size:1.15rem; flex:none; width:1.15em; height:1.15em; }
+.prose .tip-tool p { margin:0; }
+.toc-box { padding:18px 22px; border-radius:var(--r-m); border:1px solid var(--border); background:rgba(255,255,255,0.7); }
+.toc-box strong { display:block; margin-bottom:6px; color:var(--t100); font-family:var(--f-disp); }
+.toc-box ol { margin:0; }
+
+/* "Need" checklist on service pages */
+.check-list { list-style:none; padding:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+.check-list li { display:flex; gap:10px; align-items:flex-start; padding:14px 16px; border-radius:var(--r-s); background:rgba(255,255,255,0.75); border:1px solid var(--border); color:var(--t400); line-height:1.6; font-size:0.94rem; }
+.check-list li i { color:var(--amb); margin-top:4px; flex:none; }

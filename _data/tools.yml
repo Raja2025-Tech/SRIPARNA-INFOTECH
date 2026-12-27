@@ -25,6 +25,7 @@
   desc: "28 common problems across laptops, printers, Wi-Fi, CCTV and phones. Search in your own words, try the safe free fixes step by step, and book a visit with everything already explained."
   keys: repair troubleshoot fix slow not working hang error
 - slug: exam-photo-signature
+  bn_page: true
   cat: forms
   group: solver
   name: Exam Photo & Signature Maker
@@ -65,6 +66,7 @@
   desc: "Size a UPS, inverter or router mini-UPS for your devices and power-cut hours, or find how long your current battery will last."
   keys: ups inverter battery ah va power cut load shedding router
 - slug: net-check
+  online: true
   cat: test
   group: solver
   name: Internet Speed & IP Check
@@ -85,6 +87,7 @@
   desc: "Monthly EMI with full schedule and CSV, part-payment savings, the real cost of a \"no-cost EMI\", and what a flat interest rate really means."
   keys: loan emi no cost emi flat rate interest laptop phone
 - slug: image-compressor
+  bn_page: true
   cat: photo
   group: everyday
   name: Resize Image in KB & Compress
@@ -167,6 +170,7 @@
 
 # ---- added in the second batch ----
 - slug: pdf-unlock
+  bn_page: true
   cat: pdf
   group: everyday
   name: PDF Password Remover
@@ -217,6 +221,7 @@
   desc: "Place your signature, text, date or a tick anywhere on a PDF, page by page, and save a new PDF — no printing and scanning."
   keys: sign pdf fill form signature add text
 - slug: passport-photo
+  bn_page: true
   cat: photo
   group: solver
   name: Passport Photo Maker
@@ -577,6 +582,7 @@
   desc: "See every device on your own Wi-Fi with IP, maker and open ports. Find your DVR, NVR or printer IP, spot unknown devices and pick free fixed IPs."
   keys: ip scanner lan wifi devices connected who is using my wifi dvr nvr ip address mac vendor printer ip angry advanced
 - slug: file-transfer
+  online: true
   cat: daily
   group: everyday
   name: Phone to PC Transfer
@@ -597,6 +603,7 @@
   desc: "Remove date stamps, text, wires and unwanted objects from your own photos. Paint over them or tap a colour, and the gap is filled from around it."
   keys: remove date stamp text object eraser inpaint clean photo retouch blemish
 - slug: image-to-text
+  bn_page: true
   cat: text
   group: everyday
   name: Image to Text (OCR)

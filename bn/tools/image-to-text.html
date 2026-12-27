@@ -1,0 +1,57 @@
+---
+layout: tool
+lang: bn
+slug: image-to-text
+title: "ছবি থেকে বাংলা লেখা তুলুন (OCR) – ছবি থেকে টেক্সট, Word | Sriparna Infotech"
+description: "ছবি, স্ক্রিনশট বা স্ক্যান করা PDF থেকে বাংলা, হিন্দি বা ইংরেজি লেখা তুলে নিন। লেখা ঠিক করে কপি করুন বা Word ফাইল হিসেবে সেভ করুন। ফ্রি, কিছুই আপলোড হয় না।"
+eyebrow: "ছবি থেকে লেখা"
+h1: ছবি থেকে বাংলা লেখা তুলুন
+subtitle: "নোটিস, চিঠি, বইয়ের পাতা বা স্ক্রিনশটের ছবি দিন — লেখাটা টাইপ করা টেক্সট হয়ে যাবে, যা কপি বা এডিট করা যায়।"
+cta_title: "অনেক পাতা টাইপ করাতে হবে?"
+cta_text: "নবপল্লী, বারাসাতে আমাদের দোকানে কাগজ স্ক্যান, টাইপ আর প্রিন্টের কাজ হয়। কল বা WhatsApp করুন।"
+wa_text: "নমস্কার Sriparna Infotech, কাগজ স্ক্যান বা টাইপ করাতে চাই।"
+faqs:
+  - q: "বাংলা লেখা কতটা ঠিকঠাক পড়ে?"
+    a: "পরিষ্কার ছাপা লেখায় বেশিরভাগ শব্দ ঠিক আসে। হাতের লেখা, ঝাপসা বা বাঁকা ছবিতে ভুল বাড়ে। ব্যবহারের আগে নাম আর সংখ্যাগুলো সবসময় মিলিয়ে নিন।"
+  - q: "প্রথমবার এত সময় লাগে কেন?"
+    a: "প্রথমবার বাংলা পড়ার জন্য দরকারি ফাইল (কয়েক MB) ডাউনলোড হয়। তারপর সেটা ফোনে থেকে যায়, পরের বার তাড়াতাড়ি চলে।"
+  - q: "স্ক্যান করা PDF থেকে লেখা তোলা যায়?"
+    a: "হ্যাঁ। PDF বেছে নিলে প্রথম ৩০টা পাতা ছবির মতো পড়া হয়। লেখা Word ফাইল হিসেবেও সেভ করা যায়।"
+  - q: "ভালো ফল পেতে কী করব?"
+    a: "ভালো আলোয়, পাতা সোজা রেখে, ছায়া ছাড়া ছবি তুলুন। শুধু যে ভাষা আছে সেটাই টিক দিন, আর বিল বা তালিকার জন্য \"এক কলামের লাইন\" বেছে নিন।"
+  - q: "আমার ছবি কি আপলোড হয়?"
+    a: "না। লেখা পড়ার কাজ আপনার ফোন বা কম্পিউটারের ব্রাউজারেই হয়।"
+scripts:
+  - /assets/js/tools/bn-strings.js
+  - /assets/js/tools/pdf-open.js
+  - /assets/js/tools/docx.js
+  - /assets/js/tools/ocr-engine.js
+  - /assets/js/tools/image-to-text.js
+last_modified_at: 2026-12-27
+---
+
+<div class="t-split">
+<div class="t-panel">
+    <h2>১. ছবি, স্ক্রিনশট বা PDF দিন</h2>
+    <label class="t-drop" id="otDrop"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><strong>ছবি বা PDF বেছে নিন</strong><span>JPG, PNG, iPhone HEIC বা PDF · বা স্ক্রিনশট পেস্ট করুন (Ctrl+V)</span><input type="file" accept="image/*,.heic,.heif,application/pdf" multiple></label>
+    <div id="otPass" hidden></div>
+    <div class="t-thumbs t-gap" id="otPages"></div>
+    <h2 class="t-gap">২. ভাষা বাছুন</h2>
+    <div class="t-inline">
+        <label class="t-check"><input type="checkbox" id="ot-eng" checked> English</label>
+        <label class="t-check" lang="bn"><input type="checkbox" id="ot-ben"> বাংলা</label>
+        <label class="t-check" lang="hi"><input type="checkbox" id="ot-hin"> हिन्दी</label>
+    </div>
+    <div class="t-field"><label for="otLayout">পাতার ধরন</label><select class="f-select" id="otLayout"><option value="3">সাধারণ পাতা (চিঠি, নোটিস, বই)</option><option value="4">এক কলামের লাইন (বিল, রসিদ, তালিকা)</option><option value="6">এক টুকরো লেখা (একটা অনুচ্ছেদ, স্ক্রিনশট)</option><option value="11">ছড়ানো লেখা (পোস্টার, আইডি কার্ড, ফর্ম)</option></select></div>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="otGo" disabled><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> লেখা পড়ুন</button><button type="button" class="t-btn" id="otClear"><i class="fa-solid fa-trash" aria-hidden="true"></i> মুছুন</button></div>
+    <div class="t-meter" aria-hidden="true"><span id="otBar"></span></div>
+    <p class="t-note" id="otMsg" aria-live="polite"></p>
+</div>
+<div class="t-panel">
+    <h2>৩. আপনার লেখা</h2>
+    <label class="sr-only" for="otText">ছবি থেকে পড়া লেখা</label>
+    <textarea class="f-input" id="otText" rows="16" placeholder="লেখা এখানে আসবে। কপি করার আগে ঠিক করে নিতে পারেন।"></textarea>
+    <p class="t-note" id="otStats"></p>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="otCopy" disabled><i class="fa-solid fa-copy" aria-hidden="true"></i> কপি</button><button type="button" class="t-btn" id="otDoc" disabled><i class="fa-solid fa-file-word" aria-hidden="true"></i> Word হিসেবে সেভ</button><button type="button" class="t-btn" id="otTxt" disabled><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> .txt সেভ</button></div>
+</div>
+</div>

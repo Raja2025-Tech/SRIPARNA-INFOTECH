@@ -1,0 +1,198 @@
+---
+title: Website Design in Barasat for Schools, Clubs, Clinics & Shops | Sriparna Infotech
+description: Website design and online systems in Barasat — business websites, online admission forms, UPI fee receipts, staff and student portals. See the Dreamer Swimming Foundation project, then talk to a local team.
+wa_msg: "Hello Sriparna Infotech, I'd like a website for my business / organisation."
+last_modified_at: 2026-12-27
+---
+
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <link rel="canonical" href="https://sriparnainfotech.com/website-design">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sriparnainfotech.com/website-design">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description" content="{{ page.description }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "Service",
+      "@id": "https://sriparnainfotech.com/website-design#service",
+      "name": "Website Design and Online Systems",
+      "serviceType": "Website design and development",
+      "url": "https://sriparnainfotech.com/website-design",
+      "description": {{ page.description | jsonify }},
+      "provider": {"@id": "https://sriparnainfotech.com/#business"},
+      "areaServed": [
+        {"@type": "Place", "name": "Barasat"},
+        {"@type": "Place", "name": "Nabapally"},
+        {"@type": "Place", "name": "Madhyamgram"},
+        {"@type": "Place", "name": "New Barrackpore"},
+        {"@type": "Place", "name": "Kolkata"}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Website Design", "item": "https://sriparnainfotech.com/website-design"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sriparnainfotech.com/website-design#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "What kind of websites do you build?", "acceptedAnswer": {"@type": "Answer", "text": "Websites and online systems for local schools, clubs, clinics, institutes and shops — from a simple page with your services, hours and WhatsApp button to online admission forms, fee receipts and separate logins for students and staff."}},
+        {"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many pages and features you need. Tell us what you want on a call or WhatsApp and we will explain the options and give you a written quote before any work starts."}},
+        {"@type": "Question", "name": "Can I see a website you have built?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dreamer Swimming Foundation in Barasat runs its website, online admission, UPI fee receipts, QR attendance and staff portal on a system we designed, built and still maintain. Details are on our Our Work page."}},
+        {"@type": "Question", "name": "Will the website work on mobile phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most of your visitors will open it on a phone, so every page is designed for phones first and also works on tablets and computers."}},
+        {"@type": "Question", "name": "Who looks after the website after it goes live?", "acceptedAnswer": {"@type": "Answer", "text": "We can keep looking after it — updates, fixes and changes — the same local team you can call. Hosting is on reliable free or low-cost platforms, which we explain before you decide."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+{% include ambient.html %}
+
+{% include site-nav.html %}
+
+<main id="main-content">
+
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">Websites &amp; Online Systems</p>
+            <h1>Website Design in Barasat</h1>
+            <p class="subtitle">A website that brings you enquiries, and online forms, receipts and portals that save your office hours every week — built and looked after by a local team you can call.</p>
+            <div class="hero-buttons">
+                <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event', 'generate_lead', { 'event_category': 'Contact', 'event_label': 'Website Design Call', 'value': 1 });"><i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to Us</a>
+                <a href="{% include wa-url.html %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'generate_lead', { 'event_category': 'Contact', 'event_label': 'Website Design WhatsApp', 'value': 1 });"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="wd-what">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <div class="eyebrow">What We Build</div>
+                <h2 id="wd-what" class="section-title">From a Simple Page to a Full Online Office</h2>
+            </div>
+            <div class="card-grid">
+                <article class="glass reveal">
+                    <div class="c-icon i-sky" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+                    <h3 class="c-title">Business Website</h3>
+                    <p class="c-desc">Your services, photos, hours, map and a WhatsApp button, written so people searching in your area can find you on Google.</p>
+                </article>
+                <article class="glass vio reveal d1">
+                    <div class="c-icon i-vio" aria-hidden="true"><i class="fa-solid fa-file-signature"></i></div>
+                    <h3 class="c-title">Online Forms</h3>
+                    <p class="c-desc">Admission, registration and enquiry forms with photo upload, that produce a filled PDF in the same layout as your paper form.</p>
+                </article>
+                <article class="glass em reveal d2">
+                    <div class="c-icon i-em" aria-hidden="true"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3 class="c-title">Fees &amp; Receipts</h3>
+                    <p class="c-desc">UPI payment checking and money receipts in the same layout as your bill book.</p>
+                </article>
+                <article class="glass amb reveal d3">
+                    <div class="c-icon i-amb" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
+                    <h3 class="c-title">Member &amp; Staff Portals</h3>
+                    <p class="c-desc">Separate logins for members, students, parents and staff, with attendance, notices and reminders.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="wd-example">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <div class="eyebrow">Example</div>
+                <h2 id="wd-example" class="section-title">Dreamer Swimming Foundation, Barasat</h2>
+                <p class="section-lede">A swimming institute on Barrackpore – Barasat Road. Sriparna Infotech designed, developed and maintains its website, student portal and staff portal.</p>
+            </div>
+            <ul class="check-list">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Website with programs, batch timings, live pool status, notice board and photo magazine; installs like an app.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>The paper admission form, online, with photo and age-proof upload and a filled PDF.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>UPI fees checked against the bank statement in one paste, and receipts in the bill-book layout.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>QR attendance at the pool that counts only within 20 metres; parents see the history.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Daily autopilot for membership expiry, fee and meeting reminders, and an office summary email.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Separate student and staff logins, an activity log and data erasure on request.</span></li>
+            </ul>
+            <div class="hero-buttons" style="justify-content:center; margin-top:26px;">
+                <a class="btn btn-primary" href="https://dreamerswimmingfoundation.org/" target="_blank" rel="noopener" aria-label="Visit the Dreamer Swimming Foundation website"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit the website</a>
+                <a class="btn btn-ghost" href="/our-work"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Read the full project</a>
+            </div>
+            <p class="section-lede" style="text-align:center; margin-top:22px;">This website, with its <a href="/digital-tools">{{ site.data.tools | size }} free Digital Tools</a>, is also built and run in-house.</p>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="wd-process">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <div class="eyebrow">The Process</div>
+                <h2 id="wd-process" class="section-title">How We Work With You</h2>
+            </div>
+            <ul class="timeline-list" style="max-width:720px; margin-left:auto; margin-right:auto;">
+                <li><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><div><strong>1. Tell us what you need</strong> — On a call, on WhatsApp or at our Nabapally shop. Bring your paper forms, bill book or notice board if you want them online.</div></li>
+                <li><i class="fa-solid fa-list" aria-hidden="true"></i><div><strong>2. Options in plain language</strong> — We explain what each option does, where it will be hosted and what it costs, and give you a written quote.</div></li>
+                <li><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><div><strong>3. Build and check together</strong> — You see the pages on your own phone and ask for changes before anything goes live.</div></li>
+                <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><strong>4. Launch and look after it</strong> — We put it live and can keep it updated and running, so you always have someone local to call.</div></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="wd-faq">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 id="wd-faq" class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item"><summary class="faq-q">What kind of websites do you build?</summary><div class="faq-a">Websites and online systems for local schools, clubs, clinics, institutes and shops — from a simple page with your services, hours and WhatsApp button to online admission forms, fee receipts and separate logins for students and staff.</div></details>
+                <details class="faq-item"><summary class="faq-q">How much does a website cost?</summary><div class="faq-a">It depends on how many pages and features you need. Tell us what you want on a call or WhatsApp and we will explain the options and give you a written quote before any work starts.</div></details>
+                <details class="faq-item"><summary class="faq-q">Can I see a website you have built?</summary><div class="faq-a">Yes. Dreamer Swimming Foundation in Barasat runs its website, online admission, UPI fee receipts, QR attendance and staff portal on a system we designed, built and still maintain. Details are on our Our Work page.</div></details>
+                <details class="faq-item"><summary class="faq-q">Will the website work on mobile phones?</summary><div class="faq-a">Yes. Most of your visitors will open it on a phone, so every page is designed for phones first and also works on tablets and computers.</div></details>
+                <details class="faq-item"><summary class="faq-q">Who looks after the website after it goes live?</summary><div class="faq-a">We can keep looking after it — updates, fixes and changes — the same local team you can call. Hosting is on reliable free or low-cost platforms, which we explain before you decide.</div></details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="contact-cta-banner reveal">
+                <h2>Talk to Us About Your Website</h2>
+                <p>Tell us what you need. We'll explain the options in plain language — no jargon.</p>
+                <div class="hero-btns">
+                    <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Website Design Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call +91 70038 72122</a>
+                    <a href="{% include wa-url.html %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Website Design WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% include site-footer.html %}
+
+<script src="/assets/js/reviews-config.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+<script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+</body>
+</html>
