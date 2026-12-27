@@ -1,0 +1,135 @@
+---
+lang: bn
+title: কম্পিউটার, ল্যাপটপ, CCTV আর প্রিন্টারের টিপস (বাংলায়) | Sriparna Infotech
+description: বাংলায় সহজ টিপস — CCTV কেনার আগে কী দেখবেন, ল্যাপটপ স্লো হলে কী করবেন, নতুন কম্পিউটার কেনার গাইড, প্রিন্টারে কাগজ আটকালে কী করবেন। বারাসাতের টেকনিশিয়ানদের লেখা।
+wa_msg: "নমস্কার Sriparna Infotech, আপনাদের টিপস পড়ে যোগাযোগ করছি।"
+last_modified_at: 2026-12-27
+---
+
+<!DOCTYPE html>
+<html lang="bn-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+    <link rel="stylesheet" href="/assets/css/tools.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <link rel="canonical" href="https://sriparnainfotech.com/tech-tips">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="bn_IN">
+    <meta property="og:url" content="https://sriparnainfotech.com/tech-tips">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description" content="{{ page.description }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+{%- assign arts = site.pages | where: "layout", "article" | sort: "date" | reverse %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "CollectionPage",
+      "@id": "https://sriparnainfotech.com/tech-tips#page",
+      "url": "https://sriparnainfotech.com/tech-tips",
+      "name": "কম্পিউটার, ল্যাপটপ, CCTV আর প্রিন্টারের টিপস",
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "bn-IN",
+      "isPartOf": {"@id": "https://sriparnainfotech.com/#website"},
+      "publisher": {"@id": "https://sriparnainfotech.com/#business"},
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ arts | size }},
+        "itemListElement": [{% for a in arts %}
+          {"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ a.h1 | jsonify }}, "url": "{{ site.url }}{{ a.url | remove: '.html' }}"}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "হোম", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": "টিপস", "item": "https://sriparnainfotech.com/tech-tips"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+{% include ambient.html %}
+
+{% include site-nav.html %}
+
+<main id="main-content">
+
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">বাংলায় টিপস</p>
+            <h1>কম্পিউটার, CCTV আর প্রিন্টারের টিপস</h1>
+            <p class="subtitle">দোকানে রোজ যে প্রশ্নগুলো শুনি, তার সহজ উত্তর — কেনার আগে কী দেখবেন, আর ছোটখাটো সমস্যা বাড়িতেই কীভাবে ঠিক করবেন।</p>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="card-grid">
+                {%- for a in arts %}
+                <article class="glass{% cycle '', ' vio', ' em', ' amb' %} reveal">
+                    <span class="c-tag t-sky">{{ a.eyebrow }}</span>
+                    <h2 class="c-title">{{ a.h1 }}</h2>
+                    <p class="c-desc">{{ a.subtitle }}</p>
+                    <a href="{{ a.url | remove: '.html' }}" class="c-link cl-sky">পড়ুন · {{ a.read_min }} মিনিট <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                </article>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 class="section-title">বাংলায় ফ্রি টুল</h2>
+            </div>
+            <div class="tools-grid compact">
+                {%- for t in site.data.tools -%}{%- if t.bn_page %}
+                <a class="glass tool-card {{ t.accent }}" href="/bn/tools/{{ t.slug }}">
+                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
+                    <span class="tool-card-name">{{ t.bn }}</span>
+                    <span class="tool-card-bn" lang="en">{{ t.name }}</span>
+                </a>
+                {%- endif -%}{%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="contact-cta-banner reveal">
+                <h2>নিজে না পারলে আমরা আছি</h2>
+                <p>বারাসাত, নবপল্লী, মধ্যমগ্রাম আর আশেপাশে কম্পিউটার, ল্যাপটপ, CCTV, প্রিন্টার আর মোবাইলের কাজ। ডায়াগনসিস ফ্রি, রোজ সকাল ৮টা থেকে রাত ১০টা।</p>
+                <div class="hero-btns">
+                    <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tips Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন +91 70038 72122</a>
+                    <a href="{% include wa-url.html %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tips WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp করুন</a>
+                </div>
+            </div>
+            <p class="t-center"><a class="btn btn-ghost" href="/bn/laptop-cctv-service-barasat"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> বারাসাতে ল্যাপটপ ও CCTV সার্ভিস</a></p>
+        </div>
+    </section>
+
+</main>
+
+{% include site-footer.html %}
+
+<script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+</body>
+</html>

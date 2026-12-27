@@ -1,16 +1,24 @@
 <!-- Service call-to-action shown under every free tool (tools/ pages and
      the /digital-tools hub). Params: title, text, wa (pre-filled WhatsApp
-     message). Tools that build a richer message (CCTV planner, problem
+     message), bn (true on Bengali pages: Bengali defaults and labels). Tools that build a richer message (CCTV planner, problem
      solver) have their own "send on WhatsApp" button inside the tool too. -->
+{%- if include.bn -%}
+{%- assign wa_msg = include.wa | default: "নমস্কার Sriparna Infotech, আপনাদের ডিজিটাল টুলস দেখে যোগাযোগ করছি, একটু সাহায্য দরকার।" -%}
+{%- assign cta_title = include.title | default: "সারানো বা লাগানোর দরকার?" -%}
+{%- assign cta_text = include.text | default: "বারাসাতে আমাদের টেকনিশিয়ানরা কম্পিউটার, ল্যাপটপ, CCTV, প্রিন্টার আর মোবাইলের কাজ করেন। কল বা WhatsApp করুন — রোজ সকাল ৮টা থেকে রাত ১০টা খোলা।" -%}
+{%- else -%}
 {%- assign wa_msg = include.wa | default: "Hi Sriparna Infotech, I found you through your Digital Tools page and need help." -%}
+{%- assign cta_title = include.title | default: "Need it fixed or installed?" -%}
+{%- assign cta_text = include.text | default: "Our technicians in Barasat handle computers, laptops, CCTV, printers and mobiles. Call or WhatsApp us — open every day, 8 AM to 10 PM." -%}
+{%- endif -%}
 <section class="section tool-cta-section">
     <div class="container">
         <div class="contact-cta-banner reveal">
-            <h2>{{ include.title | default: "Need it fixed or installed?" }}</h2>
-            <p>{{ include.text | default: "Our technicians in Barasat handle computers, laptops, CCTV, printers and mobiles. Call or WhatsApp us — open every day, 8 AM to 10 PM." }}</p>
+            <h2>{{ cta_title }}</h2>
+            <p>{{ cta_text }}</p>
             <div class="hero-btns">
-                <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tool CTA Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call +91 70038 72122</a>
-                <a href="https://wa.me/917003872122?text={{ wa_msg | url_encode | replace: "+", "%20" }}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tool CTA WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
+                <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tool CTA Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> {% if include.bn %}কল করুন{% else %}Call{% endif %} +91 70038 72122</a>
+                <a href="{% include wa-url.html msg=wa_msg %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Tool CTA WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {% if include.bn %}WhatsApp করুন{% else %}WhatsApp Us{% endif %}</a>
             </div>
         </div>
     </div>

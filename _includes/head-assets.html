@@ -16,10 +16,21 @@
 <meta name="ICBM" content="22.7253453, 88.4560981">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/webp" href="/favicon.webp">
+{%- comment -%} The Digital Tools (hub, category pages, every tool page, Bengali
+     tools) install as their own app, "SI Tools" (tools.webmanifest); every other
+     page installs the business app (manifest.webmanifest). {%- endcomment -%}
+{%- if page.layout == "tool" or page.layout == "tool-category" or page.app == "tools" %}
+<link rel="manifest" href="/tools.webmanifest">
+<meta name="application-name" content="SI Tools">
+<meta name="apple-mobile-web-app-title" content="SI Tools">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/assets/img/app/tools-180.png">
+{%- else %}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="application-name" content="SRIPARNA INFOTECH">
 <meta name="apple-mobile-web-app-title" content="SRIPARNA INFOTECH">
+{%- endif %}
 
 <meta property="og:site_name" content="Sriparna Infotech">
 <meta property="og:locale" content="en_IN">

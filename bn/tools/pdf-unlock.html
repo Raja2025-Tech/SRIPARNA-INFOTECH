@@ -1,0 +1,54 @@
+---
+layout: tool
+lang: bn
+slug: pdf-unlock
+title: "PDF-এর পাসওয়ার্ড সরান – ব্যাংক স্টেটমেন্ট, e-Aadhaar PDF আনলক | Sriparna Infotech"
+description: "যে PDF খোলার অনুমতি আপনার আছে, তার পাসওয়ার্ড সরান: ব্যাংক স্টেটমেন্ট, e-Aadhaar, স্যালারি স্লিপ আর বিল। একবার পাসওয়ার্ড দিয়ে পাসওয়ার্ড ছাড়া কপি সেভ করুন। ফোনেই চলে, কিছুই আপলোড হয় না।"
+eyebrow: "PDF পাসওয়ার্ড সরানো"
+h1: PDF থেকে পাসওয়ার্ড সরান
+subtitle: "ব্যাংক স্টেটমেন্ট, e-Aadhaar আর স্যালারি স্লিপ প্রতিবার পাসওয়ার্ড চায়। এখানে একবার পাসওয়ার্ড দিন, তারপর এমন কপি সেভ করুন যা সরাসরি খোলে।"
+cta_title: "কাগজ প্রিন্ট বা পাঠাতে হবে?"
+cta_text: "নবপল্লী, বারাসাতে আমাদের দোকানে কাগজ প্রিন্ট, স্ক্যান আর ইমেল করে দেওয়া হয়।"
+wa_text: "নমস্কার Sriparna Infotech, একটা PDF নিয়ে সাহায্য দরকার।"
+faqs:
+  - q: "পাসওয়ার্ড না জানলে কি PDF খোলা যাবে?"
+    a: "না। যে পাসওয়ার্ডে ফাইলটা খোলেন, সেটা একবার লিখতে হবে। তারপর টুলটা পাসওয়ার্ড ছাড়া একটা কপি সেভ করে। এটা পাসওয়ার্ড আন্দাজ করে না বা ভাঙে না, তাই শুধু যে ফাইল খোলার অনুমতি আপনার আছে তাতেই কাজ করে।"
+  - q: "e-Aadhaar PDF-এর পাসওয়ার্ড কী?"
+    a: "নামের প্রথম ৪টা অক্ষর বড় হাতের ইংরেজিতে, তারপর জন্মের সাল। যেমন নাম RAHUL আর জন্ম ১৯৯৫ হলে পাসওয়ার্ড RAHU1995।"
+  - q: "আমার ফাইল আর পাসওয়ার্ড কি কোথাও যায়?"
+    a: "না। ফাইল আর পাসওয়ার্ড দুটোই আপনার ফোন বা কম্পিউটারে থাকে, কোথাও পাঠানো হয় না।"
+scripts:
+  - /assets/js/tools/bn-strings.js
+  - /assets/js/tools/pdf-lock.js
+last_modified_at: 2026-12-27
+---
+
+<div class="t-split" id="plTool" data-mode="unlock">
+    <div class="t-panel">
+        <label class="t-drop" id="plDrop">
+            <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+            <strong>লক করা PDF বেছে নিন</strong>
+            <span>বা এখানে টেনে আনুন</span>
+            <input type="file" accept="application/pdf,.pdf">
+        </label>
+        <p class="t-note" id="plFile"></p>
+        <div id="plState"></div>
+        <div class="t-grid">
+            <div class="t-field span-all" id="plPassW"><label for="plPass">PDF-এর পাসওয়ার্ড</label><input class="f-input" type="password" id="plPass" data-pw autocomplete="off" spellcheck="false" placeholder="যে পাসওয়ার্ডে ফাইলটা খোলেন"><small>বড় হাতের আর ছোট হাতের অক্ষর আলাদা ধরা হয়।</small></div>
+            <label class="t-check span-all"><input type="checkbox" id="plShow"> পাসওয়ার্ড দেখান</label>
+        </div>
+        <div class="t-actions"><button type="button" class="t-btn primary" id="plGo" disabled><i class="fa-solid fa-unlock" aria-hidden="true"></i> পাসওয়ার্ড সরান</button></div>
+        <p class="t-note" id="plMsg" aria-live="polite"></p>
+        <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> আপনার ফাইল আর পাসওয়ার্ড এই ফোনেই থাকে।</p>
+    </div>
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>ফলাফল</h2>
+        <div id="plOut"><p class="t-note">পাসওয়ার্ড ছাড়া PDF এখানে আসবে।</p></div>
+        <h3>সাধারণত যে পাসওয়ার্ড হয়</h3>
+        <ul class="t-list">
+            <li><b>e-Aadhaar:</b> নামের প্রথম ৪টা অক্ষর বড় হাতের ইংরেজিতে + জন্মের সাল, যেমন RAHU1995</li>
+            <li><b>ব্যাংক স্টেটমেন্ট:</b> প্রায়ই জন্মতারিখ DDMMYYYY হিসেবে, বা নামের অক্ষর + সংখ্যা। ব্যাংকের ইমেলে লেখা থাকে।</li>
+            <li><b>স্যালারি স্লিপ / Form 16:</b> সাধারণত বড় হাতের PAN নম্বর বা কর্মচারী আইডি</li>
+        </ul>
+    </div>
+</div>

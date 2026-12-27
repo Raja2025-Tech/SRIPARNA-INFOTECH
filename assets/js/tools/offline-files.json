@@ -1,0 +1,27 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  The files the "Save tools for offline use" button on /digital-tools puts in
+  the service worker's "si-tools" cache: every tool page (English and
+  Bengali, extensionless as visitors open them), the hub and category pages,
+  the tools' scripts and styles, and the self-hosted libraries they load.
+  Generated on every build, so new tools are included automatically. The two
+  big on-device AI models (assets/vendor/selfie, assets/vendor/ocr, ~26 MB)
+  are left out; they are cached the first time someone uses them online.
+{%- endcomment -%}
+{%- assign v = site.time | date: '%Y%m%d%H%M%S' -%}
+{%- capture files -%}
+/digital-tools
+{%- for c in site.data.tool_cats %}|/{{ c.slug }}{% endfor -%}
+{%- for p in site.pages -%}{%- if p.layout == "tool" -%}|{{ p.url | remove: ".html" }}{%- endif -%}{%- endfor -%}
+|/assets/css/tools.css|/assets/css/theme.css|/assets/css/icons.css|/assets/js/site.js
+{%- for f in site.static_files -%}
+{%- if f.path contains "/assets/js/tools/" and f.extname == ".js" -%}|{{ f.path }}{%- endif -%}
+{%- if f.path contains "/assets/vendor/" -%}{%- unless f.path contains "/selfie/" or f.path contains "/ocr/" -%}
+{%- if f.extname == ".js" or f.extname == ".mjs" or f.extname == ".wasm" or f.extname == ".woff2" or f.extname == ".json" -%}|{{ f.path }}{%- endif -%}
+{%- endunless -%}{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{"version": "{{ v }}", "files": {{ files | split: "|" | jsonify }}}

@@ -1,0 +1,82 @@
+---
+layout: tool
+lang: bn
+slug: image-compressor
+title: "ছবির সাইজ KB-তে কমান – ২০KB, ৫০KB, ১০০KB, DPI বদলান | Sriparna Infotech"
+description: "ফোনেই ছবির সাইজ ২০ KB, ৫০ KB, ১০০ KB বা যেকোনো KB-তে কমান। সর্বনিম্ন সাইজ, পিক্সেল বা cm-এ মাপ, ২০০/৩০০ DPI, ওয়াটারমার্ক আর JPG/PNG/WebP বদল। অনেক ছবি একসাথে, কিছুই আপলোড হয় না।"
+eyebrow: "ছবির টুল"
+h1: ছবির সাইজ KB-তে ছোট করুন
+subtitle: "অনলাইন ফর্মে ছবি আপলোড বা WhatsApp-এ পাঠানোর জন্য যে সাইজ লাগে, সেই সাইজে ছবি বানান। অনেক ছবি একসাথে বেছে সব একবারে ডাউনলোড করুন।"
+cta_title: "অনেক কাগজ স্ক্যান করতে হবে?"
+cta_text: "নবপল্লী, বারাসাতে আমাদের দোকানে অনলাইন ফর্মের জন্য কাগজ স্ক্যান, প্রিন্ট আর তৈরি করে দেওয়া হয়। কল বা WhatsApp করুন।"
+wa_text: "নমস্কার Sriparna Infotech, কাগজপত্র স্ক্যান করে ফর্মের জন্য তৈরি করতে সাহায্য দরকার।"
+faqs:
+  - q: "ছবি ১০০ KB-র নিচে কীভাবে আনব?"
+    a: "ছবি বেছে \"টার্গেট সাইজ\" ঘরে ১০০ লিখুন আর \"ছোট করুন\" চাপুন। টুলটা ধাপে ধাপে JPG কোয়ালিটি কমিয়ে ফাইলটা ঠিক ১০০ KB-র নিচে আনে, যতটা সম্ভব পরিষ্কার রেখে।"
+  - q: "ফর্মে লেখা আছে ছবি ২০ KB থেকে ৫০ KB-র মধ্যে হতে হবে। কী করব?"
+    a: "\"টার্গেট সাইজ\" ঘরে ৫০ আর \"সর্বনিম্ন সাইজ\" ঘরে ২০ লিখুন। টুলটা এমন কোয়ালিটি বেছে নেয় যাতে সাইজ ওই সীমার মধ্যে পড়ে। ছবি খুব সাধারণ হলে ২০ KB-তে পৌঁছাতে ফাইলে নিরাপদে ফাঁকা ডেটা যোগ করে, ছবি বদলায় না।"
+  - q: "ফর্মের জন্য ছবি ২০০ বা ৩০০ DPI কীভাবে করব?"
+    a: "\"ফাইলে লেখা DPI\" থেকে ২০০ বা ৩০০ বেছে নিন। অথবা \"প্রিন্ট সাইজ\" বেছে cm-এ মাপ লিখুন, তাহলে ওই DPI-তে ঠিক যত পিক্সেল লাগে তত পিক্সেলের ছবি হবে। DPI-র মান JPG ফাইলের ভেতরে লেখা থাকে, ফর্ম আর প্রিন্টার সেটাই পড়ে।"
+  - q: "ছোট করলে ছবি কি ঝাপসা হয়ে যাবে?"
+    a: "ফাইল অনেক ছোট করলে কিছু খুঁটিনাটি সবসময় কমে, তবে টুলটা সীমার মধ্যে সবচেয়ে ভালো কোয়ালিটি রাখে। খুব ছোট সীমা হলে পিক্সেল মাপও কমিয়ে দিন, তাতে ছবি বেশি পরিষ্কার থাকে।"
+  - q: "আমার ছবি কি কোথাও আপলোড হয়?"
+    a: "না। সব কাজ আপনার ফোন বা কম্পিউটারের ব্রাউজারেই হয়। সেভ করা ছবিতে ফোনের মডেল বা GPS লোকেশনের মতো লুকোনো তথ্যও থাকে না।"
+scripts:
+  - /assets/js/tools/bn-strings.js
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/image-compressor.js
+last_modified_at: 2026-12-27
+---
+
+<div class="t-panel">
+    <label class="t-drop" id="icDrop">
+        <i class="fa-solid fa-images" aria-hidden="true"></i>
+        <strong>ছবি বেছে নিন</strong>
+        <span>বা এখানে টেনে আনুন · JPG, PNG, WebP</span>
+        <input type="file" accept="image/*" multiple id="icFile">
+    </label>
+    <div class="t-actions t-gap ic-presets" aria-label="এক চাপে সাইজ">
+        <button type="button" class="t-btn" data-ic="20">২০ KB-র নিচে</button><button type="button" class="t-btn" data-ic="50">৫০ KB-র নিচে</button><button type="button" class="t-btn" data-ic="100">১০০ KB-র নিচে</button><button type="button" class="t-btn" data-ic="200">২০০ KB-র নিচে</button><button type="button" class="t-btn" data-ic="500">৫০০ KB-র নিচে</button><button type="button" class="t-btn" data-ic="1000">১ MB-র নিচে</button>
+        <button type="button" class="t-btn" data-ic=",long,1600">WhatsApp HD</button><button type="button" class="t-btn" data-ic=",exact,1080,1080">Instagram চৌকো</button><button type="button" class="t-btn" data-ic=",exact,1280,720">YouTube থাম্বনেইল</button><button type="button" class="t-btn" data-ic="300,long,1920">ওয়েবসাইট (1920 px)</button>
+    </div>
+    <div class="t-grid three t-gap">
+        <div class="t-field">
+            <label for="icMode">মাপ বদল</label>
+            <select class="f-select" id="icMode">
+                <option value="none">পিক্সেল মাপ একই থাকবে</option><option value="long">লম্বা দিকের মাপ</option><option value="exact">নির্দিষ্ট চওড়া × উচ্চতা</option><option value="pct">শতাংশ</option><option value="print">প্রিন্ট সাইজ (cm / ইঞ্চি)</option>
+            </select>
+        </div>
+        <div class="t-field" id="icLongW" hidden><label for="icLong">লম্বা দিক (px)</label><input class="f-input" type="number" id="icLong" value="1280" min="50" max="8000" inputmode="numeric"></div>
+        <div class="t-field" id="icPctW" hidden><label for="icPct">শতাংশ</label><input class="f-input" type="number" id="icPct" value="50" min="5" max="200" inputmode="numeric"></div>
+        <div class="t-field" id="icExW" hidden><label for="icW">চওড়া × উচ্চতা (px)</label><div class="t-inline"><input class="f-input" type="number" id="icW" value="600" min="10" inputmode="numeric" aria-label="চওড়া"><span class="t-unit">×</span><input class="f-input" type="number" id="icH" value="800" min="10" inputmode="numeric" aria-label="উচ্চতা"></div></div>
+        <div class="t-field span-all" id="icPrW" hidden><label for="icPrW2">প্রিন্ট সাইজ</label><div class="t-inline"><input class="f-input" type="number" id="icPrW2" value="3.5" step="0.1" min="0.5" aria-label="চওড়া"><span class="t-unit">×</span><input class="f-input" type="number" id="icPrH" value="4.5" step="0.1" min="0.5" aria-label="উচ্চতা"><select class="f-select" id="icPrU" aria-label="একক"><option value="cm">cm</option><option value="in">ইঞ্চি</option></select></div></div>
+        <div class="t-field">
+            <label for="icFmt">কোন ফরম্যাটে</label>
+            <select class="f-select" id="icFmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
+        </div>
+        <div class="t-field">
+            <label for="icTarget">টার্গেট সাইজ (KB)</label>
+            <input class="f-input" type="number" id="icTarget" value="100" min="5" max="20000" inputmode="numeric">
+            <small>ফাঁকা রাখলে নিচের কোয়ালিটি অনুযায়ী হবে</small>
+        </div>
+        <div class="t-field"><label for="icMin">সর্বনিম্ন সাইজ (KB, দরকার হলে)</label><input class="f-input" type="number" id="icMin" min="0" max="20000" inputmode="numeric" placeholder="যেমন 20"><small>ফর্মে "20 থেকে 50 KB-র মধ্যে" লেখা থাকলে</small></div>
+        <div class="t-field"><label for="icDpi">ফাইলে লেখা DPI</label><select class="f-select" id="icDpi"><option value="">যেমন আছে</option><option value="72">72</option><option value="96">96</option><option value="150">150</option><option value="200">200</option><option value="300">300</option><option value="600">600</option></select><small>কিছু ফর্ম আর প্রিন্টার এটা দেখে</small></div>
+        <div class="t-field">
+            <label for="icQ">কোয়ালিটি <span id="icQv">80</span>%</label>
+            <input type="range" class="t-range" id="icQ" min="10" max="100" value="80">
+        </div>
+        <div class="t-field" id="icFitW" hidden><label for="icFit">আকার না মিললে</label><select class="f-select" id="icFit"><option value="cover">কেটে পুরো ভরাট</option><option value="contain">ভেতরে বসান (সাদা ধার)</option><option value="stretch">টেনে বড় করুন</option></select></div>
+        <div class="t-field"><label for="icWm">ওয়াটারমার্কের লেখা (দরকার হলে)</label><input class="f-input" id="icWm" maxlength="40" placeholder="যেমন দোকানের নাম বা ফোন"></div>
+        <div class="t-field"><label for="icWmPos">ওয়াটারমার্ক কোথায়</label><select class="f-select" id="icWmPos"><option value="br">নিচে ডান দিকে</option><option value="c">মাঝখানে (বড়, হালকা)</option><option value="tile">পুরো ছবি জুড়ে</option></select></div>
+        <div class="t-field"><label for="icName">ফাইলের নাম</label><select class="f-select" id="icName"><option value="orig">আগের নাম + মাপ</option><option value="seq">নম্বর দিয়ে (photo-01, photo-02…)</option></select></div>
+    </div>
+    <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> সেভ করা ছবিতে ফোনের মডেল বা GPS লোকেশনের মতো লুকোনো তথ্য থাকে না, তাই পাঠানো নিরাপদ।</p>
+    <div class="t-actions">
+        <button type="button" class="t-btn primary" id="icGo" disabled><i class="fa-solid fa-compress" aria-hidden="true"></i> ছোট করুন</button>
+        <button type="button" class="t-btn" id="icZip" disabled><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> সব ডাউনলোড (ZIP)</button>
+        <button type="button" class="t-btn" id="icAll" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> একটা একটা করে ডাউনলোড</button>
+        <button type="button" class="t-btn" id="icClear" disabled><i class="fa-solid fa-trash" aria-hidden="true"></i> মুছুন</button>
+    </div>
+    <p class="t-note" id="icMsg" aria-live="polite"></p>
+    <div class="t-thumbs" id="icList"></div>
+</div>

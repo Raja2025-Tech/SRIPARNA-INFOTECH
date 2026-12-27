@@ -1,0 +1,122 @@
+---
+layout: tool
+lang: bn
+slug: exam-photo-signature
+title: "পরীক্ষার ফর্মের ছবি ও সই – ২০-৫০ KB, ২০০×২৩০ পিক্সেল | Sriparna Infotech"
+description: "চাকরি বা পরীক্ষার অনলাইন ফর্মের জন্য ছবি, সই, টিপছাপ আর হাতে লেখা ঘোষণা ঠিক মাপে বানান। নোটিসের লেখা পেস্ট করলেই পিক্সেল, KB আর ফরম্যাট পড়ে নেয়, সই পরিষ্কার করে। ফ্রি, ফোনেই চলে।"
+eyebrow: "ফর্মের ছবি ও সই"
+h1: পরীক্ষার ফর্মের জন্য ছবি ও সই
+subtitle: "নোটিসে ছবি বা সইয়ের মাপের যে লাইনটা আছে, সেটা পেস্ট করুন। টুলটা পিক্সেল, KB আর ফরম্যাট পড়ে নিয়ে ঠিক মাপের ফাইল বানিয়ে দেয়।"
+cta_title: "অনলাইন ফর্ম পূরণে সাহায্য চান?"
+cta_text: "নবপল্লী, বারাসাতে আমাদের দোকানে ছবি, সই আর কাগজপত্র স্ক্যান করে ঠিক মাপে তৈরি করে দেওয়া হয়। কল বা WhatsApp করুন।"
+wa_text: "নমস্কার Sriparna Infotech, অনলাইন ফর্মের ছবি ও সই তৈরিতে সাহায্য দরকার।"
+faqs:
+  - q: "ফর্মে লেখা \"ছবি ২০ KB থেকে ৫০ KB, ২০০ x ২৩০ পিক্সেল\"। কীভাবে বানাব?"
+    a: "নোটিসের ওই লাইনটা পেস্ট করে \"নিয়ম পড়ুন\" চাপুন, অথবা চওড়া ২০০, উচ্চতা ২৩০, সর্বনিম্ন ২০ আর সর্বোচ্চ ৫০ নিজে লিখুন। ছবি বেছে, ডান দিকে ঠিক জায়গায় বসিয়ে \"ফাইল বানান\" চাপুন।"
+  - q: "সই সাদা কাগজে কালো দেখাবে কীভাবে?"
+    a: "সাদা কাগজে কালো বা নীল কালিতে সই করে ছবি তুলুন, তারপর \"সই পরিষ্কার করুন\" আর \"সইয়ের চারপাশ নিজে কাটুন\" টিক দিন। কাগজ সাদা আর কালি গাঢ় হয়ে যায়।"
+  - q: "ব্যাংকের পরীক্ষার মাপ কত?"
+    a: "সাম্প্রতিক IBPS-ধাঁচের নোটিসে ছবি ২০০ × ২৩০ পিক্সেল (২০–৫০ KB), সই ১৪০ × ৬০ পিক্সেল (১০–২০ KB), টিপছাপ ২৪০ × ২৪০ পিক্সেল (২০–৫০ KB) আর হাতে লেখা ঘোষণা ৮০০ × ৪০০ পিক্সেল (৫০–১০০ KB), সব JPG। নিজের নোটিসের সঙ্গে অবশ্যই মিলিয়ে নিন।"
+  - q: "আমার ছবি কি আপলোড হয়?"
+    a: "না। সব কাজ আপনার ফোন বা কম্পিউটারেই হয়, ছবি কোথাও যায় না।"
+scripts:
+  - /assets/js/tools/bn-strings.js
+  - /assets/js/tools/image-engine.js
+  - /assets/js/tools/exam-photo.js
+last_modified_at: 2026-12-27
+---
+
+<div class="t-split">
+    <div class="t-panel">
+        <div class="t-tabs" role="tablist" aria-label="কী বানাচ্ছেন?">
+            <button type="button" class="t-tab" role="tab" id="tab-make" aria-controls="pan-make" aria-selected="true">ফর্মের ছবি / সই</button>
+            <button type="button" class="t-tab" role="tab" id="tab-sheet" aria-controls="pan-sheet" aria-selected="false" tabindex="-1">পাসপোর্ট ছবির প্রিন্ট শিট</button>
+        </div>
+
+        <label class="t-drop" id="epDrop">
+            <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+            <strong>ছবি বেছে নিন বা চেপে তুলুন</strong>
+            <span>JPG, PNG বা WebP · আপনার ফোনেই থাকে</span>
+            <input type="file" accept="image/*" id="epFile">
+        </label>
+
+        <div id="pan-make" role="tabpanel" aria-labelledby="tab-make">
+            <h3>১. কী বানাবেন?</h3>
+            <div class="t-seg" role="radiogroup" aria-label="কীসের ছবি">
+                <input type="radio" name="kind" id="k-photo" value="photo" checked><label for="k-photo">ছবি</label>
+                <input type="radio" name="kind" id="k-sign" value="signature"><label for="k-sign">সই</label>
+                <input type="radio" name="kind" id="k-thumb" value="thumb"><label for="k-thumb">টিপছাপ</label>
+                <input type="radio" name="kind" id="k-decl" value="declaration"><label for="k-decl">হাতে লেখা ঘোষণা</label>
+            </div>
+
+            <h3>২. নোটিসের নিয়ম</h3>
+            <div class="t-field">
+                <label for="epRule">নোটিস থেকে মাপের নিয়মটা পেস্ট করুন <span class="t-bn-inline" lang="en">(ইংরেজি লেখাই চলবে)</span></label>
+                <textarea class="f-textarea" id="epRule" rows="3" placeholder="যেমন: Photograph: 200 x 230 pixels, file size 20 KB to 50 KB, JPG format"></textarea>
+            </div>
+            <div class="t-actions">
+                <button type="button" class="t-btn primary" id="epRead"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> নিয়ম পড়ুন</button>
+                <select class="f-select" id="epPreset" aria-label="বা তৈরি মাপ বাছুন">
+                    <option value="">বা তৈরি মাপ বাছুন…</option>
+                    <option value="bank">ব্যাংকের পরীক্ষা (IBPS-ধাঁচ)</option>
+                    <option value="passport">পাসপোর্ট সাইজ 3.5 × 4.5 cm</option>
+                    <option value="stamp">স্ট্যাম্প সাইজ 2 × 2.5 cm</option>
+                </select>
+            </div>
+            <p id="epRuleMsg" class="t-note" aria-live="polite"></p>
+
+            <div class="t-grid three">
+                <div class="t-field"><label for="epW">চওড়া</label><input class="f-input" type="number" id="epW" min="20" max="4000" value="200" inputmode="numeric"></div>
+                <div class="t-field"><label for="epH">উচ্চতা</label><input class="f-input" type="number" id="epH" min="20" max="4000" value="230" inputmode="numeric"></div>
+                <div class="t-field"><label for="epUnit">একক</label><select class="f-select" id="epUnit"><option value="px">পিক্সেল</option><option value="cm">cm</option><option value="mm">mm</option></select></div>
+                <div class="t-field"><label for="epMin">সর্বনিম্ন (KB)</label><input class="f-input" type="number" id="epMin" min="0" max="5000" value="20" inputmode="numeric"></div>
+                <div class="t-field"><label for="epMax">সর্বোচ্চ (KB)</label><input class="f-input" type="number" id="epMax" min="1" max="5000" value="50" inputmode="numeric"></div>
+                <div class="t-field"><label for="epFmt">ফরম্যাট</label><select class="f-select" id="epFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+                <div class="t-field" id="epDpiWrap" hidden><label for="epDpi">DPI</label><input class="f-input" type="number" id="epDpi" min="72" max="600" value="200" inputmode="numeric"></div>
+            </div>
+
+            <h3>৩. ঠিকঠাক করা</h3>
+            <label class="t-check"><input type="checkbox" id="epClean"> সই পরিষ্কার করুন (সাদা কাগজ, গাঢ় কালি)</label>
+            <label class="t-check"><input type="checkbox" id="epTrim"> সইয়ের চারপাশ নিজে কাটুন (ফাঁকা কাগজ বাদ)</label>
+            <label class="t-check"><input type="checkbox" id="epWhite"> ম্যাড়মেড়ে বা ধূসর ব্যাকগ্রাউন্ড উজ্জ্বল করুন (ছবি)</label>
+            <div class="t-grid t-gap">
+                <div class="t-field"><label for="epBri">উজ্জ্বলতা <span id="epBriV">0</span></label><input type="range" class="t-range" id="epBri" min="-40" max="40" value="0"></div>
+                <div class="t-field"><label for="epCon">কনট্রাস্ট <span id="epConV">0</span></label><input type="range" class="t-range" id="epCon" min="-40" max="40" value="0"></div>
+            </div>
+            <label class="t-check"><input type="checkbox" id="epStamp"> নিচে নাম ও তারিখ যোগ করুন</label>
+            <div class="t-grid" id="epStampFields" hidden>
+                <div class="t-field"><label for="epName">নাম</label><input class="f-input" id="epName" maxlength="40" autocomplete="name"></div>
+                <div class="t-field"><label for="epDate">ছবি তোলার তারিখ</label><input class="f-input" type="date" id="epDate"></div>
+            </div>
+        </div>
+
+        <div id="pan-sheet" role="tabpanel" aria-labelledby="tab-sheet" hidden>
+            <h3>প্রিন্ট শিট</h3>
+            <p class="t-sub">দোকানে বা বাড়িতে এক শিটে অনেকগুলো পাসপোর্ট ছবি প্রিন্ট করুন। ওপরে ছবি বেছে, ডান দিকে কেটে নিয়ে প্রিন্ট করুন।</p>
+            <div class="t-grid">
+                <div class="t-field"><label for="shSize">ছবির মাপ</label><select class="f-select" id="shSize"><option value="35x45">পাসপোর্ট 3.5 × 4.5 cm</option><option value="20x25">স্ট্যাম্প 2 × 2.5 cm</option><option value="51x51">US ভিসা 5.1 × 5.1 cm</option></select></div>
+                <div class="t-field"><label for="shPaper">কাগজ</label><select class="f-select" id="shPaper"><option value="a4">A4</option><option value="4x6">4 × 6 ইঞ্চি ফটো পেপার</option></select></div>
+            </div>
+            <label class="t-check"><input type="checkbox" id="shBorder" checked> কাটার জন্য সরু বর্ডার</label>
+            <div class="t-actions"><button type="button" class="t-btn primary" id="shPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> শিট প্রিন্ট</button></div>
+            <p class="t-note" id="shInfo"></p>
+        </div>
+    </div>
+
+    <div class="t-panel t-sticky">
+        <h2>কাটা ও ফলাফল</h2>
+        <p class="t-sub">ছবিটা টেনে ঠিক জায়গায় আনুন, স্লাইডারে জুম করুন।</p>
+        <div class="t-canvas-wrap t-guide-wrap"><canvas id="epCanvas" width="300" height="345" aria-label="কাটার প্রিভিউ"></canvas><span class="t-guide" id="epGuide" aria-hidden="true"></span></div>
+        <label class="t-check"><input type="checkbox" id="epShowGuide" checked> মুখের দাগ দেখান (ছবি)</label>
+        <div class="t-field t-gap"><label for="epZoom">জুম</label><input type="range" class="t-range" id="epZoom" min="1" max="4" step="0.01" value="1"></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn small" id="epRotate"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> ঘোরান</button>
+            <button type="button" class="t-btn small" id="epFit"><i class="fa-solid fa-expand" aria-hidden="true"></i> পুরো ছবি ধরান</button>
+        </div>
+        <div id="epOut" class="t-gap" aria-live="polite"></div>
+        <div class="t-actions">
+            <button type="button" class="t-btn primary" id="epMake" disabled><i class="fa-solid fa-gears" aria-hidden="true"></i> ফাইল বানান</button>
+            <button type="button" class="t-btn" id="epDl" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> ডাউনলোড</button>
+        </div>
+    </div>
+</div>

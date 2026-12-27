@@ -26,7 +26,7 @@ if (!FA || !fs.existsSync(path.join(FA, "svgs"))) {
 const scan = (dir, ext) => fs.existsSync(dir)
   ? fs.readdirSync(dir).filter((f) => f.endsWith(ext)).map((f) => path.join(dir, f)) : [];
 const files = [
-  ...[ROOT, "_includes", "_layouts", "tools"].flatMap((d) => scan(path.resolve(ROOT, d), ".html")),
+  ...[ROOT, "_includes", "_layouts", "tools", "bn", "bn/tools", "tips"].flatMap((d) => scan(path.resolve(ROOT, d), ".html")),
   ...scan(path.join(ROOT, "assets", "js", "tools"), ".js"),
 ];
 const used = new Set();

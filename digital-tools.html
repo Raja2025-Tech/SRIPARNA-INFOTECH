@@ -1,4 +1,5 @@
 ---
+app: tools
 title: 60 Free Digital Tools – PDF, Photo, CCTV, GST, Wishes & More | Sriparna Infotech
 description: 60 free online tools from Sriparna Infotech, Barasat — PDF unlock and convert, Bengali image to text (OCR), passport photo with background change, IP scanner, phone to PC transfer, CCTV planner, GST bill, greeting cards in Bengali and Hindi, device tests and more.
 last_modified_at: 2026-12-26
@@ -64,6 +65,7 @@ last_modified_at: 2026-12-26
         {"@type": "Question", "name": "Are these tools free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tool on this page is free to use, with no sign-up and no limit on how often you use it."}},
         {"@type": "Question", "name": "Are my photos and documents uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tools run inside your own browser, so photos, signatures and PDFs are processed on your phone or computer and are never sent to us or to anyone else."}},
         {"@type": "Question", "name": "Do the tools work on a mobile phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All tools are built for phones first and also work on tablets and computers, in Chrome, Safari, Edge and Firefox."}},
+        {"@type": "Question", "name": "Can I use the tools without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, most of them. Tap Save for offline use on this page once while you are online, or install SI Tools on your home screen. The internet speed check and phone-to-PC transfer always need a connection, and Image to Text and the automatic background remover work offline after you have used them once online."}},
         {"@type": "Question", "name": "Can I get help if a tool says I need a repair or installation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sriparna Infotech in Barasat services computers, laptops, CCTV, printers and mobiles. Call +91 70038 72122 or message us on WhatsApp, every day from 8 AM to 10 PM."}}
       ]
     }
@@ -100,6 +102,42 @@ last_modified_at: 2026-12-26
                 {%- endfor %}
             </nav>
             <p class="t-center t-note"><span class="t-unique"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span> marks tools built from our customers' real problems that you won't find on other tool sites.</p>
+
+            <div class="t-panel app-card" id="appCard" data-build="{{ site.time | date: '%Y%m%d%H%M%S' }}">
+                <div class="app-card-head">
+                    <img src="/assets/img/app/tools-192.png" width="64" height="64" alt="" loading="lazy">
+                    <div>
+                        <h2>Use the tools like an app</h2>
+                        <p>Put <strong>SI Tools</strong> on your home screen and save the tools on your phone, so most of them work even without internet.</p>
+                        <p lang="bn" class="t-bn-inline">হোম স্ক্রিনে অ্যাপের মতো রাখুন — একবার সেভ করলে বেশিরভাগ টুল নেট ছাড়াও চলবে।</p>
+                    </div>
+                </div>
+                <div class="t-actions">
+                    <button type="button" class="t-btn primary" id="appInstall" hidden><i class="fa-solid fa-download" aria-hidden="true"></i> Install app</button>
+                    <button type="button" class="t-btn" id="appSave"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save for offline use</button>
+                </div>
+                <p class="t-note" id="appHow" hidden></p>
+                <div class="t-meter" id="appBarWrap" hidden aria-hidden="true"><span id="appBar"></span></div>
+                <p class="t-note" id="appMsg" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section hub-bn" aria-labelledby="h-bn">
+        <div class="container">
+            <div class="tools-group-head">
+                <h2 id="h-bn" class="section-title hub-h" lang="bn"><i class="fa-solid fa-globe" aria-hidden="true"></i> বাংলায় টুল</h2>
+                <a class="t-btn hub-all" href="/bn/laptop-cctv-service-barasat" lang="bn">বাংলায় আমাদের সার্ভিস <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="tools-grid compact">
+                {%- for t in site.data.tools -%}{%- if t.bn_page %}
+                <a class="glass tool-card {{ t.accent }}" href="/bn/tools/{{ t.slug }}" lang="bn" data-q="{{ t.name | downcase | escape }} {{ t.bn | escape }} bangla bengali">
+                    <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
+                    <span class="tool-card-name">{{ t.bn }}</span>
+                    <span class="tool-card-bn" lang="en">{{ t.name }}</span>
+                </a>
+                {%- endif -%}{%- endfor %}
+            </div>
         </div>
     </section>
 
@@ -113,7 +151,7 @@ last_modified_at: 2026-12-26
             <div class="tools-grid">
                 {%- for t in site.data.tools -%}{%- if t.cat == c.key %}
                 <a class="glass tool-card {{ t.accent }}" href="/tools/{{ t.slug }}" data-q="{{ t.name | downcase | escape }} {{ t.desc | downcase | escape }} {{ t.tag | downcase | escape }} {{ t.keys | downcase | escape }} {{ t.bn | escape }} {{ c.name | downcase | escape }}">
-                    {% if t.group == "solver" %}<span class="t-unique t-onlyhere"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span>{% else %}<span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>{% endif %}
+                    {% if t.online %}<span class="t-online" title="Needs an internet connection"><i class="fa-solid fa-wifi" aria-hidden="true"></i> Needs internet</span>{% endif %}{% if t.group == "solver" %}<span class="t-unique t-onlyhere"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span>{% else %}<span class="c-tag t-{{ t.accent }}">{{ t.tag }}</span>{% endif %}
                     <span class="c-icon i-{{ t.accent }}" aria-hidden="true"><i class="fa-solid fa-{{ t.icon }}"></i></span>
                     <span class="tool-card-name">{{ t.name }}</span>
                     <span class="tool-card-bn" lang="bn">{{ t.bn }}</span>
@@ -137,6 +175,7 @@ last_modified_at: 2026-12-26
                 <details class="faq-item"><summary class="faq-q">Are these tools free?</summary><div class="faq-a">Yes. Every tool on this page is free to use, with no sign-up and no limit on how often you use it.</div></details>
                 <details class="faq-item"><summary class="faq-q">Are my photos and documents uploaded anywhere?</summary><div class="faq-a">No. The tools run inside your own browser, so photos, signatures and PDFs are processed on your phone or computer and are never sent to us or to anyone else.</div></details>
                 <details class="faq-item"><summary class="faq-q">Do the tools work on a mobile phone?</summary><div class="faq-a">Yes. All tools are built for phones first and also work on tablets and computers, in Chrome, Safari, Edge and Firefox.</div></details>
+                <details class="faq-item"><summary class="faq-q">Can I use the tools without internet?</summary><div class="faq-a">Yes, most of them. Tap Save for offline use on this page once while you are online, or install SI Tools on your home screen. The internet speed check and phone-to-PC transfer always need a connection, and Image to Text and the automatic background remover work offline after you have used them once online.</div></details>
                 <details class="faq-item"><summary class="faq-q">Can I get help if a tool says I need a repair or installation?</summary><div class="faq-a">Yes. Sriparna Infotech in Barasat services computers, laptops, CCTV, printers and mobiles. Call +91 70038 72122 or message us on WhatsApp, every day from 8 AM to 10 PM.</div></details>
             </div>
         </div>
@@ -148,5 +187,6 @@ last_modified_at: 2026-12-26
 
 <script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 <script src="/assets/js/tools/hub.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+<script src="/assets/js/tools/app.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </body>
 </html>

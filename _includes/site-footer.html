@@ -15,7 +15,7 @@
             <a href="/" class="foot-logo" aria-label="Sriparna Infotech, home">{% include logo.html %}</a>
             <p class="foot-desc">A unit of Shreya Trading (MSME Udyam registered). Local computer, laptop, CCTV, printer and mobile hardware service for Barasat and nearby areas since 2016.</p>
             <div class="foot-socials">
-                <a href="https://wa.me/917003872122" class="f-social" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                <a href="{% include wa-url.html %}" class="f-social" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
                 <a href="https://www.facebook.com/share/1D6FbNspum/" class="f-social" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
                 <a href="https://www.instagram.com/sriparna.infotech" class="f-social" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
                 <a href="https://g.page/r/CV5im1gWlR9eEBM/review" class="f-social" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
@@ -31,9 +31,13 @@
                 <li><a href="/cctv-installation">CCTV Installation</a></li>
                 <li><a href="/printer-service">Printer Maintenance &amp; Toner</a></li>
                 <li><a href="/mobile-service">Mobile Hardware Service</a></li>
+                <li><a href="/amc-annual-maintenance">Annual Maintenance (AMC)</a></li>
+                <li><a href="/website-design">Website Design</a></li>
+                <li><a href="/bn/laptop-cctv-service-barasat" lang="bn" hreflang="bn">বাংলায়: ল্যাপটপ ও CCTV সার্ভিস</a></li>
                 <li><a href="/about">Our Story</a></li>
                 <li><a href="/our-work">Our Work</a></li>
                 <li><a href="/digital-tools">Free Digital Tools</a></li>
+                <li><a href="/tech-tips">Tech Tips (বাংলা)</a></li>
             </ul>
         </div>
 
@@ -91,7 +95,7 @@
   at that corner, so it cannot overlap another CTA. There is no cookie
   consent banner anywhere on this site to collide with either.
 {% endcomment %}
-<a href="https://wa.me/917003872122" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+<a href="{% include wa-url.html %}" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
    onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Floating WhatsApp Click','value':1});">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
 </a>
