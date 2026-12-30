@@ -1,0 +1,87 @@
+---
+layout: tool
+slug: pdf-watermark-remover
+title: PDF Watermark Remover – Remove Text, Logo & Draft Watermarks Free | Sriparna Infotech
+description: 'Remove watermarks from your own PDF: CONFIDENTIAL, DRAFT, SAMPLE, logo, "Scanned with" and trial-app marks. See before and after, keep the text sharp and editable. Free, no upload, works on phone.'
+eyebrow: PDF Watermark Remover
+h1: Remove a Watermark from a PDF
+subtitle: The tool finds the watermark in your PDF — tilted text, a faded logo, a DRAFT or CONFIDENTIAL stamp, an app's "made with" line — and removes only that, so the rest of every page stays exactly as it was.
+bn: নিজের PDF থেকে ওয়াটারমার্ক মুছুন — লেখা, লোগো, DRAFT/CONFIDENTIAL, সব পাতা থেকে একসাথে।
+cta_title: Need a clean copy printed?
+cta_text: Printing, scanning and PDF help for shops, students and offices at our Nabapally, Barasat shop.
+wa_text: Hi Sriparna Infotech, I need help with a PDF document.
+scripts:
+  - /assets/js/tools/pdf-open.js
+  - /assets/js/tools/pdf-watermark-engine.js
+  - /assets/js/tools/pdf-watermark.js
+faqs:
+  - q: Which watermarks can it remove?
+    a: Watermarks that were added to a PDF as their own object — tilted or see-through text like CONFIDENTIAL, DRAFT, SAMPLE or COPY, a faded logo on every page, watermarks added by Word, Acrobat or online PDF sites, watermark layers and stamps, and lines such as "Scanned with" or "Made with" an app. The text, tables and pictures of your document stay untouched and the text stays selectable.
+  - q: Why is the watermark still there on my scanned PDF?
+    a: In a scanned PDF every page is a photo, so the watermark is part of the picture itself, not a separate thing that can be lifted off. For a light grey watermark, use "Clean scanned pages" — it whitens light marks and keeps dark text and coloured stamps or signatures. A dark watermark printed over the text cannot be removed cleanly by any tool without damaging the text.
+  - q: The tool found nothing. What can I do?
+    a: Type a word of the watermark in "Remove other text" and press Find — it searches every page, even when the watermark is split into single letters. If it still finds nothing, the watermark is inside a picture; try "Clean scanned pages".
+  - q: Can I remove a watermark from any PDF?
+    a: Use it for your own documents, such as your own draft, a file you made in a trial app, or a scan of your own papers. Removing a watermark from someone else's paid, copyrighted or official document (a certificate, a sample, a government stamp) is not allowed, and an official watermark often shows that a document is genuine.
+  - q: My PDF has a password. Will it work?
+    a: Yes. Type its password once and the tool opens the file on your device. A PDF that only blocks printing or copying opens without a password.
+  - q: Is my PDF uploaded?
+    a: No. The PDF is opened, cleaned and saved in your browser. Nothing is sent to any server.
+last_modified_at: 2026-12-30
+---
+
+<div class="t-split" id="wmTool">
+    <div class="t-panel">
+        <label class="t-drop" id="wmDrop">
+            <i class="fa-solid fa-file-circle-xmark" aria-hidden="true"></i>
+            <strong>Choose a PDF</strong>
+            <span>or drop it here</span>
+            <input type="file" accept="application/pdf,.pdf">
+        </label>
+        <div id="wmPass" class="t-gap" hidden></div>
+        <p class="t-note" id="wmInfo"></p>
+
+        <div id="wmFound" hidden>
+            <h2 class="t-h">Found in this PDF</h2>
+            <p class="t-note" id="wmFoundNote"></p>
+            <div class="wm-list" id="wmList"></div>
+            <div class="t-field t-gap">
+                <label for="wmText">Remove other text <small>(type a word of the watermark)</small></label>
+                <div class="t-inline"><input class="f-input" id="wmText" placeholder="e.g. CONFIDENTIAL, Scanned with" autocomplete="off" spellcheck="false"><button type="button" class="t-btn" id="wmFind"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find</button></div>
+            </div>
+            <div class="t-actions"><button type="button" class="t-btn primary" id="wmGo" disabled><i class="fa-solid fa-eraser" aria-hidden="true"></i> Remove watermark</button></div>
+        </div>
+        <p class="t-note" id="wmMsg" aria-live="polite"></p>
+        <div id="wmOut"></div>
+
+        <details class="wm-scan" id="wmScan" hidden>
+            <summary><i class="fa-solid fa-image" aria-hidden="true"></i> Watermark is part of a scanned page?</summary>
+            <p class="t-note">In a scan the watermark is part of the photo. This cleaner whitens light grey marks and keeps dark text, and coloured stamps and signatures if you choose. The pages become pictures, so text can no longer be selected.</p>
+            <div class="t-grid">
+                <div class="t-field"><label for="wmStr">Whiten marks lighter than <span id="wmStrV">78</span>%</label><input type="range" class="t-range" id="wmStr" min="50" max="95" value="78"></div>
+                <div class="t-field"><label for="wmDpi">Quality</label><select class="f-select" id="wmDpi"><option value="150">150 DPI – smaller file</option><option value="200" selected>200 DPI – forms, WhatsApp</option><option value="300">300 DPI – printing</option></select></div>
+                <label class="t-check span-all"><input type="checkbox" id="wmInk" checked> Keep coloured ink (blue signature, red or green stamp)</label>
+            </div>
+            <div class="t-actions">
+                <button type="button" class="t-btn" id="wmScanPrev"><i class="fa-solid fa-eye" aria-hidden="true"></i> Preview this page</button>
+                <button type="button" class="t-btn primary" id="wmScanGo"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Clean all pages</button>
+            </div>
+        </details>
+        <p class="t-warn"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> For your own documents only. Don't remove watermarks from someone else's paid, copyrighted or official papers.</p>
+    </div>
+
+    <div class="t-panel t-sticky" aria-live="polite">
+        <h2>Preview</h2>
+        <div class="t-seg wm-view" role="radiogroup" aria-label="Show">
+            <input type="radio" name="wmView" id="wmVb" value="before"><label for="wmVb">Before</label>
+            <input type="radio" name="wmView" id="wmVa" value="after" checked><label for="wmVa">After</label>
+        </div>
+        <div class="t-canvas-wrap wm-canvas" id="wmCanvas"><p class="t-note">Choose a PDF to see its pages here.</p></div>
+        <div class="t-inline wm-pager">
+            <button type="button" class="t-btn" id="wmPrev" aria-label="Previous page" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <span id="wmPage">–</span>
+            <button type="button" class="t-btn" id="wmNext" aria-label="Next page" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Your PDF never leaves this device.</p>
+    </div>
+</div>

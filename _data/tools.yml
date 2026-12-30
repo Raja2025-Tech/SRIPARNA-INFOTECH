@@ -210,6 +210,16 @@
   tag: DOCX
   desc: "Convert a PDF to an editable Word file. Text, headings and paragraphs are kept, and scanned pages are typed out in English, Bengali or Hindi."
   keys: pdf to word docx doc convert edit
+- slug: pdf-watermark-remover
+  cat: pdf
+  group: everyday
+  name: PDF Watermark Remover
+  bn: পিডিএফ ওয়াটারমার্ক মুছুন
+  icon: file-circle-xmark
+  accent: vio
+  tag: CLEAN
+  desc: "Remove CONFIDENTIAL, DRAFT, SAMPLE, logo and \"made with\" app watermarks from your own PDF, with a before/after preview. Text stays sharp and selectable."
+  keys: pdf watermark remover remove watermark delete erase confidential draft sample copy logo stamp camscanner trial clean wm ওয়াটারমার্ক জলছাপ मिटाएं वॉटरमार्क
 - slug: pdf-sign
   cat: pdf
   group: everyday
