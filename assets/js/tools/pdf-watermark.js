@@ -50,13 +50,14 @@
         $('#wmScan').hidden = an.scannedCount > 0 && docs === 0;
         if (!an.cands.length) $('#wmScan').open = docs > 0;
         msg(''); event('tool_pdf_watermark_open', { found: an.cands.length, scanned: an.scannedCount });
-        refresh();
+        refresh(); coverReset(true);
     });
     function reset() {
         file = bytes = an = afterBytes = scanPreview = null; $('#wmMsg').innerHTML = ''; pjOrig = pjAfter = null; page = 1;
         $('#wmFound').hidden = true; $('#wmScan').hidden = true; $('#wmOut').innerHTML = ''; $('#wmInfo').innerHTML = ''; $('#wmList').innerHTML = '';
         $('#wmCanvas').innerHTML = '<p class="t-note">Choose a PDF to see its pages here.</p>'; $('#wmPage').textContent = '–';
         $('#wmPrev').disabled = $('#wmNext').disabled = true; $('#wmGo').disabled = true;
+        coverReset(false);
     }
     /* Is each scanned page a document on white paper, or a colour photo?
        Looks at a small copy of every scanned page. */
@@ -84,8 +85,8 @@
     }
 
     /* ---------- the list ---------- */
-    const PHOTO_NOTE = '<strong>These pages are colour photos.</strong> A logo, name or mark inside a photo is part of the picture itself, so this tool cannot remove it, and it will not make a new file that looks the same. Removing a brand logo from photos you do not own is also not allowed.' +
-        '<br><span lang="bn">এই পাতাগুলো রঙিন ছবি। ছবির ভেতরের লোগো বা লেখা ছবিরই অংশ, তাই এই টুলে মোছা যায় না — একই রকম দেখতে নতুন ফাইলও বানানো হবে না।</span>';
+    const PHOTO_NOTE = '<strong>These pages are colour photos.</strong> A logo, name or mark inside a photo is part of the picture itself, so it cannot be removed automatically, and no new file that looks the same is made. For your own photos you can cover it by hand below: pick the colour next to it and paint over it.' +
+        '<br><span lang="bn">এই পাতাগুলো রঙিন ছবি। ছবির ভেতরের লোগো বা লেখা ছবিরই অংশ, তাই নিজে থেকে মোছা যায় না। নিজের ছবি হলে নিচে পাশের রং তুলে হাতে ঢেকে দিতে পারেন।</span>';
     const ICON = { text: 'fa-solid fa-font', mark: 'fa-solid fa-stamp', image: 'fa-solid fa-image', shape: 'fa-solid fa-shapes', annot: 'fa-solid fa-note-sticky', typed: 'fa-solid fa-i-cursor' };
     function list() {
         const box = $('#wmList'), note = $('#wmFoundNote');
@@ -248,5 +249,153 @@
             }
         } catch (e) { msg('The pages could not be cleaned: ' + esc(e.message), 't-warn'); }
         btn.disabled = false;
+    });
+
+    /* ---------- cover a mark by hand ----------
+       Ops are kept in page fractions (0..1), so the same strokes can be
+       replayed at screen size while editing and at the scan's own resolution
+       when saving. "Same place on every page" ops apply to all pages. */
+    const ed = $('#wmEd'), edWrap = $('#wmEdWrap');
+    let edPage = 1, edBase = null, edCanvas = null, edZoom = 1, pageOps = {}, allOps = [], hist = [], redo = [], edBusy = false;
+    const edTool = () => (document.querySelector('input[name="wmTool"]:checked') || {}).value || 'brush';
+    const edFill = () => (document.querySelector('input[name="wmFill"]:checked') || {}).value || 'color';
+    const cmsg = (t, cls) => { const m = $('#wmCoverMsg'); m.className = cls || 't-note'; m.innerHTML = t || ''; };
+    const opsFor = p => allOps.concat(pageOps[p] || []);
+    const hasOps = () => allOps.length || Object.keys(pageOps).some(k => pageOps[k].length);
+    function coverReset(show) {
+        $('#wmCover').hidden = !show; pageOps = {}; allOps = []; hist = []; redo = []; edBase = edCanvas = null; edZoom = 1;
+        $('#wmCoverOut').innerHTML = ''; cmsg(''); btnState();
+        if (show) { edPage = page; edLoad(); }
+    }
+    function btnState() {
+        $('#wmUndo').disabled = !hist.length; $('#wmRedo').disabled = !redo.length; $('#wmCoverGo').disabled = !hasOps();
+        $('#wmZv').textContent = Math.round(edZoom * 100) + '%';
+        if (an) { $('#wmEPage').textContent = 'Page ' + edPage + ' of ' + an.N; $('#wmEPrev').disabled = edPage <= 1; $('#wmENext').disabled = edPage >= an.N; }
+    }
+    async function edSource() { if (afterBytes) { if (!pjAfter) { const pj = await pdfjs(); pjAfter = await pj.getDocument({ data: afterBytes.slice() }).promise; } return pjAfter; } return pjOrig; }
+    async function edLoad() {
+        if (!pjOrig) return;
+        const src = await edSource(), pg = await src.getPage(edPage), v = pg.getViewport({ scale: 1 });
+        const long = PHONE ? 1100 : 1500, px = an.scanPx && an.scanPx[edPage - 1];
+        let sc = long / Math.max(v.width, v.height); if (px) sc = Math.min(sc, px.w / v.width); // no point editing above the scan's own pixels
+        edBase = await renderPage(src, edPage, sc);
+        await edRender(); btnState();
+    }
+    async function edRender() {
+        edCanvas = document.createElement('canvas'); edCanvas.width = edBase.width; edCanvas.height = edBase.height;
+        edCanvas.getContext('2d').drawImage(edBase, 0, 0);
+        for (const op of opsFor(edPage)) applyOp(edCanvas, op);
+        edShow();
+    }
+    function edShow(extra) {
+        ed.width = edCanvas.width; ed.height = edCanvas.height;
+        const x = ed.getContext('2d'); x.drawImage(edCanvas, 0, 0); if (extra) extra(x);
+        const fitW = Math.max(200, edWrap.clientWidth - 18);
+        ed.style.width = Math.round(Math.min(fitW, ed.width) * edZoom) + 'px'; ed.style.height = 'auto';
+    }
+    function shapePath(x, op, W, H) {
+        x.lineCap = x.lineJoin = 'round';
+        if (op.shape === 'rect') { x.fillRect(op.x * W, op.y * H, op.w * W, op.h * H); return; }
+        x.lineWidth = Math.max(1, op.size * W);
+        const p = op.pts; x.beginPath(); x.moveTo(p[0][0] * W, p[0][1] * H);
+        if (p.length === 1) x.lineTo(p[0][0] * W + 0.01, p[0][1] * H); else for (let i = 1; i < p.length; i++) x.lineTo(p[i][0] * W, p[i][1] * H);
+        x.stroke();
+    }
+    function applyOp(c, op) {
+        const W = c.width, H = c.height, x = c.getContext('2d');
+        if (op.fill === 'color') { x.save(); x.fillStyle = x.strokeStyle = op.color; shapePath(x, op, W, H); x.restore(); return; }
+        // blend: fill the shape from its surroundings
+        const m = document.createElement('canvas'); m.width = W; m.height = H;
+        const mx = m.getContext('2d'); mx.fillStyle = mx.strokeStyle = '#fff'; shapePath(mx, op, W, H);
+        const a = mx.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H);
+        for (let i = 0; i < mask.length; i++) mask[i] = a[i * 4 + 3] > 20 ? 1 : 0;
+        for (let k = 0; k < 2; k++) { const g = mask.slice(); for (let y = 1; y < H - 1; y++) for (let xx = 1; xx < W - 1; xx++) { const i = y * W + xx; if (!g[i] && (g[i - 1] || g[i + 1] || g[i - W] || g[i + W])) mask[i] = 1; } }
+        window.SIINPAINT.inpaint(c, mask, { fine: 3 });
+        m.width = m.height = 0;
+    }
+    async function addOp(op) {
+        const scope = $('#wmAll').checked ? 'all' : edPage;
+        (scope === 'all' ? allOps : (pageOps[edPage] = pageOps[edPage] || [])).push(op);
+        hist.push({ scope, op }); redo = [];
+        if (op.fill === 'blend') { cmsg('Filling from the surroundings…'); await new Promise(r => setTimeout(r, 20)); }
+        applyOp(edCanvas, op); edShow(); btnState();
+        cmsg(scope === 'all' ? 'Added on every page. Check other pages with the arrows before you save.' : '');
+    }
+    $('#wmUndo').addEventListener('click', async () => {
+        const h = hist.pop(); if (!h) return; const list = h.scope === 'all' ? allOps : pageOps[h.scope]; list.splice(list.lastIndexOf(h.op), 1);
+        redo.push(h); if (h.scope !== 'all' && h.scope !== edPage) { edPage = h.scope; await edLoad(); } else await edRender(); btnState();
+    });
+    $('#wmRedo').addEventListener('click', async () => {
+        const h = redo.pop(); if (!h) return; (h.scope === 'all' ? allOps : (pageOps[h.scope] = pageOps[h.scope] || [])).push(h.op);
+        hist.push(h); if (h.scope !== 'all' && h.scope !== edPage) { edPage = h.scope; await edLoad(); } else await edRender(); btnState();
+    });
+    $('#wmZIn').addEventListener('click', () => { edZoom = Math.min(4, edZoom * 1.5); edShow(); btnState(); });
+    $('#wmZOut').addEventListener('click', () => { edZoom = Math.max(1, edZoom / 1.5); edShow(); btnState(); });
+    $('#wmEPrev').addEventListener('click', () => { if (edPage > 1) { edPage--; edLoad(); } });
+    $('#wmENext').addEventListener('click', () => { if (an && edPage < an.N) { edPage++; edLoad(); } });
+    $('#wmSize').addEventListener('input', e => { $('#wmSizeV').textContent = e.target.value; });
+    document.querySelectorAll('input[name="wmTool"]').forEach(r => r.addEventListener('change', () => { edWrap.classList.toggle('move', edTool() === 'move'); edWrap.classList.toggle('pick', edTool() === 'pick'); }));
+    const edAt = e => { const r = ed.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+    let drag = null, lastTool = 'brush';
+    ed.addEventListener('pointerdown', e => {
+        if (!edCanvas || edBusy) return; const t = edTool(); if (t === 'move') return;
+        const [fx, fy] = edAt(e);
+        if (t === 'pick') {
+            const W = edCanvas.width, H = edCanvas.height, cx = Math.round(fx * (W - 1)), cy = Math.round(fy * (H - 1));
+            const d = edCanvas.getContext('2d').getImageData(Math.max(0, cx - 2), Math.max(0, cy - 2), 5, 5).data; let r = 0, g = 0, b = 0, n = 0;
+            for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+            const hex = '#' + [r, g, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join('');
+            $('#wmColor').value = hex; $('#wmFColor').checked = true;
+            const back = lastTool === 'box' ? $('#wmTBox') : $('#wmTBrush'); back.checked = true; back.dispatchEvent(new Event('change'));
+            cmsg('Colour picked. Now paint or draw a box over the mark.', 't-ok'); return;
+        }
+        lastTool = t; ed.setPointerCapture(e.pointerId); e.preventDefault();
+        const size = +$('#wmSize').value / Math.max(200, Math.min(edWrap.clientWidth - 18, ed.width)) / edZoom; // brush size is in screen pixels
+        drag = { tool: t, start: [fx, fy], pts: [[fx, fy]], size };
+        drawPreview();
+    });
+    ed.addEventListener('pointermove', e => { if (!drag) return; const p = edAt(e); if (drag.tool === 'brush') drag.pts.push(p); else drag.end = p; drawPreview(); });
+    const finish = async () => {
+        if (!drag) return; const d = drag; drag = null;
+        const base = { fill: edFill(), color: $('#wmColor').value };
+        if (d.tool === 'box') { const e2 = d.end || d.start, x0 = Math.min(d.start[0], e2[0]), y0 = Math.min(d.start[1], e2[1]), w = Math.abs(e2[0] - d.start[0]), h = Math.abs(e2[1] - d.start[1]);
+            if (w < 0.003 || h < 0.003) { edShow(); return; } await addOp(Object.assign(base, { shape: 'rect', x: x0, y: y0, w, h })); }
+        else await addOp(Object.assign(base, { shape: 'line', size: d.size, pts: d.pts }));
+    };
+    ed.addEventListener('pointerup', finish); ed.addEventListener('pointercancel', () => { drag = null; edShow(); });
+    function drawPreview() {
+        edShow(x => {
+            const W = ed.width, H = ed.height, blend = edFill() === 'blend';
+            x.save(); x.globalAlpha = blend ? 0.45 : 1; x.fillStyle = x.strokeStyle = blend ? '#ff2a6d' : $('#wmColor').value;
+            if (drag.tool === 'box') { const e2 = drag.end || drag.start; shapePath(x, { shape: 'rect', x: Math.min(drag.start[0], e2[0]), y: Math.min(drag.start[1], e2[1]), w: Math.abs(e2[0] - drag.start[0]), h: Math.abs(e2[1] - drag.start[1]) }, W, H);
+                x.globalAlpha = 1; x.lineWidth = 2; x.strokeStyle = '#0066ff'; x.setLineDash([6, 4]); x.strokeRect(Math.min(drag.start[0], e2[0]) * W, Math.min(drag.start[1], e2[1]) * H, Math.abs(e2[0] - drag.start[0]) * W, Math.abs(e2[1] - drag.start[1]) * H); }
+            else shapePath(x, { shape: 'line', size: drag.size, pts: drag.pts }, W, H);
+            x.restore();
+        });
+    }
+    $('#wmCoverGo').addEventListener('click', async () => {
+        if (!hasOps() || edBusy) return; edBusy = true; const btn = $('#wmCoverGo'); btn.disabled = true; $('#wmCoverOut').innerHTML = '';
+        try {
+            const P = await pdflib(), srcBytes = afterBytes || bytes, src = await edSource(), lib = await P.PDFDocument.load(srcBytes, { updateMetadata: false }), out = await P.PDFDocument.create();
+            let done = 0;
+            for (let p = 1; p <= src.numPages; p++) {
+                const ops = opsFor(p);
+                if (!ops.length) { const [cp] = await out.copyPages(lib, [p - 1]); out.addPage(cp); continue; }
+                cmsg('Saving page ' + p + ' of ' + src.numPages + '…'); await new Promise(r => setTimeout(r, 0));
+                const pg = await src.getPage(p), v = pg.getViewport({ scale: 1 }), px = an.scanPx && an.scanPx[p - 1];
+                const c = await renderPage(src, p, px ? Math.min(px.w / v.width, 300 / 72) : 200 / 72);
+                for (const op of ops) applyOp(c, op);
+                const blob = await canvasBlob(c, 'image/jpeg', 0.85), img = await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+                out.addPage([v.width, v.height]).drawImage(img, { x: 0, y: 0, width: v.width, height: v.height });
+                c.width = c.height = 0; done++;
+            }
+            const data = await out.save({ useObjectStreams: true }), blob = new Blob([data], { type: 'application/pdf' }), name = baseName(file.name) + '-covered.pdf';
+            const box = $('#wmCoverOut'); box.innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>' + done + '</b><span>page' + (done > 1 ? 's' : '') + ' changed</span></div><div class="t-stat"><b>' + (src.numPages - done) + '</b><span>left as they were</span></div><div class="t-stat"><b>' + kb(blob.size) + '</b><span>new file (was ' + kb(srcBytes.length) + ')</span></div></div>';
+            const a = document.createElement('button'); a.type = 'button'; a.className = 't-btn primary'; a.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF';
+            a.addEventListener('click', () => download(blob, name)); box.appendChild(a); download(blob, name);
+            cmsg('Done. ' + done + ' page' + (done > 1 ? 's were' : ' was') + ' saved with your changes; changed pages are now pictures.', 't-ok');
+            event('tool_pdf_cover', { pages: done });
+        } catch (e) { cmsg('The PDF could not be saved: ' + esc(e.message), 't-warn'); }
+        edBusy = false; btn.disabled = !hasOps();
     });
 })();
