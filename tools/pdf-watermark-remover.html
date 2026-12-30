@@ -18,7 +18,7 @@ faqs:
   - q: Which watermarks can it remove?
     a: Watermarks that were added to a PDF as their own object — tilted or see-through text like CONFIDENTIAL, DRAFT, SAMPLE or COPY, a faded logo on every page, watermarks added by Word, Acrobat or online PDF sites, watermark layers and stamps, and lines such as "Scanned with" or "Made with" an app. The text, tables and pictures of your document stay untouched and the text stays selectable.
   - q: Why is the watermark still there on my scanned PDF?
-    a: In a scanned PDF every page is a photo, so the watermark is part of the picture itself, not a separate thing that can be lifted off. For a light grey watermark, use "Clean scanned pages" — it whitens light marks and keeps dark text and coloured stamps or signatures. A dark watermark printed over the text cannot be removed cleanly by any tool without damaging the text.
+    a: In a scanned PDF every page is a picture, so the watermark is part of the picture itself, not a separate thing that can be lifted off. For a light grey watermark on a white-paper document, use "Clean scanned pages" — it whitens light marks and keeps dark text and coloured stamps or signatures. A dark watermark over the text, or a logo inside a colour photo (such as a product catalogue), cannot be removed by this tool, and the tool tells you so instead of making a file that looks the same.
   - q: The tool found nothing. What can I do?
     a: Type a word of the watermark in "Remove other text" and press Find — it searches every page, even when the watermark is split into single letters. If it still finds nothing, the watermark is inside a picture; try "Clean scanned pages".
   - q: Can I remove a watermark from any PDF?
@@ -56,10 +56,10 @@ last_modified_at: 2026-12-30
 
         <details class="wm-scan" id="wmScan" hidden>
             <summary><i class="fa-solid fa-image" aria-hidden="true"></i> Watermark is part of a scanned page?</summary>
-            <p class="t-note">In a scan the watermark is part of the photo. This cleaner whitens light grey marks and keeps dark text, and coloured stamps and signatures if you choose. The pages become pictures, so text can no longer be selected.</p>
+            <p class="t-note">For scanned documents on white paper. In a scan the watermark is part of the picture: this cleaner whitens light grey marks and keeps dark text, and coloured stamps and signatures if you choose. Only pages that really change are replaced; colour photo pages are never touched.</p>
             <div class="t-grid">
                 <div class="t-field"><label for="wmStr">Whiten marks lighter than <span id="wmStrV">78</span>%</label><input type="range" class="t-range" id="wmStr" min="50" max="95" value="78"></div>
-                <div class="t-field"><label for="wmDpi">Quality</label><select class="f-select" id="wmDpi"><option value="150">150 DPI – smaller file</option><option value="200" selected>200 DPI – forms, WhatsApp</option><option value="300">300 DPI – printing</option></select></div>
+                <div class="t-field"><label for="wmDpi">Quality</label><select class="f-select" id="wmDpi"><option value="0" selected>Same as the scan (recommended)</option><option value="150">150 DPI – smaller file</option><option value="200">200 DPI – forms, WhatsApp</option><option value="300">300 DPI – printing (bigger file)</option></select></div>
                 <label class="t-check span-all"><input type="checkbox" id="wmInk" checked> Keep coloured ink (blue signature, red or green stamp)</label>
             </div>
             <div class="t-actions">

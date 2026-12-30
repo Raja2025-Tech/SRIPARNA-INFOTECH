@@ -41,7 +41,7 @@
         $('#icGo').disabled = true; let saved = 0, before = 0;
         for (let i = 0; i < items.length; i++) {
             const it = items[i]; $('#icMsg').textContent = 'Working on ' + (i + 1) + ' of ' + items.length + '…';
-            const [w, h] = size(it.img).map(v => Math.max(1, Math.round(v)));
+            let [w, h] = size(it.img).map(v => Math.max(1, Math.round(v)));
             const c = document.createElement('canvas'); c.width = w; c.height = h;
             const x = c.getContext('2d');
             if (fmt === 'image/jpeg' || mode() === 'exact' || mode() === 'print') { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
@@ -62,14 +62,38 @@
                 x.restore();
             }
             const minB = num($('#icMin').value, 0) * 1024;
-            let blob = target && fmt !== 'image/png' ? (await encodeToRange(c, fmt, minB, target)).blob : await toBlob(c, fmt, q);
+            let blob, shrunk = false;
+            if (target && fmt !== 'image/png') {
+                let r = await encodeToRange(c, fmt, minB, target);
+                // A phone photo squeezed into 20-50 KB at full size comes out blurry blocks or not at all.
+                // Unless the pixel size was fixed, make the picture smaller until it fits at a decent quality.
+                if ((mode() === 'none' || mode() === 'long' || mode() === 'pct') && (!r.fits || (r.quality !== null && r.quality < 0.55))) {
+                    // find the largest size that still fits at a decent quality (binary search on scale)
+                    const at = async k => {
+                        const cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+                        const s2 = document.createElement('canvas'); s2.width = cw; s2.height = ch;
+                        const x2 = s2.getContext('2d'); x2.fillStyle = '#fff'; x2.fillRect(0, 0, cw, ch); x2.imageSmoothingQuality = 'high'; x2.drawImage(c, 0, 0, cw, ch);
+                        const res = await encodeToRange(s2, fmt, minB, target); s2.width = s2.height = 0; res.w = cw; res.h = ch; return res;
+                    };
+                    let lo = Math.min(1, 160 / Math.max(w, h)), hi = 1, good = null, any = r.fits ? r : null;
+                    for (let i = 0; i < 8; i++) {
+                        const k = Math.sqrt(lo * hi), res = await at(k);
+                        if (res.fits && res.quality >= 0.55) { good = res; lo = k; } else { hi = k; if (res.fits && (!any || res.w > any.w)) any = res; }
+                        if (hi / lo < 1.06) break;
+                    }
+                    const pick = good || any;
+                    if (pick && pick.w) { r = pick; w = pick.w; h = pick.h; shrunk = true; }
+                    else if (pick) r = pick;
+                }
+                blob = r.blob;
+            } else blob = await toBlob(c, fmt, q);
             blob = await setDpi(blob, num($('#icDpi').value, 0) || (mode() === 'print' ? 300 : 0));
             if (it.out) URL.revokeObjectURL(it.outUrl);
             it.out = blob; it.outUrl = URL.createObjectURL(blob); it.name = ($('#icName').value === 'seq' ? 'photo-' + String(i + 1).padStart(2, '0') : it.file.name.replace(/\.[^.]+$/, '') + '-' + w + 'x' + h) + '.' + ext(fmt);
             before += it.file.size; saved += it.file.size - blob.size;
             const over = target && blob.size > target;
             it.el.querySelector('img').src = it.outUrl;
-            it.el.querySelector('.st').innerHTML = w + ' × ' + h + ' · <strong>' + kb(blob.size) + '</strong>' + (over ? ' <span class="t-badge warn">over target</span>' : '');
+            it.el.querySelector('.st').innerHTML = w + ' × ' + h + ' · <strong>' + kb(blob.size) + '</strong>' + (over ? ' <span class="t-badge warn">over target</span>' : '') + (shrunk ? ' <span class="t-badge">made smaller to fit</span>' : '');
             let b = it.el.querySelector('.t-btn');
             if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 't-btn'; b.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i> Download'; it.el.appendChild(b); b.addEventListener('click', () => download(it.out, it.name)); }
         }

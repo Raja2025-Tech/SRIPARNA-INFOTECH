@@ -104,7 +104,7 @@
         if (!items.length) return msg('Add a signature or text first.', 't-warn');
         $('#psSave').disabled = true; msg('Saving…');
         try {
-            const L = await pdflib(); const pdf = await L.PDFDocument.load(bytes, { ignoreEncryption: true }); const pages = pdf.getPages();
+            const L = await pdflib(); const { doc: pdf } = await window.SIT.plainPdf(bytes, file && file.name, doc && doc._sitPass); const pages = pdf.getPages();
             const cache = {};
             for (const it of items) {
                 const pg = pages[it.page - 1]; if (!pg) continue;

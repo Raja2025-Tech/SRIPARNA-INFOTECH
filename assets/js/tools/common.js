@@ -188,6 +188,23 @@
     let _pj = null;
     async function pdfjs() { if (!_pj) { _pj = await import('/assets/vendor/pdfjs/pdf.min.mjs'); _pj.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.mjs'; } return _pj; }
     async function pdflib() { await loadScript('/assets/vendor/pdf-lib.min.js'); return window.PDFLib; }
+    /* Open a PDF with pdf-lib, first removing any encryption with qpdf.
+       pdf-lib's ignoreEncryption copies still-encrypted streams, so pages of a
+       print/copy-restricted PDF (bank statements, e-Aadhaar) came out blank or
+       broken after merge, extract, organize or sign. Restriction-only PDFs open
+       without a password; for a PDF that needs one, pass it (or get a clear
+       error naming the file). Returns { doc, data }. */
+    async function plainPdf(input, name, password) {
+        const P = await pdflib(), data = input instanceof Uint8Array ? input : new Uint8Array(await input.arrayBuffer());
+        const who = name ? '"' + name + '"' : 'This PDF';
+        try { const doc = await P.PDFDocument.load(data, { updateMetadata: false }); if (!doc.isEncrypted) return { doc, data }; }
+        catch (e) { if (!/encrypt/i.test(e && e.message || '')) throw new Error(who + ' could not be opened as a PDF. It may be damaged.'); }
+        const m = await qpdf(); m.FS.writeFile('/in.pdf', data);
+        let rc = m.run(['--decrypt', '/in.pdf', '/out.pdf']);
+        if ((rc !== 0 && rc !== 3) && password) { m.FS.writeFile('/in.pdf', data); rc = m.run(['--password=' + password, '--decrypt', '/in.pdf', '/out.pdf']); }
+        if (rc === 0 || rc === 3) { const out = m.FS.readFile('/out.pdf'); return { doc: await P.PDFDocument.load(out, { updateMetadata: false }), data: out }; }
+        const err = new Error(who + ' needs its password to open. Remove the password first with our PDF Password Remover (you need it once), then try again.'); err.needsPassword = true; throw err;
+    }
     /* qpdf (WebAssembly) for real PDF encryption and decryption. */
     let _qp = null;
     async function qpdf() {
@@ -235,7 +252,7 @@
         return el.value;
     };
 
-    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, qpdf, baseName, printDoc, openHtml, today };
+    window.SIT = { PHONE, $, $$, num, inr, fmt, kb, esc, track, event, waUrl, openWa, download, copy, tabs, drop, loadImage, canvasBlob, loadScript, persist, val, share, stateOf, applyState, zip, words, pdfjs, pdflib, plainPdf, qpdf, baseName, printDoc, openHtml, today };
     tabs(document);
     wireButtons(document);
 })();

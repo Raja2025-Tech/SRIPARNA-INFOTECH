@@ -8,7 +8,7 @@
         const pj = await pdfjs(); const data = new Uint8Array(await file.arrayBuffer());
         let password, retry = false;
         for (;;) {
-            try { return await pj.getDocument({ data: data.slice(), password }).promise; }
+            try { const d = await pj.getDocument({ data: data.slice(), password }).promise; d._sitPass = password; return d; }
             catch (e) {
                 if (e && e.name === 'PasswordException') {
                     password = await askPass(retry); retry = true;
