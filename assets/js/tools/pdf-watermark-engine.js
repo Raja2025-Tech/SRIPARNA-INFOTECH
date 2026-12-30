@@ -318,7 +318,8 @@
         /* scanned pages: a big picture and no visible text of their own */
         const visText = new Array(N).fill(0);
         runs.forEach(r => { if (!r.hidden && r.text.trim()) visText[r.page] += r.text.length; });
-        images.forEach(im => { if (im.cover > 0.6 && visText[im.page] < 40) scanned[im.page] = true; });
+        const scanPx = new Array(N).fill(null); // pixel size of each scanned page's picture
+        images.forEach(im => { if (im.cover > 0.6 && visText[im.page] < 40) { scanned[im.page] = true; if (!scanPx[im.page] || im.w > scanPx[im.page].w) scanPx[im.page] = { w: im.w, h: im.h }; } });
 
         /* ---------- group into candidates ---------- */
         const cands = []; let cid = 0;
@@ -406,7 +407,7 @@
         }
         cands.forEach(c => { c.on = c.strong; });
         cands.sort((a, b) => (b.strong - a.strong) || (b.pages - a.pages));
-        return { N, scanned, scannedCount: scanned.filter(Boolean).length, cands, runs, streams, formPages: formSeen };
+        return { N, scanned, scanPx, scannedCount: scanned.filter(Boolean).length, cands, runs, streams, formPages: formSeen };
     }
 
     /* typed text: find it in every run (watermark text is often split up) */

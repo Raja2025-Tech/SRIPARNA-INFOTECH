@@ -3,7 +3,7 @@
    loaded when first needed. */
 (function () {
     'use strict';
-    const { $, num, kb, esc, download, drop, loadImage, loadScript, event } = window.SIT;
+    const { $, num, kb, esc, download, drop, loadImage, loadScript, event, plainPdf } = window.SIT;
     if (!$('#pdfOut')) return;
     const msg = t => { $('#pdfMsg').textContent = t || ''; };
     const out = $('#pdfOut');
@@ -86,12 +86,12 @@
             const { PDFDocument } = await lib(); msg('Merging…');
             const doc = await PDFDocument.create(); let pages = 0;
             for (const f of pdfs) {
-                const src = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+                const { doc: src } = await plainPdf(f, f.name);
                 (await doc.copyPages(src, src.getPageIndices())).forEach(p => { doc.addPage(p); pages++; });
             }
-            const bytes = await doc.save(); msg('');
+            const bytes = await doc.save({ useObjectStreams: true }); msg('');
             result(bytes, 'merged.pdf', '<p class="t-ok">' + pdfs.length + ' files, ' + pages + ' pages.</p>');
-        } catch (e) { fail(new Error('One of the PDFs could not be read. If it is password protected, remove the password first.')); }
+        } catch (e) { msg(''); fail(e); }
     });
 
     /* ---------- extract pages ---------- */
@@ -99,10 +99,10 @@
     drop($('#splDrop'), async files => {
         try {
             const { PDFDocument } = await lib(); splFile = files[0];
-            const d = await PDFDocument.load(await splFile.arrayBuffer(), { ignoreEncryption: true }); splCount = d.getPageCount();
+            const { doc: d } = await plainPdf(splFile, splFile.name); splCount = d.getPageCount();
             $('#splInfo').textContent = splFile.name + ' · ' + splCount + ' pages'; $('#splGo').disabled = false;
             $('#splPages').value = '1-' + splCount;
-        } catch (e) { fail(new Error('This PDF could not be opened.')); }
+        } catch (e) { fail(e.needsPassword ? e : new Error('This PDF could not be opened.')); }
     });
     function pages(spec, n) {
         const set = [];
@@ -118,7 +118,7 @@
             const { PDFDocument } = await lib();
             const idx = pages($('#splPages').value, splCount);
             if (!idx.length) return fail(new Error('Enter page numbers between 1 and ' + splCount + '.'));
-            const src = await PDFDocument.load(await splFile.arrayBuffer(), { ignoreEncryption: true });
+            const { doc: src } = await plainPdf(splFile, splFile.name);
             const doc = await PDFDocument.create();
             (await doc.copyPages(src, idx)).forEach(p => doc.addPage(p));
             result(await doc.save(), 'pages.pdf', '<p class="t-ok">' + idx.length + ' page(s) extracted.</p>');
@@ -163,7 +163,7 @@
     $('#orgGo').addEventListener('click', async () => {
         try {
             const { PDFDocument, degrees, StandardFonts, rgb } = await lib();
-            const src = await PDFDocument.load(await orgFile.arrayBuffer(), { ignoreEncryption: true });
+            const { doc: src } = await plainPdf(orgFile, orgFile.name);
             const doc = await PDFDocument.create();
             const copied = await doc.copyPages(src, orgPages.map(p => p.src));
             const font = await doc.embedFont(StandardFonts.HelveticaBold), num = $('#orgNum').value, wm = $('#orgWm').value.trim();

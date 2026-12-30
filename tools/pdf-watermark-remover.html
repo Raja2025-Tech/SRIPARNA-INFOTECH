@@ -2,7 +2,7 @@
 layout: tool
 slug: pdf-watermark-remover
 title: PDF Watermark Remover – Remove Text, Logo & Draft Watermarks Free | Sriparna Infotech
-description: 'Remove watermarks from your own PDF: CONFIDENTIAL, DRAFT, SAMPLE, logo, "Scanned with" and trial-app marks. See before and after, keep the text sharp and editable. Free, no upload, works on phone.'
+description: 'Remove watermarks from your own PDF: CONFIDENTIAL, DRAFT, SAMPLE, logo, "Scanned with" and trial-app marks, or cover a mark by hand with a picked colour. Before/after preview, text stays sharp. Free, no upload, works on phone.'
 eyebrow: PDF Watermark Remover
 h1: Remove a Watermark from a PDF
 subtitle: The tool finds the watermark in your PDF — tilted text, a faded logo, a DRAFT or CONFIDENTIAL stamp, an app's "made with" line — and removes only that, so the rest of every page stays exactly as it was.
@@ -13,12 +13,15 @@ wa_text: Hi Sriparna Infotech, I need help with a PDF document.
 scripts:
   - /assets/js/tools/pdf-open.js
   - /assets/js/tools/pdf-watermark-engine.js
+  - /assets/js/tools/inpaint.js
   - /assets/js/tools/pdf-watermark.js
 faqs:
   - q: Which watermarks can it remove?
     a: Watermarks that were added to a PDF as their own object — tilted or see-through text like CONFIDENTIAL, DRAFT, SAMPLE or COPY, a faded logo on every page, watermarks added by Word, Acrobat or online PDF sites, watermark layers and stamps, and lines such as "Scanned with" or "Made with" an app. The text, tables and pictures of your document stay untouched and the text stays selectable.
   - q: Why is the watermark still there on my scanned PDF?
-    a: In a scanned PDF every page is a photo, so the watermark is part of the picture itself, not a separate thing that can be lifted off. For a light grey watermark, use "Clean scanned pages" — it whitens light marks and keeps dark text and coloured stamps or signatures. A dark watermark printed over the text cannot be removed cleanly by any tool without damaging the text.
+    a: In a scanned PDF every page is a picture, so the watermark is part of the picture itself, not a separate thing that can be lifted off. For a light grey watermark on a white-paper document, use "Clean scanned pages" — it whitens light marks and keeps dark text and coloured stamps or signatures. A dark watermark over the text, or a logo inside a colour photo (such as a product catalogue), cannot be removed by this tool, and the tool tells you so instead of making a file that looks the same.
+  - q: Can I hide a mark by picking the background colour and painting over it?
+    a: Yes. In "Cover a mark by hand", tap Pick colour and then the page next to the mark, and paint or draw a box over it. Blend with surroundings fills the area from what is around it, which looks better on photos and textured backgrounds. Tick Same place on every page when the mark sits in the same spot on each page. Undo, redo and zoom help with small marks, and only the pages you change are replaced, so the file stays about the same size. Use it for your own documents and photos.
   - q: The tool found nothing. What can I do?
     a: Type a word of the watermark in "Remove other text" and press Find — it searches every page, even when the watermark is split into single letters. If it still finds nothing, the watermark is inside a picture; try "Clean scanned pages".
   - q: Can I remove a watermark from any PDF?
@@ -56,10 +59,10 @@ last_modified_at: 2026-12-30
 
         <details class="wm-scan" id="wmScan" hidden>
             <summary><i class="fa-solid fa-image" aria-hidden="true"></i> Watermark is part of a scanned page?</summary>
-            <p class="t-note">In a scan the watermark is part of the photo. This cleaner whitens light grey marks and keeps dark text, and coloured stamps and signatures if you choose. The pages become pictures, so text can no longer be selected.</p>
+            <p class="t-note">For scanned documents on white paper. In a scan the watermark is part of the picture: this cleaner whitens light grey marks and keeps dark text, and coloured stamps and signatures if you choose. Only pages that really change are replaced; colour photo pages are never touched.</p>
             <div class="t-grid">
                 <div class="t-field"><label for="wmStr">Whiten marks lighter than <span id="wmStrV">78</span>%</label><input type="range" class="t-range" id="wmStr" min="50" max="95" value="78"></div>
-                <div class="t-field"><label for="wmDpi">Quality</label><select class="f-select" id="wmDpi"><option value="150">150 DPI – smaller file</option><option value="200" selected>200 DPI – forms, WhatsApp</option><option value="300">300 DPI – printing</option></select></div>
+                <div class="t-field"><label for="wmDpi">Quality</label><select class="f-select" id="wmDpi"><option value="0" selected>Same as the scan (recommended)</option><option value="150">150 DPI – smaller file</option><option value="200">200 DPI – forms, WhatsApp</option><option value="300">300 DPI – printing (bigger file)</option></select></div>
                 <label class="t-check span-all"><input type="checkbox" id="wmInk" checked> Keep coloured ink (blue signature, red or green stamp)</label>
             </div>
             <div class="t-actions">
@@ -84,4 +87,41 @@ last_modified_at: 2026-12-30
         </div>
         <p class="t-ok"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Your PDF never leaves this device.</p>
     </div>
+</div>
+
+<div class="t-panel t-gap" id="wmCover" hidden>
+    <h2 class="t-h"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i> Cover a mark by hand</h2>
+    <p class="t-note">Pick the colour next to the mark, then paint or draw a box over it. <strong>Blend</strong> fills the area from its surroundings instead of one flat colour. <span lang="bn">মার্কের পাশের রং তুলে নিয়ে তার ওপর আঁকুন বা বক্স টানুন।</span></p>
+    <div class="wm-tools">
+        <div class="t-seg" role="radiogroup" aria-label="Tool">
+            <input type="radio" name="wmTool" id="wmTPick" value="pick"><label for="wmTPick"><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i> Pick colour</label>
+            <input type="radio" name="wmTool" id="wmTBrush" value="brush" checked><label for="wmTBrush"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i> Brush</label>
+            <input type="radio" name="wmTool" id="wmTBox" value="box"><label for="wmTBox"><i class="fa-solid fa-vector-square" aria-hidden="true"></i> Box</label>
+            <input type="radio" name="wmTool" id="wmTMove" value="move"><label for="wmTMove"><i class="fa-solid fa-hand" aria-hidden="true"></i> Move</label>
+        </div>
+        <div class="t-seg" role="radiogroup" aria-label="Fill with">
+            <input type="radio" name="wmFill" id="wmFColor" value="color" checked><label for="wmFColor">Colour</label>
+            <input type="radio" name="wmFill" id="wmFBlend" value="blend"><label for="wmFBlend">Blend with surroundings</label>
+        </div>
+    </div>
+    <div class="t-grid three t-gap">
+        <div class="t-field"><label for="wmColor">Colour</label><input type="color" class="wm-color" id="wmColor" value="#ffffff"></div>
+        <div class="t-field"><label for="wmSize">Brush size <span id="wmSizeV">24</span></label><input type="range" class="t-range" id="wmSize" min="4" max="120" value="24"></div>
+        <label class="t-check"><input type="checkbox" id="wmAll"> Same place on every page</label>
+    </div>
+    <div class="t-actions wm-edbar">
+        <button type="button" class="t-btn" id="wmUndo" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button>
+        <button type="button" class="t-btn" id="wmRedo" disabled><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Redo</button>
+        <button type="button" class="t-btn" id="wmZOut" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></button>
+        <span id="wmZv">100%</span>
+        <button type="button" class="t-btn" id="wmZIn" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+        <button type="button" class="t-btn" id="wmEPrev" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <span id="wmEPage">–</span>
+        <button type="button" class="t-btn" id="wmENext" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <div class="wm-edwrap" id="wmEdWrap"><canvas id="wmEd" aria-label="Page editor: paint over the mark"></canvas></div>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="wmCoverGo" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Save PDF</button></div>
+    <p class="t-note" id="wmCoverMsg" aria-live="polite"></p>
+    <div id="wmCoverOut"></div>
+    <p class="t-warn"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> For your own documents and photos only. Covering someone else's logo, name or stamp to pass their work off as yours is not allowed.</p>
 </div>

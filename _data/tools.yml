@@ -218,8 +218,8 @@
   icon: file-circle-xmark
   accent: vio
   tag: CLEAN
-  desc: "Remove CONFIDENTIAL, DRAFT, SAMPLE, logo and \"made with\" app watermarks from your own PDF, with a before/after preview. Text stays sharp and selectable."
-  keys: pdf watermark remover remove watermark delete erase confidential draft sample copy logo stamp camscanner trial clean wm ওয়াটারমার্ক জলছাপ मिटाएं वॉटरमार्क
+  desc: "Remove CONFIDENTIAL, DRAFT, SAMPLE, logo and \"made with\" app watermarks from your own PDF, or cover a mark by hand with a picked colour. Before/after preview."
+  keys: pdf watermark remover remove watermark delete erase hide cover paint colour picker confidential draft sample copy logo stamp camscanner trial clean wm ওয়াটারমার্ক জলছাপ मिटाएं वॉटरमार्क
 - slug: pdf-sign
   cat: pdf
   group: everyday
