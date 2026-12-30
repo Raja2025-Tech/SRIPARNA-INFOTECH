@@ -265,6 +265,19 @@ last_modified_at: 2026-12-27
                 <p class="c-desc">Windows OS, Office suite, antivirus, printer drivers, and general software configuration assistance.</p>
             </article>
 
+            <!-- ⑥ Websites & free tools (full width) -->
+            <article class="glass vio bento-card bc-web reveal d2">
+                <div class="c-icon i-vio"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                <div class="bc-web-text">
+                    <h3 class="c-title">Website Design &amp; Digital Tools</h3>
+                    <p class="c-desc">Websites for local shops, institutes and businesses, plus {{ site.data.tools | size }} free tools for PDFs, photos and forms.</p>
+                </div>
+                <div class="bc-web-links">
+                    <a href="/website-design" class="c-link cl-vio">Website design <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                    <a href="/digital-tools" class="c-link cl-vio">Free digital tools <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                </div>
+            </article>
+
         </div>
     </div>
 </section>
@@ -343,43 +356,9 @@ last_modified_at: 2026-12-27
 
 
 <!-- ════════════════════════════════════════════════════════
-     STATISTICS — real, verifiable numbers only
-════════════════════════════════════════════════════════ -->
-<section class="section section-alt" aria-labelledby="stats-heading">
-    <div class="container">
-
-        <div class="section-header centered reveal">
-            <div class="eyebrow">By The Numbers</div>
-            <h2 class="section-title" id="stats-heading">A Real Local Business, Not a Freelancer</h2>
-        </div>
-
-        <div class="stats-grid">
-            <div class="glass stat-card reveal">
-                <div class="stat-big">2016</div>
-                <div class="stat-caption">Founded In</div>
-            </div>
-            <div class="glass stat-card reveal d1">
-                <div class="stat-big" data-review="rating">{{ site.data.reviews.rating }}</div>
-                <div class="stat-caption">Google Rating</div>
-            </div>
-            <div class="glass stat-card reveal d2">
-                <div class="stat-big" data-review="count">{{ site.data.reviews.count }}</div>
-                <div class="stat-caption">Google Reviews</div>
-            </div>
-            <div class="glass stat-card reveal d3">
-                <div class="stat-big">7/7</div>
-                <div class="stat-caption">Days Open Weekly</div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ════════════════════════════════════════════════════════
      GOOGLE REVIEWS — real, verifiable social proof
 ════════════════════════════════════════════════════════ -->
-<section class="section" aria-labelledby="reviews-heading">
+<section class="section section-alt" aria-labelledby="reviews-heading">
     <div class="container">
 
         <div class="section-header centered reveal">
@@ -399,20 +378,12 @@ last_modified_at: 2026-12-27
             </a>
             <div class="reviews-mini-grid">
                 <div class="glass reviews-mini-card reveal d1">
-                    <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
-                    <p>Verified Google Business Profile — every rating comes from a real customer account, not a testimonial we wrote.</p>
-                </div>
-                <div class="glass reviews-mini-card reveal d2">
                     <i class="fa-solid fa-eye" aria-hidden="true"></i>
                     <p>Nothing hidden. You can read every single review, good or critical, directly on Google before you book.</p>
                 </div>
-                <div class="glass reviews-mini-card reveal d3">
+                <div class="glass reviews-mini-card reveal d2">
                     <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
                     <p>Had a service done? We'd genuinely appreciate a review — it helps other Barasat residents find honest, local service.</p>
-                </div>
-                <div class="glass reviews-mini-card reveal d4">
-                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    <p>Same business, same address, same phone number as our Google listing — full NAP consistency, nothing to second-guess.</p>
                 </div>
             </div>
         </div>
@@ -565,7 +536,7 @@ last_modified_at: 2026-12-27
                     </div>
                     <div class="f-group">
                         <label for="f-phone" class="sr-only">Phone Number</label>
-                        <input type="tel" id="f-phone" name="phone" class="f-input" placeholder="Your 10-digit Mobile Number" autocomplete="tel" inputmode="tel" maxlength="16" required aria-describedby="h-phone">
+                        <input type="tel" id="f-phone" name="phone" class="f-input" placeholder="10-digit mobile number" autocomplete="tel" inputmode="tel" maxlength="16" required aria-describedby="h-phone">
                         <span class="f-hint" id="h-phone"></span>
                     </div>
                     <div class="f-group">

@@ -7,6 +7,16 @@
 (function () {
     'use strict';
     const PHONE = '917003872122';
+    // Remember the last tools opened, for "Recently used" on /digital-tools.
+    // Kept only in this browser; paths only, never what was typed or opened.
+    (function () {
+        const p = location.pathname.replace(/\.html$/, '');
+        if (!/^\/(bn\/)?tools\/[a-z0-9-]+$/.test(p)) return;
+        try {
+            const l = JSON.parse(localStorage.getItem('si_recent') || '[]');
+            localStorage.setItem('si_recent', JSON.stringify([p].concat((Array.isArray(l) ? l : []).filter(x => x !== p)).slice(0, 8)));
+        } catch (e) {}
+    })();
     const $ = (s, r) => (r || document).querySelector(s);
     const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
     const num = (v, d) => { const n = parseFloat(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : (d === undefined ? 0 : d); };

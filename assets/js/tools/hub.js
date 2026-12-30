@@ -71,6 +71,7 @@
     function run() {
         const toks = words(q.value).filter(w => !STOP.has(w));
         const empty = !q.value.trim();
+        const rec = document.getElementById('hubRecent'); if (rec) rec.classList.toggle('searching', toks.length > 0);
         const sections = document.querySelectorAll('.hub-cat .tools-grid, .hub-bn .tools-grid');
         if (!toks.length) {
             items.forEach(it => { it.c.hidden = false; it.c.style.order = ''; it.c.classList.add('in'); });
@@ -95,6 +96,42 @@
         if (shown && !exact) { none.hidden = false; none.textContent = 'No tool matches every word. These are the closest:'; }
         else { none.hidden = shown > 0; none.textContent = noneText; }
     }
+    /* Recently used: copies of the matching cards, newest first. The list is
+       written by common.js when a tool page opens and stays in this browser. */
+    (function recent() {
+        const sec = document.getElementById('hubRecent'), grid = document.getElementById('hubRecentGrid'), clear = document.getElementById('hubRecentClear');
+        if (!sec) return;
+        let list = []; try { list = JSON.parse(localStorage.getItem('si_recent') || '[]'); } catch (e) {}
+        if (!Array.isArray(list)) return;
+        list.slice(0, 4).forEach(path => {
+            const src = cards.find(c => c.getAttribute('href') === path); if (!src) return;
+            const c = src.cloneNode(true); c.removeAttribute('data-q'); c.classList.add('in');
+            c.querySelectorAll('.c-desc, .t-open, .c-tag, .t-unique, .t-online').forEach(x => x.remove());
+            grid.appendChild(c);
+        });
+        sec.hidden = !grid.children.length;
+        clear.addEventListener('click', () => { try { localStorage.removeItem('si_recent'); } catch (e) {} sec.hidden = true; q.focus({ preventScroll: true }); });
+    })();
+
+    /* Category bar: mark the section on screen; a tap during a search clears it
+       first, because the section it points to may be filtered out. */
+    const chips = Array.from(document.querySelectorAll('.t-catchip'));
+    const mark = id => chips.forEach(c => {
+        const on = c.getAttribute('href') === '#' + id;
+        if (on && !c.classList.contains('on')) { const n = c.parentElement; if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: c.offsetLeft - n.offsetLeft - 16, behavior: 'smooth' }); }
+        c.classList.toggle('on', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+    });
+    chips.forEach(c => c.addEventListener('click', () => { if (q.value) { q.value = ''; run(); } }));
+    if ('IntersectionObserver' in window) {
+        const seen = new Set();
+        const io = new IntersectionObserver(es => {
+            es.forEach(e => { if (e.isIntersecting) seen.add(e.target.id); else seen.delete(e.target.id); });
+            const cur = chips.map(c => c.getAttribute('href').slice(1)).find(id => seen.has(id));
+            mark(cur || '');
+        }, { rootMargin: '-160px 0px -60% 0px' });
+        document.querySelectorAll('.hub-cat').forEach(s => io.observe(s));
+    }
+
     q.addEventListener('input', run);
     if (q.value) run();
 })();

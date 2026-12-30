@@ -448,3 +448,31 @@ tr.is-new td { background:#fff7ed; }
 .wm-edwrap.pick canvas { cursor:copy; }
 .t-actions.wm-edbar .t-btn { flex:0 0 auto; min-width:44px; padding-left:12px; padding-right:12px; }
 @media (max-width:560px) { .wm-edbar { gap:6px; } .wm-edbar .t-btn { font-size:0.82rem; } }
+
+/* Hub: category bar that stays under the 76px site header */
+.t-catbar { position:sticky; top:76px; z-index:40; padding:10px 24px; background:rgba(247,250,255,0.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+.t-catbar .t-catnav { flex-wrap:nowrap; justify-content:flex-start; max-width:none; overflow-x:auto; padding:2px; scrollbar-width:none; }
+.t-catbar .t-catnav::-webkit-scrollbar { display:none; }
+.t-catbar .t-catchip { flex:0 0 auto; }
+.hub-cat, .hub-app { scroll-margin-top:56px; }
+.hub-top { padding-top:28px; }
+.hub-recent { padding-top:28px; padding-bottom:0; }
+.hub-recent.searching { display:none; }
+.hub-app { padding-top:48px; padding-bottom:0; }
+.hub-applink a { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--sky); font-weight:700; }
+#appCard { scroll-margin-top:60px; }
+/* Phones: one compact row per tool (icon, name, Bengali name) */
+@media (max-width:560px) {
+    .t-catbar { padding:8px 16px; }
+    .hub-cat { padding-top:36px; padding-bottom:36px; }
+    .hub-cat .tools-grid, .hub-bn .tools-grid, .hub-recent .tools-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+    .hub-cat .tool-card, .hub-bn .tool-card, .hub-recent .tool-card { display:grid; grid-template-columns:44px minmax(0,1fr) auto; column-gap:14px; align-items:center; min-height:68px; height:auto; padding:12px 16px 12px 12px; }
+    .hub-cat .tool-card .c-icon, .hub-bn .tool-card .c-icon, .hub-recent .tool-card .c-icon { grid-column:1; grid-row:1 / 3; width:44px; height:44px; border-radius:13px; font-size:1.1rem; margin:0; }
+    .hub-cat .tool-card-name, .hub-bn .tool-card-name, .hub-recent .tool-card-name { grid-column:2; grid-row:1; align-self:end; font-size:1rem; }
+    .hub-cat .tool-card-bn, .hub-bn .tool-card-bn, .hub-recent .tool-card-bn { grid-column:2; grid-row:2; align-self:start; margin-top:2px; }
+    .hub-cat .tool-card .c-desc, .hub-cat .tool-card .t-open, .hub-cat .tool-card .c-tag { display:none; }
+    /* badges shrink to their icon; the text stays for screen readers */
+    .hub-cat .tool-card .t-onlyhere, .hub-cat .tool-card .t-online { position:static; grid-column:3; padding:6px; gap:0; font-size:0; }
+    .hub-cat .tool-card .t-onlyhere i, .hub-cat .tool-card .t-online i { font-size:0.8rem; }
+    .hub-cat .tool-card .t-online { grid-row:1; } .hub-cat .tool-card .t-onlyhere { grid-row:1 / 3; } .hub-cat .tool-card .t-online ~ .t-onlyhere { grid-row:2; }
+}

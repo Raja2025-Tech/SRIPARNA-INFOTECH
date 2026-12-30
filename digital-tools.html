@@ -88,12 +88,14 @@ last_modified_at: 2026-12-30
             <p class="subtitle">{{ site.data.tools | size }} free tools for PDFs, photos, forms, shop accounts, CCTV and computers, device tests and festival wishes — built in Barasat, working right on your phone.</p>
             <p class="t-bn" lang="bn">সব টুল ফ্রি, ফোনেই চলে। আপনার ছবি বা ফাইল কোথাও আপলোড হয় না।</p>
             <p class="t-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> No sign-up · No upload · No watermark</p>
-            <div class="t-hubsearch"><label for="hubQ" class="sr-only">Search tools</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="f-input" id="hubQ" type="search" placeholder="Search {{ site.data.tools | size }} tools — e.g. passport photo, unlock PDF, CCTV, wishes" autocomplete="off"></div>
+            <div class="t-hubsearch"><label for="hubQ" class="sr-only">Search tools</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="f-input" id="hubQ" type="search" placeholder="Search, e.g. PDF, photo" autocomplete="off"></div>
+            <p class="t-note hub-applink"><a href="#appCard"><i class="fa-solid fa-download" aria-hidden="true"></i> Install as an app or save for offline use</a></p>
             <p class="t-note" id="hubNone" hidden>No tool matches. Try another word, or call us — we may still be able to help.</p>
         </div>
     </section>
 
-    <section class="section tool-section hub-top">
+    <!-- Stays under the header while you scroll, so any category is one tap away. -->
+    <div class="t-catbar">
         <div class="container">
             <nav class="t-catnav" aria-label="Tool categories">
                 {%- for c in site.data.tool_cats -%}
@@ -101,25 +103,23 @@ last_modified_at: 2026-12-30
                 <a href="#{{ c.key }}" class="t-catchip"><i class="fa-solid fa-{{ c.icon }}" aria-hidden="true"></i> {{ c.name }} <span>{{ n }}</span></a>
                 {%- endfor %}
             </nav>
-            <p class="t-center t-note"><span class="t-unique"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span> marks tools built from our customers' real problems that you won't find on other tool sites.</p>
+        </div>
+    </div>
 
-            <div class="t-panel app-card" id="appCard" data-build="{{ site.time | date: '%Y%m%d%H%M%S' }}">
-                <div class="app-card-head">
-                    <img src="/assets/img/app/tools-192.png" width="64" height="64" alt="" loading="lazy">
-                    <div>
-                        <h2>Use the tools like an app</h2>
-                        <p>Put <strong>SI Tools</strong> on your home screen and save the tools on your phone, so most of them work even without internet.</p>
-                        <p lang="bn" class="t-bn-inline">হোম স্ক্রিনে অ্যাপের মতো রাখুন — একবার সেভ করলে বেশিরভাগ টুল নেট ছাড়াও চলবে।</p>
-                    </div>
-                </div>
-                <div class="t-actions">
-                    <button type="button" class="t-btn primary" id="appInstall" hidden><i class="fa-solid fa-download" aria-hidden="true"></i> Install app</button>
-                    <button type="button" class="t-btn" id="appSave"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save for offline use</button>
-                </div>
-                <p class="t-note" id="appHow" hidden></p>
-                <div class="t-meter" id="appBarWrap" hidden aria-hidden="true"><span id="appBar"></span></div>
-                <p class="t-note" id="appMsg" aria-live="polite"></p>
+    <section class="section tool-section hub-top">
+        <div class="container">
+            <p class="t-center t-note"><span class="t-unique"><i class="fa-solid fa-star" aria-hidden="true"></i> Only here</span> marks tools built from our customers' real problems that you won't find on other tool sites.</p>
+        </div>
+    </section>
+
+    <!-- Filled by hub.js from this browser's own history (common.js, "si_recent"). -->
+    <section class="section hub-recent" id="hubRecent" aria-labelledby="h-recent" hidden>
+        <div class="container">
+            <div class="tools-group-head">
+                <h2 id="h-recent" class="section-title hub-h"><i class="fa-solid fa-clock" aria-hidden="true"></i> Recently used</h2>
+                <button type="button" class="t-btn hub-all" id="hubRecentClear">Clear</button>
             </div>
+            <div class="tools-grid compact" id="hubRecentGrid"></div>
         </div>
     </section>
 
@@ -163,6 +163,28 @@ last_modified_at: 2026-12-30
         </div>
     </section>
     {%- endfor %}
+
+    <section class="section hub-app" aria-label="SI Tools app">
+        <div class="container">
+            <div class="t-panel app-card" id="appCard" data-build="{{ site.time | date: '%Y%m%d%H%M%S' }}">
+                <div class="app-card-head">
+                    <img src="/assets/img/app/tools-192.png" width="64" height="64" alt="" loading="lazy">
+                    <div>
+                        <h2>Use the tools like an app</h2>
+                        <p>Put <strong>SI Tools</strong> on your home screen and save the tools on your phone, so most of them work even without internet.</p>
+                        <p lang="bn" class="t-bn-inline">হোম স্ক্রিনে অ্যাপের মতো রাখুন — একবার সেভ করলে বেশিরভাগ টুল নেট ছাড়াও চলবে।</p>
+                    </div>
+                </div>
+                <div class="t-actions">
+                    <button type="button" class="t-btn primary" id="appInstall" hidden><i class="fa-solid fa-download" aria-hidden="true"></i> Install app</button>
+                    <button type="button" class="t-btn" id="appSave"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save for offline use</button>
+                </div>
+                <p class="t-note" id="appHow" hidden></p>
+                <div class="t-meter" id="appBarWrap" hidden aria-hidden="true"><span id="appBar"></span></div>
+                <p class="t-note" id="appMsg" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
 
     {% include tool-cta.html title="A tool can only go so far" text="When a tool says your device needs a technician, our team in Barasat can help. Computers, laptops, CCTV, printers and mobiles — open every day, 8 AM to 10 PM." %}
 

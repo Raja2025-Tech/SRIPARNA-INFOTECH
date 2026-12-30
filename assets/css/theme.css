@@ -640,7 +640,8 @@ button { font-family: var(--f-body); }
     grid-template-columns: repeat(6, 1fr);
     grid-template-areas:
         "comp comp comp comp cctv cctv"
-        "print print mob mob soft soft";
+        "print print mob mob soft soft"
+        "web web web web web web";
     gap:16px;
 }
 .bc-comp  { grid-area:comp; }
@@ -648,6 +649,13 @@ button { font-family: var(--f-body); }
 .bc-print { grid-area:print; }
 .bc-mob   { grid-area:mob; }
 .bc-soft  { grid-area:soft; }
+.bc-web   { grid-area:web; }
+.bento-card.bc-web { display:flex; align-items:center; gap:24px; padding:28px 34px; }
+.bc-web .c-icon { margin-bottom:0; }
+.bc-web .c-title { margin-bottom:4px; }
+.bc-web-text { flex:1; min-width:0; }
+.bc-web-links { display:flex; flex-wrap:wrap; gap:4px 24px; }
+.bc-web .c-link { margin-top:0; }
 
 .bento-card { padding:38px 34px; }
 
@@ -733,7 +741,7 @@ button { font-family: var(--f-body); }
     font-family:var(--f-disp);
     font-size:3.4rem; font-weight:800;
     letter-spacing:-0.045em; line-height:1;
-    margin-bottom:16px;
+    padding-bottom:0.16em; margin-bottom:8px;   /* background-clip:text cuts the "y" of "1 Day" without it */
     background:linear-gradient(135deg, var(--t100), var(--sky));
     -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
 }
@@ -770,29 +778,6 @@ button { font-family: var(--f-body); }
 .process-desc { font-size:0.87rem; color:var(--t400); line-height:1.65; }
 
 /* =========================================================
-   STATISTICS — big real numbers, dedicated section
-========================================================= */
-.stats-grid {
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:16px;
-}
-.stat-card {
-    padding:38px 24px; text-align:center;
-}
-.stat-card .stat-big {
-    font-family:var(--f-disp);
-    font-size:clamp(2.2rem, 4vw, 3rem);
-    font-weight:800; letter-spacing:-0.04em; line-height:1;
-    margin-bottom:12px;
-    background:linear-gradient(135deg, #0066FF, #7C4DFF);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
-.stat-card .stat-caption {
-    font-size:0.86rem; color:var(--t400); font-weight:600;
-}
-
-/* =========================================================
    GOOGLE REVIEWS SHOWCASE
 ========================================================= */
 .reviews-showcase {
@@ -811,7 +796,8 @@ button { font-family: var(--f-body); }
     color:var(--t100); letter-spacing:-0.03em; line-height:1; margin-bottom:8px;
 }
 .reviews-hero-count { font-size:0.95rem; color:var(--t400); font-weight:600; margin-bottom:24px; }
-.reviews-mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.reviews-mini-grid { display:grid; grid-template-columns:1fr; gap:14px; }
+.reviews-mini-card { display:flex; flex-direction:column; justify-content:center; }
 .reviews-mini-card { padding:26px; }
 .reviews-mini-card i { color:#F59E0B; font-size:0.9rem; margin-bottom:12px; display:block; }
 .reviews-mini-card p { font-size:0.87rem; color:var(--t400); line-height:1.6; }
@@ -841,13 +827,13 @@ button { font-family: var(--f-body); }
 
 .info-card { padding:40px; }
 .info-row {
-    display:flex; justify-content:space-between;
+    display:flex; justify-content:space-between; gap:14px;
     align-items:center; padding:15px 0;
     border-bottom:1px solid var(--border);
 }
 .info-row:last-child { border-bottom:none; }
 .info-lbl { font-size:0.89rem; color:var(--t400); }
-.info-val { font-family:var(--f-mono); font-size:0.85rem; font-weight:600; }
+.info-val { font-family:var(--f-mono); font-size:0.85rem; font-weight:600; text-align:right; }
 .iv-sky { color:var(--sky); }
 .iv-em  { color:var(--em); }
 .iv-vio { color:var(--vio); }
@@ -864,7 +850,7 @@ button { font-family: var(--f-body); }
 }
 .faq-item.open { border-color:rgba(0,102,255,0.32); }
 .faq-q {
-    display:flex; align-items:center; justify-content:space-between;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
     padding:20px 24px; cursor:pointer;
     font-weight:700; font-size:0.95rem; color:var(--t200);
     transition:color .2s; user-select:none;
@@ -1059,7 +1045,7 @@ footer {
 .foot-disclaimer {
     max-width:1220px; margin:34px auto 0;
     padding-top:22px; border-top:1px solid var(--border);
-    font-size:0.82rem; color:var(--t600); line-height:1.7; text-align:center;
+    font-size:0.78rem; color:var(--t600); line-height:1.6; text-align:center;
 }
 .foot-disclaimer strong { color:var(--t400); }
 
@@ -1127,9 +1113,9 @@ footer {
         grid-template-areas:
             "comp comp"
             "cctv print"
-            "mob soft";
+            "mob soft"
+            "web web";
     }
-    .stats-grid { grid-template-columns:repeat(2, 1fr); }
 }
 /* Tablet: same full logo, compact height -- "compact logo" tier */
 @media (max-width:1024px) {
@@ -1164,7 +1150,6 @@ footer {
     .floating-wa { width:52px; height:52px; font-size:1.5rem; bottom:18px; right:18px; }
     .foot-map { flex-wrap:wrap; text-align:left; }
     .foot-map-cta { margin-left:64px; }
-    .stats-grid { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:640px) {
     .section { padding:84px 20px; }
@@ -1172,7 +1157,7 @@ footer {
         grid-template-columns:1fr;
         grid-template-areas:none;
     }
-    .bc-comp, .bc-cctv, .bc-print, .bc-mob, .bc-soft { grid-area:auto; }
+    .bc-comp, .bc-cctv, .bc-print, .bc-mob, .bc-soft, .bc-web { grid-area:auto; }
     .hero-btns { flex-direction:column; align-items:stretch; }
     .hero-btns .btn { width:100%; max-width:340px; justify-content:center; margin:0 auto; }
     .hero-stats { flex-direction:column; }
@@ -1730,3 +1715,35 @@ html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spac
 .check-list { list-style:none; padding:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
 .check-list li { display:flex; gap:10px; align-items:flex-start; padding:14px 16px; border-radius:var(--r-s); background:rgba(255,255,255,0.75); border:1px solid var(--border); color:var(--t400); line-height:1.6; font-size:0.94rem; }
 .check-list li i { color:var(--amb); margin-top:4px; flex:none; }
+
+/* =========================================================
+   PHONE DENSITY -- shorter homepage and footer on small screens.
+   Cards put their icon / number beside the heading instead of above it.
+========================================================= */
+@media (max-width:640px) {
+    .section { padding:60px 20px; }
+    .bento { gap:12px; }
+    .bento-card { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; align-items:center; padding:22px 20px; }
+    .bento-card > * { grid-column:1 / -1; }
+    .bento-card > .c-tag { display:none; }
+    .bento-card > .c-icon { grid-column:1; width:44px; height:44px; border-radius:13px; font-size:1.1rem; margin:0; }
+    .bento-card > .c-title, .bc-comp .c-title { grid-column:2; font-size:1.12rem; margin:0; }
+    .bento-card > .c-desc { margin-top:12px; }
+    .bento-card > .c-link { margin-top:8px; }
+    .bento-card.bc-web { display:grid; gap:0 14px; padding:22px 20px; }
+    .bento-card.bc-web { align-items:start; }
+    .bc-web-text { grid-column:2; }
+    .bc-web-links { margin-top:6px; }
+    .process-grid, .why-grid { gap:12px; }
+    .process-card { display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:14px; padding:18px; }
+    .process-card .process-num { grid-row:1 / 3; margin:0; }
+    .process-title { margin-bottom:4px; }
+    .why-card { padding:24px 22px; }
+    .why-num { font-size:2.5rem; margin-bottom:2px; }
+    .reviews-mini-card { padding:20px; }
+    .info-card { padding:26px 20px; }
+    .info-val { font-size:0.78rem; }
+    .foot-links { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
+}
+
+@media (max-width:360px) { .btn { white-space:normal; text-align:center; } }
