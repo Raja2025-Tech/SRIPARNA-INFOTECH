@@ -107,7 +107,7 @@ last_modified_at: 2026-12-30
     <div class="t-grid three t-gap">
         <div class="t-field"><label for="wmColor">Colour</label><input type="color" class="wm-color" id="wmColor" value="#ffffff"></div>
         <div class="t-field"><label for="wmSize">Brush size <span id="wmSizeV">24</span></label><input type="range" class="t-range" id="wmSize" min="4" max="120" value="24"></div>
-        <label class="t-check"><input type="checkbox" id="wmAll"> Same place on every page</label>
+        <label class="t-check"><input type="checkbox" id="wmAll"> Same place on every page <small>(also moves what you already drew on this page)</small></label>
     </div>
     <div class="t-actions wm-edbar">
         <button type="button" class="t-btn" id="wmUndo" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo</button>
@@ -120,7 +120,11 @@ last_modified_at: 2026-12-30
         <button type="button" class="t-btn" id="wmENext" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
     </div>
     <div class="wm-edwrap" id="wmEdWrap"><canvas id="wmEd" aria-label="Page editor: paint over the mark"></canvas></div>
-    <div class="t-actions"><button type="button" class="t-btn primary" id="wmCoverGo" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Save PDF</button></div>
+    <div class="t-grid t-gap">
+        <div class="t-field"><label for="wmFmt">Save as</label><select class="f-select" id="wmFmt"><option value="pdf">PDF (all pages)</option><option value="jpg">JPG pictures</option><option value="png">PNG pictures (sharpest, bigger)</option></select></div>
+        <div class="t-field" id="wmScopeW" hidden><label for="wmScope">Pages</label><select class="f-select" id="wmScope"><option value="all">All pages (ZIP)</option><option value="one">Only the page shown</option></select></div>
+    </div>
+    <div class="t-actions"><button type="button" class="t-btn primary" id="wmCoverGo" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> <span id="wmCoverGoT">Save PDF</span></button></div>
     <p class="t-note" id="wmCoverMsg" aria-live="polite"></p>
     <div id="wmCoverOut"></div>
     <p class="t-warn"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> For your own documents and photos only. Covering someone else's logo, name or stamp to pass their work off as yours is not allowed.</p>
