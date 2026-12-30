@@ -4,7 +4,7 @@
    are part of scanned page pictures. Nothing is uploaded. */
 (function () {
     'use strict';
-    const { $, kb, esc, download, drop, pdflib, pdfjs, qpdf, baseName, event, canvasBlob } = window.SIT;
+    const { $, kb, esc, download, drop, pdflib, pdfjs, qpdf, baseName, event, canvasBlob, zip } = window.SIT;
     const { renderPage, passPrompt } = window.SIPDF;
     const root = $('#wmTool'); if (!root) return;
     const msg = (t, cls) => { const m = $('#wmMsg'); m.className = cls || 't-note'; m.innerHTML = t || ''; };
@@ -264,11 +264,11 @@
     const hasOps = () => allOps.length || Object.keys(pageOps).some(k => pageOps[k].length);
     function coverReset(show) {
         $('#wmCover').hidden = !show; pageOps = {}; allOps = []; hist = []; redo = []; edBase = edCanvas = null; edZoom = 1;
-        $('#wmCoverOut').innerHTML = ''; cmsg(''); btnState();
+        $('#wmCoverOut').innerHTML = ''; cmsg(''); $('#wmAll').checked = false; btnState();
         if (show) { edPage = page; edLoad(); }
     }
     function btnState() {
-        $('#wmUndo').disabled = !hist.length; $('#wmRedo').disabled = !redo.length; $('#wmCoverGo').disabled = !hasOps();
+        $('#wmUndo').disabled = !hist.length; $('#wmRedo').disabled = !redo.length; $('#wmCoverGo').disabled = !pjOrig || ($('#wmFmt').value === 'pdf' && !hasOps());
         $('#wmZv').textContent = Math.round(edZoom * 100) + '%';
         if (an) { $('#wmEPage').textContent = 'Page ' + edPage + ' of ' + an.N; $('#wmEPrev').disabled = edPage <= 1; $('#wmENext').disabled = edPage >= an.N; }
     }
@@ -334,6 +334,20 @@
     $('#wmEPrev').addEventListener('click', () => { if (edPage > 1) { edPage--; edLoad(); } });
     $('#wmENext').addEventListener('click', () => { if (an && edPage < an.N) { edPage++; edLoad(); } });
     $('#wmSize').addEventListener('input', e => { $('#wmSizeV').textContent = e.target.value; });
+    /* Ticking "Same place on every page" after drawing used to change only the next cover, so the
+       box already drawn stayed on one page. Now ticking moves this page's covers to every page. */
+    $('#wmAll').addEventListener('change', async () => {
+        if (!$('#wmAll').checked) { cmsg(allOps.length ? 'New covers will go on this page only. Covers already set for every page stay there; use Undo to take them off.' : ''); return; }
+        const mine = pageOps[edPage] || [];
+        if (mine.length) {
+            mine.forEach(op => { allOps.push(op); hist.forEach(h => { if (h.op === op) h.scope = 'all'; }); });
+            pageOps[edPage] = [];
+            cmsg('Your ' + mine.length + ' cover' + (mine.length > 1 ? 's' : '') + ' on this page now ' + (mine.length > 1 ? 'go' : 'goes') + ' on every page, in the same place. Use the arrows to check other pages.', 't-ok');
+        } else cmsg('What you draw now goes on every page, in the same place.');
+        btnState();
+    });
+    const fmtUi = () => { const f = $('#wmFmt').value; $('#wmScopeW').hidden = f === 'pdf'; $('#wmCoverGoT').textContent = f === 'pdf' ? 'Save PDF' : f === 'jpg' ? 'Save JPG' : 'Save PNG'; btnState(); };
+    $('#wmFmt').addEventListener('change', fmtUi);
     document.querySelectorAll('input[name="wmTool"]').forEach(r => r.addEventListener('change', () => { edWrap.classList.toggle('move', edTool() === 'move'); edWrap.classList.toggle('pick', edTool() === 'pick'); }));
     const edAt = e => { const r = ed.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
     let drag = null, lastTool = 'brush';
@@ -373,8 +387,34 @@
             x.restore();
         });
     }
+    /* one page at the scan's own resolution (200 DPI for text pages), with its covers */
+    async function pageCanvas(src, p) {
+        const pg = await src.getPage(p), v = pg.getViewport({ scale: 1 }), px = an.scanPx && an.scanPx[p - 1];
+        const c = await renderPage(src, p, px ? Math.min(px.w / v.width, 300 / 72) : 200 / 72);
+        for (const op of opsFor(p)) applyOp(c, op);
+        return { c, v };
+    }
+    async function saveImages(fmt) {
+        const src = await edSource(), type = fmt === 'png' ? 'image/png' : 'image/jpeg', ext = fmt === 'png' ? 'png' : 'jpg';
+        const pages = $('#wmScope').value === 'one' ? [edPage] : Array.from({ length: src.numPages }, (_, i) => i + 1);
+        const files = [], base = baseName(file.name);
+        for (const p of pages) {
+            cmsg('Making page ' + p + (pages.length > 1 ? ' (' + (files.length + 1) + ' of ' + pages.length + ')' : '') + '…'); await new Promise(r => setTimeout(r, 0));
+            const { c } = await pageCanvas(src, p);
+            files.push({ name: base + '-page-' + String(p).padStart(2, '0') + '.' + ext, blob: await canvasBlob(c, type, 0.88), w: c.width, h: c.height });
+            c.width = c.height = 0;
+        }
+        const out = files.length === 1 ? files[0] : { name: base + '-pages-' + ext + '.zip', blob: await zip(files.map(f => ({ name: f.name, blob: f.blob }))) };
+        const box = $('#wmCoverOut'); box.innerHTML = '<div class="t-stats"><div class="t-stat hl"><b>' + files.length + '</b><span>' + ext.toUpperCase() + ' picture' + (files.length > 1 ? 's' : '') + (files.length > 1 ? ' in a ZIP' : '') + '</span></div><div class="t-stat"><b>' + files[0].w + ' × ' + files[0].h + '</b><span>pixels' + (files.length > 1 ? ' (page ' + pages[0] + ')' : '') + '</span></div><div class="t-stat"><b>' + kb(out.blob.size) + '</b><span>' + (files.length > 1 ? 'ZIP size' : 'file size') + '</span></div></div>';
+        const a = document.createElement('button'); a.type = 'button'; a.className = 't-btn primary'; a.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i> Download ' + (files.length > 1 ? 'ZIP' : ext.toUpperCase());
+        a.addEventListener('click', () => download(out.blob, out.name)); box.appendChild(a); download(out.blob, out.name);
+        cmsg('Done. ' + files.length + ' page' + (files.length > 1 ? 's' : '') + ' saved as ' + ext.toUpperCase() + (hasOps() ? ', with your covers.' : '.'), 't-ok');
+        event('tool_pdf_cover_img', { pages: files.length, fmt });
+    }
     $('#wmCoverGo').addEventListener('click', async () => {
-        if (!hasOps() || edBusy) return; edBusy = true; const btn = $('#wmCoverGo'); btn.disabled = true; $('#wmCoverOut').innerHTML = '';
+        if (edBusy || !pjOrig) return; const fmt = $('#wmFmt').value;
+        if (fmt !== 'pdf') { edBusy = true; $('#wmCoverGo').disabled = true; $('#wmCoverOut').innerHTML = ''; try { await saveImages(fmt); } catch (e) { cmsg('The pictures could not be made: ' + esc(e.message), 't-warn'); } edBusy = false; btnState(); return; }
+        if (!hasOps()) return; edBusy = true; const btn = $('#wmCoverGo'); btn.disabled = true; $('#wmCoverOut').innerHTML = '';
         try {
             const P = await pdflib(), srcBytes = afterBytes || bytes, src = await edSource(), lib = await P.PDFDocument.load(srcBytes, { updateMetadata: false }), out = await P.PDFDocument.create();
             let done = 0;
@@ -382,9 +422,7 @@
                 const ops = opsFor(p);
                 if (!ops.length) { const [cp] = await out.copyPages(lib, [p - 1]); out.addPage(cp); continue; }
                 cmsg('Saving page ' + p + ' of ' + src.numPages + '…'); await new Promise(r => setTimeout(r, 0));
-                const pg = await src.getPage(p), v = pg.getViewport({ scale: 1 }), px = an.scanPx && an.scanPx[p - 1];
-                const c = await renderPage(src, p, px ? Math.min(px.w / v.width, 300 / 72) : 200 / 72);
-                for (const op of ops) applyOp(c, op);
+                const { c, v } = await pageCanvas(src, p);
                 const blob = await canvasBlob(c, 'image/jpeg', 0.85), img = await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
                 out.addPage([v.width, v.height]).drawImage(img, { x: 0, y: 0, width: v.width, height: v.height });
                 c.width = c.height = 0; done++;
@@ -396,6 +434,6 @@
             cmsg('Done. ' + done + ' page' + (done > 1 ? 's were' : ' was') + ' saved with your changes; changed pages are now pictures.', 't-ok');
             event('tool_pdf_cover', { pages: done });
         } catch (e) { cmsg('The PDF could not be saved: ' + esc(e.message), 't-warn'); }
-        edBusy = false; btn.disabled = !hasOps();
+        edBusy = false; btnState();
     });
 })();
