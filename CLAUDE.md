@@ -43,7 +43,7 @@ Every public page shares **one** design system. There is no per-page styling lef
 | `_includes/site-nav.html` | Fixed glass nav. |
 | `_includes/site-footer.html` | Footer, legal links, OEM disclaimer, floating WhatsApp button. |
 | `_includes/ambient.html` | The three drifting gradient orbs. |
-| `_includes/technician.html` | Homepage hero art: the 3D technician character waving "Hello!" inside a glowing CSS ring with floating laptop/CCTV/PC tower (styles under "HERO ART" in `theme.css`). HTML loads a ~23 KB still (`assets/img/technician-poster.webp`, the loop's first frame); after `load`, `site.js` swaps in `technician-wave.webm` (transparent VP9, ~440 KB, a 5.7 s idle → blink → wave → lower → idle loop) or, on Safari/iOS, `technician-wave.webp` (~560 KB) — never under reduced-motion/Save-Data. Don't serve the WebM to WebKit: it ignores the alpha channel and shows a black box. The hero is two-column from 981px (text left, art right, 4-tile stat strip spanning both); single centred column below. |
+| `_includes/technician.html` | Homepage hero art: the 3D technician character waving "Hello!" inside a glowing CSS ring with floating 3D-rendered laptop/CCTV/PC tower (styles under "HERO ART" in `theme.css`). HTML loads a ~23 KB still (`assets/img/technician-poster.webp`, the loop's first frame); after `load`, `site.js` swaps in `technician-wave.webm` (transparent VP9, ~440 KB, a 5.7 s idle → blink → wave → lower → idle loop) or, on Safari/iOS, `technician-wave.webp` (~560 KB) — never under reduced-motion/Save-Data. Don't serve the WebM to WebKit: it ignores the alpha channel and shows a black box. The hero is two-column from 981px (text left, art right, 4-tile stat strip spanning both); single centred column below. |
 | `_includes/analytics.html` | GA4 — see Analytics below. |
 | `_includes/head-assets.html` | Everything every `<head>` shares: `.js` flag, icons/manifest, sitewide OG extras, font preloads, `theme.css`, the async `icons.css`, and the analytics include. Each page puts `{% include head-assets.html %}` right after the viewport meta and keeps only its own title/description/canonical/robots/OG/JSON-LD. |
 | `assets/css/icons.css` + `.github/scripts/build-icons.js` | **Generated** subset of Font Awesome Free 6.4.0 (only the icons the HTML uses) as SVG masks; markup is still `<i class="fa-solid fa-phone">`. There is no Font Awesome CDN any more: after adding a new icon class to a page, re-run the script (instructions in its header) or the icon will be blank. Icons take `currentColor`; for a gradient icon set `background-image` on the `<i>` (see `.stat-ico`). |
@@ -69,6 +69,18 @@ Every public page shares **one** design system. There is no per-page styling lef
 - **`info.html`** is a "digital business card" page — meant to be shared directly (QR code, WhatsApp, NFC), not browsed to via site navigation. It uses the shared `theme.css`/`site.js`/`site-footer.html` like every other page, but its own `<header>` comes from `_includes/info-nav.html`, not the shared `site-nav.html`: the real logo image plus direct links to the four service pages, since the shared nav's homepage-section anchors (`#services` etc.) wouldn't resolve to anything here. It is deliberately unreachable by internal links from any other page — no page links to it, on purpose — but it *is* `index, follow` and listed in `sitemap.xml`, so Google can still discover and index it. If you ever want it discoverable by browsing instead of only by direct link/QR, add it to `site-footer.html` and reconsider whether `info-nav.html` is still needed.
 
 **`.reveal` sets `opacity:0` until JavaScript adds `.in`** — but only under `html.js` (set inline in `head-assets.html`), so if `site.js` fails the content is still visible. Never put it on an LCP element — no page hero uses it, deliberately.
+
+### 3D layer (added Jan 2027)
+
+| Piece | Role |
+|---|---|
+| `.story` section in `index.html` ("From First Call to Fixed") | Scroll-driven live 3D laptop: pinned for ~380vh (340vh on phones) while it opens, comes apart, shows the part that needs replacing, gets a new battery and closes with the logo on screen. The four step texts are real HTML and replaced the old process cards. Step 3 (quote) must stay before the battery moves: no work before approval. |
+| `assets/js/3d/laptop.js`, `story.js` | The laptop model (built from shapes in code, no model file) and the scroll timeline, labels, drag-to-turn. Loaded by `site.js` with three.js (~135 KB gzip) only after `load` and when the section is within one screen, so page load is not affected. Stops when off screen; on slow phones it lowers the resolution, then draws only while scrolling. |
+| `.story.is-flat` | Plain version (still picture + list) for reduced motion, Save-Data, no WebGL2, very low screens, or if loading fails. Keep it working. |
+| `assets/img/3d/*.webp` | Transparent renders of our own models (`-s` = 300 px). Used in the hero, service cards (`.c-3d`) and service page heroes (`.page-hero.has-3d` + `.hero-3d`). Regenerate with `.github/scripts/3d/render.py`; models are in `devices.js` there. No brand logos on devices. |
+| `.tilt` | Cards that lean towards the mouse (`site.js` sets `--rx/--ry`). Mouse only. |
+
+`.reveal` tips its top edge *away* (positive rotateX); the other way widens the element and causes sideways scrolling.
 
 ### Digital Tools (`/digital-tools`, `tools/`)
 

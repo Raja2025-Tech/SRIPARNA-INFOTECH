@@ -17,5 +17,6 @@ All run in the visitor's browser; nothing is uploaded. Loaded only on the tool p
 | `ocr/` | Tesseract.js (engine, worker, LSTM cores) + language data eng, ben, hin (`4.0.0_best_int`) | tesseract.js 5.1.1, core 5.1.1 | Apache-2.0 (tessdata Apache-2.0) | Image to Text, PDF to Word (scanned pages) |
 | `sigfonts/` | Great Vibes, Allura, Dancing Script, Alex Brush, Mr Dafoe, Sacramento (latin, 400) via @fontsource | — | SIL OFL 1.1 (`OFL.txt`) | Signature Maker, Sign PDF |
 | `cardfonts/` | Noto Serif Bengali 700, Noto Serif Devanagari 700 via @fontsource | — | SIL OFL 1.1 (`OFL.txt`) | Greeting Card titles |
+| `three/three-lite.min.js` | three.js, only the classes we use (entry and build command: `.github/scripts/3d/three-lite.js`) | 0.170.0 | MIT | Homepage repair story (not a tool; left out of the tools' offline cache) |
 
 Update by downloading the same package version from npm and replacing the files; keep the file names, since the tool scripts load them by path.

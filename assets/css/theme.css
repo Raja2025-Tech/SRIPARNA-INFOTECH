@@ -62,6 +62,7 @@
     --bg-card:      rgba(255, 255, 255, 0.70);
     --bg-card-hov:  rgba(255, 255, 255, 0.90);
     --bg-alt:       #EEF3FF;
+    --ink:          #060A18;   /* dark stage of the 3D repair story */
     --border:       rgba(15, 23, 42, 0.08);
     --border-sky:   rgba(0, 102, 255, 0.35);
     --border-vio:   rgba(124, 77, 255, 0.32);
@@ -349,7 +350,7 @@ button { font-family: var(--f-body); }
     transition:background .4s var(--smooth), border-color .4s var(--smooth), box-shadow .4s var(--smooth), backdrop-filter .4s var(--smooth);
 }
 #nav.scrolled {
-    background:rgba(255,255,255,0.78);
+    background:rgba(255,255,255,0.95);
     backdrop-filter:blur(20px) saturate(180%);
     -webkit-backdrop-filter:blur(20px) saturate(180%);
     border-bottom-color:var(--border);
@@ -753,31 +754,6 @@ button { font-family: var(--f-body); }
 .why-desc { font-size:0.885rem; color:var(--t400); line-height:1.65; }
 
 /* =========================================================
-   PROCESS — numbered step cards
-========================================================= */
-.process-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
-    gap:16px;
-}
-.process-card { padding:34px 30px; position:relative; }
-.process-num {
-    font-family:var(--f-disp);
-    font-size:0.8rem; font-weight:800;
-    letter-spacing:0.02em;
-    width:36px; height:36px; border-radius:11px;
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:20px;
-    background:linear-gradient(135deg, #0066FF, #7C4DFF);
-    color:#fff;
-}
-.process-title {
-    font-family:var(--f-disp); font-size:1.06rem; font-weight:800;
-    color:var(--t100); margin-bottom:8px; letter-spacing:-0.01em;
-}
-.process-desc { font-size:0.87rem; color:var(--t400); line-height:1.65; }
-
-/* =========================================================
    GOOGLE REVIEWS SHOWCASE
 ========================================================= */
 .reviews-showcase {
@@ -1083,7 +1059,7 @@ footer {
    .js to <html>). If site.js fails to load, content stays visible instead
    of the whole page below the hero being blank. */
 .js .reveal {
-    opacity:0; transform:translateY(26px);
+    opacity:0; transform:perspective(1100px) translateY(44px) rotateX(14deg); transform-origin:50% 100%;
     transition:opacity .7s var(--smooth), transform .7s var(--smooth);
 }
 .reveal.in { opacity:1; transform:translateY(0); }
@@ -1537,10 +1513,17 @@ a.svc:hover {
 .art-dot.d-b { width:7px;  height:7px;  left:14%; top:14%; background:#00D4FF; animation-delay:-2s; }
 .art-dot.d-c { width:12px; height:12px; right:6%; bottom:6%; border:2px solid #6C63FF; opacity:.6; animation-delay:-3.5s; }
 
-.art-float { position:absolute; height:auto; filter:drop-shadow(0 12px 18px rgba(15,23,42,0.18)); animation:artFloat 6s ease-in-out infinite; }
-.f-laptop { width:21%; right:0;   top:7%;    transform-origin:center; animation-delay:-1s; }
-.f-cctv   { width:22%; right:-4%; top:35%;   animation-delay:-3s; animation-duration:7s; }
-.f-tower  { width:14%; left:1%; bottom:12%; animation-delay:-4.5s; animation-duration:6.5s; }
+/* Devices: the wrapper moves with the pointer / scroll (--px, --py from
+   site.js, -1..1), the picture inside floats on its own. */
+.art-dev { position:absolute; transform:translate3d(calc(var(--px,0) * var(--z) * 1px), calc(var(--py,0) * var(--z) * 1px), 0); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.art-dev img { display:block; width:100%; height:auto; filter:drop-shadow(0 18px 20px rgba(15,23,42,0.24)); animation:devIn 1s var(--spring) both, artFloat 6s ease-in-out 1s infinite; }
+.f-laptop { width:36%; right:-13%; top:4%;  --z:26; }
+.f-cctv   { width:33%; right:-15%; top:45%; --z:40; }
+.f-tower  { width:25%; left:-5%; bottom:9%; --z:34; }
+.f-laptop img { animation-delay:.15s, 1.2s; }
+.f-cctv img   { animation-delay:.3s, 1.4s; animation-duration:1s, 7s; }
+.f-tower img  { animation-delay:.45s, 1.6s; animation-duration:1s, 6.5s; }
+@keyframes devIn { from { opacity:0; transform:translateY(40px) scale(.55) rotate(-14deg); } to { opacity:1; transform:none; } }
 
 .art-bubble {
     position:absolute; left:7%; top:4%; z-index:2;
@@ -1552,31 +1535,9 @@ a.svc:hover {
     animation:artBubble 4s var(--spring) infinite;
 }
 
-/* devices */
-.dv-shell        { fill:#1E293B; }
-.dv-screen       { fill:#0A5CFF; }
-.dv-shine        { fill:rgba(255,255,255,0.22); }
-.dv-shine-solid  { fill:#94A3B8; }
-.dv-base         { fill:#CBD5E1; }
-.dv-mount        { fill:#94A3B8; }
-.dv-white        { fill:#F8FBFF; }
-.dv-white-shade  { fill:#D5DEEA; }
-.dv-lens-ring    { fill:#1E293B; }
-.dv-lens         { fill:#0B1220; stroke:#3B82F6; stroke-width:2; }
-.dv-lens-glint   { fill:rgba(255,255,255,0.75); }
-.dv-led          { fill:#00C853; }
-.dv-tower        { fill:#0B1220; }
-.dv-tower-glass  { fill:#172033; }
-.dv-hub          { fill:#0B1220; stroke:#334155; stroke-width:1.5; }
-.fan             { fill:none; stroke-width:4; animation:fanGlow 3s ease-in-out infinite; }
-.fan.f1 { stroke:#00D4FF; }
-.fan.f2 { stroke:#7C4DFF; animation-delay:-1s; }
-.fan.f3 { stroke:#FF4D9D; animation-delay:-2s; }
-
 @keyframes artFloat    { 0%,100% { translate:0 0; } 50% { translate:0 -12px; } }
 @keyframes artSpin     { to { rotate:360deg; } }
 @keyframes artBubble   { 0%, 70%, 100% { scale:1; } 80% { scale:1.08; } }
-@keyframes fanGlow     { 0%,100% { opacity:1; } 50% { opacity:.45; } }
 
 /* ── Stat strip: four icon tiles under both hero columns ── */
 .hero-stats-wrap { width:100%; }
@@ -1595,7 +1556,7 @@ a.svc:hover {
         align-items:center; gap:36px 48px; text-align:left;
     }
     .hero-grid .hero-content { max-width:none; margin:0; align-items:flex-start; text-align:left; }
-    .hero-grid .hero-badges  { align-items:flex-start; }
+    .hero-grid .hero-badges  { flex-direction:row; flex-wrap:wrap; justify-content:flex-start; align-items:center; }
     .hero-grid .hero-h1      { text-align:left; }
     .hero-grid .hero-sub     { margin:0 0 34px; text-align:left; }
     .hero-grid .hero-btns    { justify-content:flex-start; margin-bottom:0; }
@@ -1605,7 +1566,6 @@ a.svc:hover {
 @media (max-width:980px) {
     .hero-art { max-width:340px; }
     .hero-btns { margin-bottom:0; }
-    .f-cctv { right:0; }
     .art-bubble { font-size:1.05rem; padding:8px 16px; }
 }
 @media (max-width:640px) {
@@ -1616,7 +1576,7 @@ a.svc:hover {
     .hero-art { max-width:290px; }
 }
 @media (prefers-reduced-motion:reduce) {
-    .art-float, .art-ring, .art-dot, .art-bubble, .fan { animation:none; }
+    .art-dev img, .art-ring, .art-dot, .art-bubble { animation:none; }
 }
 
 /* Location line inside the homepage H1: keeps "Barasat" in the main heading
@@ -1723,10 +1683,10 @@ html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spac
 @media (max-width:640px) {
     .section { padding:60px 20px; }
     .bento { gap:12px; }
-    .bento-card { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; align-items:center; padding:22px 20px; }
+    .bento-card { display:grid; grid-template-columns:104px minmax(0,1fr); column-gap:16px; align-items:center; padding:20px 18px; }
     .bento-card > * { grid-column:1 / -1; }
     .bento-card > .c-tag { display:none; }
-    .bento-card > .c-icon { grid-column:1; width:44px; height:44px; border-radius:13px; font-size:1.1rem; margin:0; }
+    .bento-card > .c-3d, .bc-comp > .c-3d, .bc-cctv > .c-3d { position:static; grid-column:1; width:104px; height:84px; margin:0; }
     .bento-card > .c-title, .bc-comp .c-title { grid-column:2; font-size:1.12rem; margin:0; }
     .bento-card > .c-desc { margin-top:12px; }
     .bento-card > .c-link { margin-top:8px; }
@@ -1734,10 +1694,7 @@ html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spac
     .bento-card.bc-web { align-items:start; }
     .bc-web-text { grid-column:2; }
     .bc-web-links { margin-top:6px; }
-    .process-grid, .why-grid { gap:12px; }
-    .process-card { display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:14px; padding:18px; }
-    .process-card .process-num { grid-row:1 / 3; margin:0; }
-    .process-title { margin-bottom:4px; }
+    .why-grid { gap:12px; }
     .why-card { padding:24px 22px; }
     .why-num { font-size:2.5rem; margin-bottom:2px; }
     .reviews-mini-card { padding:20px; }
@@ -1747,3 +1704,100 @@ html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spac
 }
 
 @media (max-width:360px) { .btn { white-space:normal; text-align:center; } }
+
+
+/* =========================================================
+   3D LAYER
+   Pictures in assets/img/3d/ are renders of our own models.
+   .tilt cards lean towards the pointer (site.js sets --rx/--ry/--mx/--my).
+========================================================= */
+.c-3d { display:block; width:auto; max-width:100%; height:150px; object-fit:contain; margin:0 auto 20px; filter:drop-shadow(0 20px 20px rgba(15,23,42,0.20)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+.tilt:hover .c-3d { transform:translate(calc(var(--ry,0) * 2.2px), calc(var(--rx,0) * -2.2px)) scale(1.09) rotate(-2deg); }
+.glass.tilt.is-tilting { transform:perspective(1000px) rotateX(calc(var(--rx,0) * 1deg)) rotateY(calc(var(--ry,0) * 1deg)) translateY(-6px); transition:transform .16s linear, border-color .4s var(--smooth), box-shadow .4s var(--smooth); }
+.glass.tilt::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .4s; background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.75), transparent 60%); mix-blend-mode:soft-light; }
+.glass.tilt.is-tilting::after { opacity:1; }
+.bc-web .c-3d { height:110px; margin:0; }
+@media (min-width:641px) {
+    .bc-comp { padding-right:46%; min-height:400px; }
+    .bc-comp > .c-3d { position:absolute; right:2.5%; top:50%; width:43%; height:auto; margin:0; translate:0 -50%; }
+}
+
+/* Service pages: device beside the heading */
+.page-hero.has-3d .hero-3d { position:relative; }
+.page-hero.has-3d .hero-3d img { display:block; margin:0 auto; max-width:100%; filter:drop-shadow(0 30px 30px rgba(15,23,42,0.22)); animation:artFloat 7s ease-in-out infinite; }
+@media (max-width:980px) {
+    .page-hero.has-3d { padding-top:104px; }
+    .page-hero.has-3d .hero-3d { height:130px; margin-bottom:22px; }
+    .page-hero.has-3d .hero-3d img { width:auto; height:100%; }
+}
+@media (min-width:981px) {
+    .page-hero.has-3d { text-align:left; }
+    .page-hero.has-3d > .container { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:56px; align-items:center; }
+    .page-hero.has-3d .hero-3d { order:2; }
+    .page-hero.has-3d .hero-3d img { width:100%; height:auto; max-height:420px; object-fit:contain; }
+    .page-hero.has-3d .eyebrow, .page-hero.has-3d .hero-buttons { justify-content:flex-start; }
+    .page-hero.has-3d .subtitle { margin:0; }
+}
+
+/* ── Repair story: pinned stage, progress comes from scrolling ── */
+.story { position:relative; z-index:1; height:380vh; background:var(--ink); color:#fff; --p:0; }
+.story::before { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(0,102,255,.16), transparent 30%, transparent 70%, rgba(124,77,255,.2)); }
+.story-pin {
+    position:sticky; top:0; height:100vh; height:100svh; max-width:1320px; margin:0 auto; padding:84px 24px 32px;
+    display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:24px; align-items:center;
+}
+.story .section-title { color:#fff; }
+.story .eyebrow { color:#7DB4FF; }
+.story .eyebrow::before { background:#7DB4FF; }
+.story-steps { list-style:none; margin:34px 0 0; padding:0; position:relative; }
+.story-steps::before, .story-steps::after { content:''; position:absolute; left:17px; top:18px; bottom:18px; width:2px; background:rgba(255,255,255,.14); }
+.story-steps::after { background:linear-gradient(var(--accent), var(--support)); transform-origin:top; transform:scaleY(var(--p)); }
+.story-step { position:relative; z-index:1; display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:20px; padding:12px 0; cursor:pointer; }
+.story-num { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:800 .78rem/1 var(--f-disp); background:#131A30; color:#A9B6D6; border:1px solid rgba(255,255,255,.16); transition:background .4s, color .4s, box-shadow .4s; }
+.story-step-title { font:800 1.2rem/36px var(--f-disp); letter-spacing:-.01em; color:#A9B6D6; transition:color .4s; }
+.story-step-text { grid-column:2; color:#C3CDE6; font-size:.98rem; line-height:1.65; }
+.story-step.on .story-step-title, .story-step.done .story-step-title { color:#fff; }
+.story-step.on .story-num, .story-step.done .story-num { background:linear-gradient(135deg, var(--primary), var(--support)); color:#fff; }
+.story-step.on .story-num { box-shadow:0 0 0 6px rgba(61,123,255,.22); }
+.story-stage { position:relative; align-self:stretch; min-height:0; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
+.story-stage:active { cursor:grabbing; }
+.story-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .6s;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.story-still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .4s; pointer-events:none; }
+.story.is-3d .story-canvas { opacity:1; }
+.story.is-3d .story-still { opacity:0; }
+.story-tag { position:absolute; left:0; top:0; z-index:2; opacity:0; padding:6px 12px; border-radius:999px; background:rgba(10,16,36,.82); border:1px solid rgba(125,180,255,.45); color:#fff; font-size:.78rem; font-weight:600; white-space:nowrap; pointer-events:none; }
+.story-tag.hot { background:#FF8A2B; border-color:#FF8A2B; color:#1A0D00; }
+.story-hint { position:absolute; left:50%; bottom:6px; translate:-50% 0; z-index:2; font-size:.78rem; color:#A9B6D6; opacity:0; transition:opacity .4s; pointer-events:none; }
+.story.is-3d .story-hint { opacity:1; }
+.story.dragged .story-hint { opacity:0; }
+
+/* pinned version on phones: picture on top, one step at a time below */
+@media (max-width:900px) {
+    .story { height:340vh; }
+    .story-pin { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; gap:0; padding:88px 20px 26px; }
+    .story-copy { display:contents; }
+    .story .eyebrow { display:none; }
+    .story .section-title { text-align:center; }
+    .story-stage { order:2; margin:0 -20px; }
+    .story-steps { order:3; margin:12px 0 0; display:grid; padding-top:18px; }
+    .story-steps::before, .story-steps::after { left:0; right:0; top:0; bottom:auto; width:auto; height:3px; border-radius:3px; }
+    .story-steps::after { background:linear-gradient(90deg, var(--accent), var(--support)); transform-origin:left; transform:scaleX(var(--p)); }
+    .story-step { grid-area:1 / 1; cursor:auto; padding:0; align-content:start; opacity:0; transform:translateY(16px); transition:opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); column-gap:14px; }
+    .story-step.on { opacity:1; transform:none; }
+    .story-step.done { transform:translateY(-16px); }
+    .story-step-text { min-height:5em; padding-right:56px; }   /* room for the WhatsApp button */
+}
+/* plain version: no WebGL, reduced motion, Save-Data, no JS, very low screens */
+.story.is-flat, html:not(.js) .story { height:auto; }
+.story.is-flat .story-pin, html:not(.js) .story-pin { position:relative; height:auto; padding:84px 24px; }
+.story.is-flat .story-stage, html:not(.js) .story-stage { height:440px; cursor:auto; }
+.story.is-flat .story-step, html:not(.js) .story-step { grid-area:auto; opacity:1; transform:none; padding:10px 0; cursor:auto; }
+.story.is-flat .story-step-text { min-height:0; }
+.story.is-flat .story-step-title { color:#fff; }
+.story.is-flat .story-steps::after { display:none; }
+@media (max-width:900px) { .story.is-flat .story-stage { height:340px; } .story.is-flat .story-steps::before { display:none; } }
+@media (prefers-reduced-motion:reduce) {
+    .page-hero.has-3d .hero-3d img { animation:none; }
+    .art-dev, .tilt:hover .c-3d { transform:none; }
+}

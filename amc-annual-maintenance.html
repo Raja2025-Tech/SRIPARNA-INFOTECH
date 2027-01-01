@@ -79,14 +79,17 @@ last_modified_at: 2026-12-27
 
 <main id="main-content">
 
-    <section class="page-hero">
+    <section class="page-hero has-3d">
         <div class="container">
+            <div class="hero-3d" aria-hidden="true"><img src="/assets/img/3d/tower.webp" srcset="/assets/img/3d/tower-s.webp 300w, /assets/img/3d/tower.webp 560w" sizes="(max-width:980px) 150px, 400px" width="460" height="560" alt="" decoding="async"></div>
+            <div class="hero-3d-text">
             <p class="eyebrow">For Shops, Offices, Schools &amp; Clinics</p>
             <h1>Annual Maintenance (AMC) in Barasat</h1>
             <p class="subtitle">One local team for your computers, printers and CCTV, all year — so the billing computer, the office printer and the shop cameras keep working and you always know whom to call.</p>
             <div class="hero-buttons">
                 <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event', 'generate_lead', { 'event_category': 'Contact', 'event_label': 'AMC Call', 'value': 1 });"><i class="fa-solid fa-phone" aria-hidden="true"></i> Ask for an AMC Quote</a>
                 <a href="{% include wa-url.html %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'generate_lead', { 'event_category': 'Contact', 'event_label': 'AMC WhatsApp', 'value': 1 });"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send Your Device List</a>
+            </div>
             </div>
         </div>
     </section>

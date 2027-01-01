@@ -133,6 +133,54 @@
         if (document.readyState === 'complete') startTech(); else window.addEventListener('load', startTech, { once: true });
     }
 
+    /* ── 3D layer ──
+       calm = visitor asked for less motion or less data. */
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+
+    /* Repair story: three.js and the laptop are fetched only when the section
+       is about one screen away, so they never cost anything at page load. */
+    const story = document.querySelector('[data-story]');
+    if (story) {
+        const flat = () => story.classList.add('is-flat');
+        if (calm || !window.WebGL2RenderingContext || !('IntersectionObserver' in window) || innerHeight < 520) flat();
+        else {
+            const v = new URL(document.querySelector('script[src*="/assets/js/site.js"]').src).search;
+            const near = new IntersectionObserver(([e]) => {
+                if (!e.isIntersecting) return;
+                near.disconnect();
+                Promise.all([import('/assets/vendor/three/three-lite.min.js?v=0.170'), import('/assets/js/3d/laptop.js' + v), import('/assets/js/3d/story.js' + v)])
+                    .then(([T, kit, run]) => run.default(story, T, kit)).catch(flat);
+            }, { rootMargin: '100% 0px' });
+            const watch = () => near.observe(story);
+            if (document.readyState === 'complete') watch(); else window.addEventListener('load', watch, { once: true });
+        }
+    }
+
+    /* Hero devices drift with the pointer, or with scrolling on touch. */
+    const art = document.querySelector('.hero-art');
+    if (art && hero && !calm) {
+        const set = (x, y) => { art.style.setProperty('--px', x.toFixed(3)); art.style.setProperty('--py', y.toFixed(3)); };
+        if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+            hero.addEventListener('pointermove', e => set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
+            hero.addEventListener('pointerleave', () => set(0, 0));
+        } else {
+            window.addEventListener('scroll', () => { if (scrollY < innerHeight * 1.6) set(0, -Math.min(1.4, scrollY / innerHeight)); }, { passive: true });
+        }
+    }
+
+    /* Cards lean towards the pointer (mouse only). */
+    if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        document.querySelectorAll('.tilt').forEach(c => {
+            c.addEventListener('pointermove', e => {
+                const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height, k = b.width > 700 ? 4 : 8;
+                c.style.setProperty('--ry', ((x - .5) * k).toFixed(2)); c.style.setProperty('--rx', ((.5 - y) * k).toFixed(2));
+                c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+                c.classList.add('is-tilting');
+            }, { passive: true });
+            c.addEventListener('pointerleave', () => c.classList.remove('is-tilting'));
+        });
+    }
+
     /* ── Scroll reveal ──
        Falls back to showing everything when IntersectionObserver is
        unavailable, so content can never be stuck at opacity:0. */

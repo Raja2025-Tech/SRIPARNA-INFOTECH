@@ -19,7 +19,7 @@ sitemap: false
 |/assets/css/tools.css|/assets/css/theme.css|/assets/css/icons.css|/assets/js/site.js
 {%- for f in site.static_files -%}
 {%- if f.path contains "/assets/js/tools/" and f.extname == ".js" -%}|{{ f.path }}{%- endif -%}
-{%- if f.path contains "/assets/vendor/" -%}{%- unless f.path contains "/selfie/" or f.path contains "/ocr/" -%}
+{%- if f.path contains "/assets/vendor/" -%}{%- unless f.path contains "/three/" or f.path contains "/selfie/" or f.path contains "/ocr/" -%}
 {%- if f.extname == ".js" or f.extname == ".mjs" or f.extname == ".wasm" or f.extname == ".woff2" or f.extname == ".json" -%}|{{ f.path }}{%- endif -%}
 {%- endunless -%}{%- endif -%}
 {%- endfor -%}
