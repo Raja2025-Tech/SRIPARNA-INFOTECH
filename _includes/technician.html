@@ -1,5 +1,5 @@
-<!-- Homepage hero art: the 3D technician character waving "Hello!", inside
-     a glowing ring with floating devices (styles: "HERO ART" in theme.css).
+<!-- Homepage hero art: the 3D technician character waving "Hello!" in front
+     of an arched studio panel, with three devices around him (styles: "HERO ART" in theme.css).
 
      The character comes from the owner's own rendered clip, cut out from its
      background. The loop is edited from that clip at its full frame rate,
@@ -16,23 +16,20 @@
      site.js swaps the still for the right animation after the page has
      loaded, and never under prefers-reduced-motion or Save-Data. The img
      has intrinsic width/height and the box a fixed aspect ratio: no CLS.
-     The ring, bubble and floating devices are independent CSS siblings. -->
+     The panel, orbit, bubble and devices are independent CSS siblings. -->
 <div class="hero-art" role="img" aria-label="Illustration of a Sriparna Infotech technician holding a laptop, waving and saying hello">
-    <div class="art-glow" aria-hidden="true"></div>
-    <div class="art-ring" aria-hidden="true"></div>
-    <span class="art-dot d-a" aria-hidden="true"></span>
-    <span class="art-dot d-b" aria-hidden="true"></span>
-    <span class="art-dot d-c" aria-hidden="true"></span>
-
-    <!-- floating devices: 3D stills rendered by .github/scripts/3d/ -->
-    <span class="art-dev f-laptop" aria-hidden="true"><img src="/assets/img/3d/laptop-s.webp" width="300" height="248" alt="" decoding="async" fetchpriority="low"></span>
-    <span class="art-dev f-cctv" aria-hidden="true"><img src="/assets/img/3d/cctv-s.webp" width="300" height="179" alt="" decoding="async" fetchpriority="low"></span>
-    <span class="art-dev f-tower" aria-hidden="true"><img src="/assets/img/3d/tower-s.webp" width="246" height="300" alt="" decoding="async" fetchpriority="low"></span>
-
-    <span class="art-bubble" aria-hidden="true">Hello!</span>
+    <div class="art-floor" aria-hidden="true"></div>
+    <div class="art-orbit" aria-hidden="true"><i></i></div>
+    <div class="art-panel" aria-hidden="true"></div>
 
     <img class="tech-media" src="/assets/img/technician-poster.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" width="466" height="600" alt=""
          decoding="async"
          data-webm="/assets/img/technician-wave.webm?v={{ site.time | date: '%Y%m%d%H%M%S' }}"
          data-anim="/assets/img/technician-wave.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+
+    <!-- devices: 3D stills; assets/js/3d/hero3d.js makes them turn -->
+    <span class="art-dev f-laptop" aria-hidden="true"><img src="/assets/img/3d/hero-laptop.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-laptop-turn.webp" width="300" height="266" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-dev f-cctv" aria-hidden="true"><img src="/assets/img/3d/hero-cctv.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-cctv-turn.webp" width="300" height="208" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-dev f-tower" aria-hidden="true"><img src="/assets/img/3d/hero-tower.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-tower-turn.webp" width="252" height="300" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-bubble" aria-hidden="true">Hello!</span>
 </div>

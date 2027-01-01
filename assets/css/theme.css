@@ -1476,68 +1476,75 @@ a.svc:hover {
 
 /* =========================================================
    HERO ART (homepage) -- _includes/technician.html
-   3D technician character waving "Hello!" inside a glowing ring with
-   floating devices. Two-column hero from 981px up (text left, art
+   3D technician character waving "Hello!" in front of an arched studio
+   panel, with three turning devices around him. Two-column hero from 981px up (text left, art
    right); single centred column below that, art under the CTAs.
    The art box has a fixed aspect ratio, so it reserves its space
    before paint (no layout shift).
 ========================================================= */
 .hero-art {
-    position:relative; width:100%; max-width:460px; aspect-ratio:4 / 5;
-    margin:0 auto; pointer-events:none;
+    position:relative; width:100%; max-width:490px; aspect-ratio:4 / 5;
+    margin:0 auto; pointer-events:none; isolation:isolate;
 }
 .tech-media {
-    position:absolute; left:50%; bottom:0; height:100%; width:auto; max-width:none;
+    position:absolute; left:42%; bottom:0; height:95%; width:auto; max-width:none;
     aspect-ratio:544 / 700; translate:-50% 0; object-fit:contain;
-    -webkit-mask-image:linear-gradient(to bottom, #000 90%, transparent 100%);
-            mask-image:linear-gradient(to bottom, #000 90%, transparent 100%);
 }
-.art-glow {
-    position:absolute; left:50%; top:52%; width:92%; aspect-ratio:1; transform:translate(-50%,-50%);
-    border-radius:50%;
-    background:radial-gradient(circle, rgba(0,102,255,0.20) 0%, rgba(124,77,255,0.14) 45%, transparent 70%);
-    filter:blur(6px);
+/* Arched studio backdrop: he stands in it, his head rises above the edge. */
+.art-panel {
+    position:absolute; left:13%; right:13%; top:15%; bottom:0; overflow:hidden;
+    border-radius:50% 50% 8% 8% / 34.8% 34.8% 5.5% 5.5%;
+    background:
+        linear-gradient(to top, rgba(6,10,24,.5), transparent 34%),
+        radial-gradient(70% 42% at 50% 24%, rgba(255,255,255,.55), transparent 70%),
+        linear-gradient(165deg, #4FB4FF 0%, var(--primary) 46%, var(--support) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4), inset 0 2px 24px rgba(255,255,255,.35), 0 34px 70px -18px rgba(0,82,224,.5);
 }
-.art-ring {
-    position:absolute; left:50%; top:52%; width:84%; aspect-ratio:1; margin:-42% 0 0 -42%;
-    border-radius:50%;
-    background:conic-gradient(from 0deg, #00D4FF, #0066FF, #7C4DFF, #6C63FF, #00E5FF, #00D4FF);
-    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-            mask:radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-    filter:drop-shadow(0 0 14px rgba(0,102,255,0.45));
-    opacity:0.85;
-    animation:artSpin 16s linear infinite;
+.art-panel::before { /* fine rings behind his head */
+    content:''; position:absolute; left:50%; top:30%; width:170%; aspect-ratio:1; translate:-50% -50%;
+    background:repeating-radial-gradient(circle, transparent 0 33px, rgba(255,255,255,.17) 33px 34px);
+    -webkit-mask-image:radial-gradient(circle, #000 20%, transparent 62%); mask-image:radial-gradient(circle, #000 20%, transparent 62%);
 }
-.art-dot { position:absolute; border-radius:50%; animation:artFloat 5s ease-in-out infinite; }
-.art-dot.d-a { width:10px; height:10px; left:2%;  top:50%; background:#7C4DFF; opacity:.7; }
-.art-dot.d-b { width:7px;  height:7px;  left:14%; top:14%; background:#00D4FF; animation-delay:-2s; }
-.art-dot.d-c { width:12px; height:12px; right:6%; bottom:6%; border:2px solid #6C63FF; opacity:.6; animation-delay:-3.5s; }
+.art-panel::after { /* a slow sweep of studio light */
+    content:''; position:absolute; top:-20%; bottom:-20%; left:0; width:34%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+    transform:translateX(-160%) rotate(14deg); animation:artSweep 9s ease-in-out 2s infinite;
+}
+.art-floor {
+    position:absolute; left:4%; right:4%; bottom:-4%; height:9%; border-radius:50%;
+    background:radial-gradient(closest-side, rgba(15,23,42,.32), transparent); filter:blur(6px);
+}
+/* One thin orbit that ties the devices together, behind everything. */
+.art-orbit { position:absolute; left:-13%; right:-13%; top:42%; height:38%; rotate:-14deg; border-radius:50%; border:1.5px solid rgba(0,102,255,.28); }
+.art-orbit i {
+    position:absolute; width:10px; height:10px; margin:-5px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 5px rgba(0,102,255,.16);
+    offset-path:ellipse(50% 50% at 50% 50%); offset-rotate:0deg; margin:0; animation:artOrbit 16s linear infinite;
+}
 
 /* Devices: the wrapper moves with the pointer / scroll (--px, --py from
-   site.js, -1..1), the picture inside floats on its own. */
-.art-dev { position:absolute; transform:translate3d(calc(var(--px,0) * var(--z) * 1px), calc(var(--py,0) * var(--z) * 1px), 0); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
-.art-dev img { display:block; width:100%; height:auto; filter:drop-shadow(0 18px 20px rgba(15,23,42,0.24)); animation:devIn 1s var(--spring) both, artFloat 6s ease-in-out 1s infinite; }
-.f-laptop { width:36%; right:-13%; top:4%;  --z:26; }
-.f-cctv   { width:33%; right:-15%; top:45%; --z:40; }
-.f-tower  { width:25%; left:-5%; bottom:9%; --z:34; }
-.f-laptop img { animation-delay:.15s, 1.2s; }
-.f-cctv img   { animation-delay:.3s, 1.4s; animation-duration:1s, 7s; }
-.f-tower img  { animation-delay:.45s, 1.6s; animation-duration:1s, 6.5s; }
-@keyframes devIn { from { opacity:0; transform:translateY(40px) scale(.55) rotate(-14deg); } to { opacity:1; transform:none; } }
+   site.js, -1..1), what is inside turns (hero3d.js). Shadows are baked in. */
+.art-dev { position:absolute; transform:translate3d(calc(var(--px,0) * var(--z) * 1px), calc(var(--py,0) * var(--z) * 1px), 0); transition:transform .7s cubic-bezier(.2,.7,.2,1); animation:devIn .9s cubic-bezier(.2,.8,.2,1) both; }
+.art-dev img, .art-dev canvas { display:block; width:100%; height:auto; animation:artFloat 9s ease-in-out infinite; }
+.f-laptop { width:40%; right:-17%; top:27%; --z:14; animation-delay:.1s; }
+.f-cctv   { width:37%; left:-16%; top:66%;  --z:20; animation-delay:.22s; }
+.f-tower  { width:31%; right:-13%; bottom:-3%; --z:10; animation-delay:.34s; }
+.f-cctv img, .f-cctv canvas { animation-delay:-3s; }
+.f-tower img, .f-tower canvas { animation:none; }                 /* it stands on the floor */
 
 .art-bubble {
-    position:absolute; left:7%; top:4%; z-index:2;
-    padding:10px 20px; border-radius:22px 22px 22px 6px;
+    position:absolute; left:73%; top:7%; z-index:2;
+    padding:10px 20px; border-radius:20px 20px 20px 5px;
     background:#fff; border:1px solid var(--border);
-    box-shadow:0 10px 26px rgba(15,23,42,0.12);
-    font-family:var(--f-disp); font-weight:800; font-size:1.25rem; color:var(--t100);
-    transform:rotate(-6deg); transform-origin:0 100%;
-    animation:artBubble 4s var(--spring) infinite;
+    box-shadow:0 14px 30px -8px rgba(15,23,42,0.25);
+    font-family:var(--f-disp); font-weight:800; font-size:1.15rem; color:var(--t100);
+    transform-origin:0 100%; animation:bubbleIn .6s var(--spring) .7s both;
 }
+@keyframes devIn    { from { opacity:0; translate:0 36px; scale:.86; } }
+@keyframes bubbleIn { from { opacity:0; scale:.4; } }
+@keyframes artSweep { 0%, 55% { transform:translateX(-160%) rotate(14deg); } 90%, 100% { transform:translateX(420%) rotate(14deg); } }
+@keyframes artOrbit { to { offset-distance:100%; } }
 
-@keyframes artFloat    { 0%,100% { translate:0 0; } 50% { translate:0 -12px; } }
-@keyframes artSpin     { to { rotate:360deg; } }
-@keyframes artBubble   { 0%, 70%, 100% { scale:1; } 80% { scale:1.08; } }
+@keyframes artFloat    { 0%,100% { translate:0 0; } 50% { translate:0 -9px; } }
 
 /* ── Stat strip: four icon tiles under both hero columns ── */
 .hero-stats-wrap { width:100%; }
@@ -1561,22 +1568,31 @@ a.svc:hover {
     .hero-grid .hero-sub     { margin:0 0 34px; text-align:left; }
     .hero-grid .hero-btns    { justify-content:flex-start; margin-bottom:0; }
     .hero-stats-wrap         { grid-column:1 / -1; }
-    #hero { padding-top:130px; }
+    #hero { padding-top:112px; }
+}
+@media (min-width:981px) and (max-width:1260px) { .hero-art { max-width:390px; } }
+/* laptop screens: keep the Call / WhatsApp buttons above the fold */
+@media (min-width:981px) and (max-height:820px) {
+    #hero { padding-top:96px; }
+    .hero-art { max-width:min(430px, 34vw); }
+    .hero-h1 { font-size:clamp(2.6rem, 7.4vh, 3.7rem); margin-bottom:16px; }
+    .hero-grid .hero-badges { margin-bottom:18px; gap:8px; }
+    .hero-grid .hero-sub { margin-bottom:22px; line-height:1.6; }
 }
 @media (max-width:980px) {
     .hero-art { max-width:340px; }
     .hero-btns { margin-bottom:0; }
-    .art-bubble { font-size:1.05rem; padding:8px 16px; }
+    .art-bubble { font-size:1rem; padding:8px 15px; }
 }
 @media (max-width:640px) {
     .hero-stats.four { grid-template-columns:1fr 1fr; }
     .hero-stats.four .stat { border-bottom:1px solid var(--border); }
     .hero-stats.four .stat:nth-child(odd)  { border-right:1px solid var(--border); }
     .hero-stats.four .stat:nth-last-child(-n+2) { border-bottom:none; }
-    .hero-art { max-width:290px; }
+    .hero-art { max-width:min(290px, 72vw); margin-bottom:10px; }
 }
 @media (prefers-reduced-motion:reduce) {
-    .art-dev img, .art-ring, .art-dot, .art-bubble { animation:none; }
+    .art-dev, .art-dev img, .art-panel::after, .art-orbit i, .art-bubble { animation:none; }
 }
 
 /* Location line inside the homepage H1: keeps "Barasat" in the main heading
@@ -1703,7 +1719,7 @@ html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spac
     .foot-links { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
 }
 
-@media (max-width:360px) { .btn { white-space:normal; text-align:center; } }
+@media (max-width:360px) { .art-bubble { top:0; } .btn { white-space:normal; text-align:center; } }
 
 
 /* =========================================================

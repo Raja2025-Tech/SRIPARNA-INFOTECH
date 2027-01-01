@@ -21,7 +21,7 @@ export function canvasTex(T, w, h, draw) {
 const FONT = "'Plus Jakarta Sans', system-ui, sans-serif";
 
 /* What the laptop's screen shows: 0 = broken, 1 = fixed. */
-export function drawScreen(g, w, h, k, logo) {
+export function drawScreen(g, w, h, k, logo, plain) {
     g.clearRect(0, 0, w, h);
     g.fillStyle = '#05070f'; g.fillRect(0, 0, w, h);
     if (k < 1) {
@@ -37,10 +37,10 @@ export function drawScreen(g, w, h, k, logo) {
         g.globalAlpha = k;
         const a = g.createLinearGradient(0, 0, w, h); a.addColorStop(0, '#0047d6'); a.addColorStop(0.5, '#2f6bff'); a.addColorStop(1, '#7c4dff'); g.fillStyle = a; g.fillRect(0, 0, w, h);
         const r = g.createRadialGradient(w * 0.75, h * 0.2, 0, w * 0.75, h * 0.2, w * 0.6); r.addColorStop(0, 'rgba(0,229,255,.65)'); r.addColorStop(1, 'rgba(0,229,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h);
-        g.fillStyle = 'rgba(255,255,255,.96)'; const bw = w * 0.62, bh = h * 0.27, bx = (w - bw) / 2, by = h * 0.3;
+        g.fillStyle = 'rgba(255,255,255,.96)'; const bw = w * (plain ? 0.8 : 0.62), bh = h * (plain ? 0.34 : 0.27), bx = (w - bw) / 2, by = h * (plain ? 0.33 : 0.3);
         g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 26) : g.rect(bx, by, bw, bh); g.fill();
         if (logo) { const lw = bw * 0.84, lh = lw * 129 / 782; g.drawImage(logo, bx + (bw - lw) / 2, by + (bh - lh) / 2, lw, lh); }
-        g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = `700 ${h * 0.062}px ${FONT}`; g.fillText('Fixed, tested and ready', w / 2, h * 0.7);
+        g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = `700 ${h * 0.062}px ${FONT}`; if (!plain) g.fillText('Fixed, tested and ready', w / 2, h * 0.7);
     }
     g.globalAlpha = 1;
 }
@@ -128,11 +128,12 @@ export function makeLaptop(T, opts) {
     g.userData.home = new T.Vector3(0, 0.175, -D / 2 + 0.03);
 
     let shown = -1;
-    P.setScreen = k => { k = Math.round(Math.max(0, Math.min(1, k)) * 24) / 24; if (k === shown) return; shown = k; drawScreen(tex.userData.g, tex.userData.w, tex.userData.h, k, o.logo); tex.needsUpdate = true; };
+    P.setScreen = k => { k = Math.round(Math.max(0, Math.min(1, k)) * 24) / 24; if (k === shown) return; shown = k; drawScreen(tex.userData.g, tex.userData.w, tex.userData.h, k, o.logo, o.plain); tex.needsUpdate = true; };
     /* pose: how far each part has lifted (y), sideways shift (x/z) and the lid angle in degrees */
     P.pose = s => {
         ['bottom', 'battery', 'board', 'ram', 'ssd', 'deck', 'lid'].forEach(n => { const h = P[n].userData.home, q = s[n] || [0, 0, 0]; P[n].position.set((h ? h.x : 0) + q[0], (h ? h.y : 0) + q[1], (h ? h.z : 0) + q[2]); });
         const l = s.lift === undefined ? (s.board ? 1 : 0) : s.lift;
+        P.bottom.position.y += 0.042 * (1 - Math.min(1, l * 4));       // closed: case and deck meet, a slim laptop
         P.board.scale.y = 0.35 + 0.65 * Math.min(1, l * 3);       // the cooler is taller than the gap in a closed laptop
         ['battery', 'board', 'ram', 'ssd'].forEach(n => { P[n].visible = l > 0.001; });
         hinge.rotation.x = -s.open * Math.PI / 180;

@@ -17,6 +17,8 @@ export function device(T, name) {
         const face = add(new T.CylinderGeometry(0.47, 0.47, 0.06, 64), black, -1.06, 0, 0, c); face.rotation.z = Math.PI / 2;
         const lens = add(new T.SphereGeometry(0.25, 48, 24), std(0x0a1c4a, 0.02, 0.4, { clearcoat: 1, clearcoatRoughness: 0 }), -1.05, 0, 0, c); lens.scale.x = 0.45;
         const lr = add(new T.TorusGeometry(0.27, 0.035, 16, 64), steel, -1.1, 0, 0, c); lr.rotation.y = Math.PI / 2;
+        [0.2, 0.15, 0.1].forEach((q, i) => { const t = add(new T.TorusGeometry(q, 0.008, 10, 48), glow([0x1d4fd0, 0x6a4dff, 0x22c7ff][i]), -1.155 - i * 0.006, 0, 0, c); t.rotation.y = Math.PI / 2; }); const gl = add(new T.SphereGeometry(0.03, 16, 12), glow(0xffffff), -1.165, 0.09, 0.07, c); gl.scale.x = 0.3;
+        add(new T.BoxGeometry(0.5, 0.07, 0.2), steel, 0.5, -0.5, 0, c); add(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(1.2, -0.12, 0), new T.Vector3(1.5, -0.3, 0), new T.Vector3(1.5, -0.7, 0.02), new T.Vector3(1.42, -0.98, 0.04)]), 40, 0.035, 12), black);
         for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, l = add(new T.SphereGeometry(0.032, 12, 12), glow(i % 7 === 0 ? 0xff3355 : 0x66ccff), -1.095, Math.sin(a) * 0.38, Math.cos(a) * 0.38, c); l.scale.x = 0.5; }
         add(new T.CylinderGeometry(0.09, 0.09, 0.7, 32), steel, 0.5, -0.8, 0); add(new T.SphereGeometry(0.16, 32, 16), steel, 0.5, -0.52, 0);
         const arm = add(new T.CylinderGeometry(0.09, 0.09, 0.95, 32), steel, 0.95, -1.13, 0); arm.rotation.z = Math.PI / 2; add(new T.SphereGeometry(0.1, 24, 16), steel, 0.5, -1.13, 0);
@@ -48,12 +50,28 @@ export function device(T, name) {
         g.rotation.z = -0.07; g.userData.view = [0.1, 0.1, 6.2];
     }
     if (name === 'tower') {
-        add(rb(1.25, 2.6, 2.3, 0.08), black, 0, 0, 0); add(new T.BoxGeometry(1.1, 2.44, 0.03), std(0x141b2b, 0.15, 0.6), 0, 0, 1.15);
-        [['#00d4ff', 0.78], ['#3d7bff', 0], ['#a04dff', -0.78]].forEach(a => { const c = new T.Color(a[0]); add(new T.TorusGeometry(0.33, 0.035, 16, 64), glow(c), 0, a[1], 1.18); add(new T.CircleGeometry(0.3, 48), std(0x070a12, 0.5, 0.2), 0, a[1], 1.17); for (let i = 0; i < 7; i++) { const b = add(new T.BoxGeometry(0.2, 0.09, 0.01), std(0x33405e, 0.3, 0.4, { emissive: c, emissiveIntensity: 0.35 }), 0, 0, 0); const q = i / 7 * 6.283; b.position.set(Math.cos(q) * 0.17, a[1] + Math.sin(q) * 0.17, 1.185); b.rotation.z = q + 0.5; } add(new T.CylinderGeometry(0.07, 0.07, 0.03, 24), black, 0, a[1], 1.195).rotation.x = Math.PI / 2; });
-        const inside = canvasTex(T, 800, 900, (c, w, h) => { c.fillStyle = '#070c18'; c.fillRect(0, 0, w, h); const q = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * .7); q.addColorStop(0, '#1b3f9c'); q.addColorStop(1, '#070c18'); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = '#121a2e'; c.fillRect(90, 90, 460, 700); c.fillStyle = '#1e2a47'; c.fillRect(60, 520, 620, 120); c.fillStyle = '#00d4ff'; c.fillRect(60, 626, 620, 10); ['#00e5ff', '#5b8cff', '#a04dff', '#ff4d9d'].forEach((k, i) => { c.fillStyle = k; c.fillRect(420 + i * 26, 150, 14, 250); }); c.strokeStyle = '#00d4ff'; c.lineWidth = 16; c.beginPath(); c.arc(260, 280, 88, 0, 7); c.stroke(); });
-        const sd = add(new T.PlaneGeometry(2.05, 2.36), new T.MeshBasicMaterial({ map: inside, toneMapped: false }), 0.628, 0, 0); sd.rotation.y = Math.PI / 2;
-        const gl = add(new T.PlaneGeometry(2.1, 2.42), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, roughness: 0.02, metalness: 0, clearcoat: 1 }), 0.64, 0, 0); gl.rotation.y = Math.PI / 2;
-        g.userData.view = [0.75, 0.2, 6.9];
+        /* open case: you look through the glass at real parts */
+        const frame = std(0x161c2a, 0.35, 0.6), pcb = std(0x0d1526, 0.55, 0.2), metal = std(0x39445c, 0.3, 0.85), slab = (w, h, d, x, y, z, m) => add(rb(w, h, d, Math.min(w, h, d) * 0.35), m || frame, x, y, z);
+        slab(1.3, 0.09, 2.3, 0, 1.3, 0); slab(1.3, 0.09, 2.3, 0, -1.3, 0); slab(0.06, 2.6, 2.3, -0.62, 0, 0); slab(1.3, 2.6, 0.07, 0, 0, -1.12);
+        [[-0.6, 1.1], [0.6, 1.1], [0.6, -1.1]].forEach(p => slab(0.08, 2.6, 0.08, p[0], 0, p[1])); [-0.45, 0.45].forEach(x => slab(0.2, 0.08, 1.9, x, -1.38, 0, black));
+        slab(1.14, 0.42, 2.1, 0, -1.04, 0, std(0x0d121d, 0.5, 0.4));                                   // power supply cover
+        add(new T.BoxGeometry(0.04, 1.75, 1.45), pcb, -0.54, 0.25, -0.3);                              // motherboard
+        [[0.72, -0.62], [0.9, -0.3], [-0.38, -0.75], [-0.42, 0.15]].forEach(p => slab(0.12, 0.2, 0.34, -0.46, p[0], p[1], metal));
+        slab(0.56, 0.3, 1.5, -0.2, -0.28, -0.26, std(0x1d2536, 0.28, 0.7)); slab(0.57, 0.05, 1.42, -0.195, -0.11, -0.26, metal); // graphics card
+        add(new T.BoxGeometry(0.012, 0.045, 1.2), glow(0x35c8ff), 0.088, -0.3, -0.26);
+        const pump = add(new T.CylinderGeometry(0.27, 0.29, 0.26, 48), black, -0.36, 0.48, -0.42); pump.rotation.z = Math.PI / 2;
+        const pr = add(new T.TorusGeometry(0.235, 0.022, 16, 64), glow(0x35c8ff), -0.225, 0.48, -0.42); pr.rotation.y = Math.PI / 2;
+        [0, 0.13].forEach((o, i) => add(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-0.3, 0.52 + o * 0.6, -0.2), new T.Vector3(-0.08, 0.72 + o, 0.1), new T.Vector3(-0.1, 1.0 + o * 0.4, 0.32 + o), new T.Vector3(-0.15, 1.2, 0.34 + o)]), 40, 0.035, 12), black));
+        for (let i = 0; i < 4; i++) { slab(0.2, 0.72, 0.045, -0.42, 0.55, 0.06 + i * 0.085, metal); add(new T.BoxGeometry(0.02, 0.7, 0.05), glow([0x35c8ff, 0x4f8dff, 0x7a6bff, 0xa05cff][i]), -0.31, 0.55, 0.06 + i * 0.085); }
+        const fan = (x, y, z, r, c, turn) => { const q = new T.Group(); q.position.set(x, y, z); if (turn) q.rotation.y = Math.PI / 2; g.add(q); const col = new T.Color(c);
+            add(new T.TorusGeometry(r, 0.03, 16, 72), glow(col), 0, 0, 0, q); add(new T.TorusGeometry(r + 0.05, 0.03, 12, 64), frame, 0, 0, -0.01, q);
+            for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, sh = new T.Shape(); sh.moveTo(0.06, -0.03); sh.quadraticCurveTo(r * 0.6, -0.11, r * 0.93, -0.02); sh.lineTo(r * 0.9, 0.11); sh.quadraticCurveTo(r * 0.5, 0.04, 0.06, 0.05); const bl = add(new T.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false }), new T.MeshPhysicalMaterial({ color: 0x8fa4cc, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.55, emissive: col, emissiveIntensity: 0.28 }), 0, 0, -0.02, q); bl.rotation.set(0, 0, a); }
+            const h = add(new T.CylinderGeometry(0.085, 0.085, 0.05, 32), black, 0, 0, 0, q); h.rotation.x = Math.PI / 2; };
+        [0.8, 0.02, -0.76].forEach((y, i) => fan(0, y, 1.06, 0.33, [0x35c8ff, 0x4f8dff, 0x8a63ff][i])); fan(0.12, 0.62, -1.06, 0.27, 0x4f8dff);
+        const gm = new T.MeshPhysicalMaterial({ color: 0xbcd2ff, transparent: true, opacity: 0.09, roughness: 0.02, metalness: 0, clearcoat: 1, depthWrite: false });
+        const gs = add(new T.PlaneGeometry(2.2, 2.55), gm, 0.645, 0, 0); gs.rotation.y = Math.PI / 2; add(new T.PlaneGeometry(1.2, 2.55), gm, 0, 0, 1.145);
+        [[0x35c8ff, 0.2, 0.9, 0.5], [0x8a63ff, 0.25, -0.1, 0.6], [0x4f8dff, 0.3, 0.5, -0.6], [0xffffff, 0.5, 0.6, 0]].forEach(l => { const p = new T.PointLight(l[0], 2.2, 4); p.position.set(l[1], l[2], l[3]); g.add(p); });
+        g.userData.view = [0.72, 0.2, 7.0];
     }
     if (name === 'software') {
         const pane = (x, y, z, w, h, draw) => { const t = canvasTex(T, 900, 900 * h / w, draw); const p = new T.Group(); p.position.set(x, y, z); g.add(p); add(rb(w + .08, h + .08, 0.1, 0.05), std(0xffffff, 0.2, 0.05), 0, 0, 0, p); add(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, toneMapped: false }), 0, 0, 0.056, p); return p; };

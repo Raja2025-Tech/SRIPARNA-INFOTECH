@@ -159,6 +159,8 @@
     /* Hero devices drift with the pointer, or with scrolling on touch. */
     const art = document.querySelector('.hero-art');
     if (art && hero && !calm) {
+        const turn = () => { const v = new URL(document.querySelector('script[src*="/assets/js/site.js"]').src).search; import('/assets/js/3d/hero3d.js' + v).then(m => m.default(art, v)).catch(() => {}); };
+        if ('IntersectionObserver' in window) { if (document.readyState === 'complete') turn(); else window.addEventListener('load', turn, { once: true }); }
         const set = (x, y) => { art.style.setProperty('--px', x.toFixed(3)); art.style.setProperty('--py', y.toFixed(3)); };
         if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
             hero.addEventListener('pointermove', e => set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
