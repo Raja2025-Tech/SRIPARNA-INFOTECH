@@ -17,7 +17,7 @@
      new deploy; a later save replaces the whole cache. */
 const VERSION = 'si-{{ site.time | date: "%Y%m%d%H%M%S" }}';
 const TOOLS = 'si-tools';
-const PRECACHE = ['/', '/offline', '/digital-tools', '/assets/css/tools.css', '/assets/js/tools/common.js', '/assets/css/theme.css', '/assets/css/icons.css', '/assets/js/site.js',
+const PRECACHE = ['/', '/offline', '/digital-tools', '/assets/css/tools.css', '/assets/js/tools/common.js', '/assets/css/theme.css', '/assets/css/icons.css', '/assets/css/icons-tools.css', '/assets/js/site.js',
                   '/assets/js/reviews-config.js', '/assets/fonts/inter-latin-var.woff2',
                   '/assets/fonts/plus-jakarta-sans-latin-var.woff2',
                   '/assets/img/logo-compact.webp', '/assets/img/technician-poster.webp'];

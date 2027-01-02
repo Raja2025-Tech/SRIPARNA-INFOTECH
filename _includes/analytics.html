@@ -1,4 +1,9 @@
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) 
+  The gtag.js file itself is fetched after the page has loaded (or at the
+  first tap/scroll): it is the largest script on the page. gtag() exists
+  from the start, and everything called before that waits in dataLayer, so
+  no click or pageview is lost to a visitor who stays until the page loads.
+-->
 <!--
   Single source of truth for GA4. Include once, inside <head>, on every public
   page. Do not paste the snippet inline as well: a second gtag() definition
@@ -7,6 +12,11 @@
   Every public page now carries front matter, so this tag expands everywhere.
   A page without front matter would be copied verbatim by Jekyll and silently
   lose analytics — check that first if a page stops reporting.
+
+  The gtag.js file itself is fetched after the page has loaded (or at the
+  first tap/scroll): it is the largest script on the page. gtag() exists
+  from the start, and everything called before that waits in dataLayer, so
+  no click or pageview is lost to a visitor who stays until the page loads.
 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LKGQF83WF9"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LKGQF83WF9');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LKGQF83WF9');
+(function(){var d=0,l=function(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-LKGQF83WF9';document.head.appendChild(s);};['pointerdown','scroll','keydown'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});if(document.readyState==='complete')l();else addEventListener('load',function(){setTimeout(l,300);});})();</script>

@@ -98,6 +98,30 @@
         new IntersectionObserver(([e]) => fab.classList.toggle('fab-hidden', e.isIntersecting), { threshold: 0.15 }).observe(hero);
     }
 
+    /* ── Phone call bar: steps aside while the page's own Call button is in
+       view, and while the keyboard is open for the form ── */
+    const bar = document.getElementById('callBar');
+    if (bar && 'IntersectionObserver' in window) {
+        const own = document.querySelectorAll('.hero-content .hero-btns, .page-hero .hero-buttons, .contact-cta-banner .hero-btns, .thanks-card .hero-buttons'), seen = new Set();
+        let typing = false;
+        const sync = () => bar.classList.toggle('off', typing || seen.size > 0);
+        const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sync(); }, { threshold: 0.3 });
+        own.forEach(el => io.observe(el));
+        const field = e => e.target.matches && e.target.matches('input, textarea, select');
+        document.addEventListener('focusin', e => { if (field(e)) { typing = true; sync(); } });
+        document.addEventListener('focusout', e => { if (field(e)) { typing = false; sync(); } });
+    }
+
+    /* Heavy extras wait for this: the first sign of a real visitor, or a
+       quiet moment after load. */
+    const settle = (fn, wait) => {
+        let done = false; const ev = ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'];
+        const go = () => { if (done) return; done = true; ev.forEach(n => removeEventListener(n, go)); ('requestIdleCallback' in window) ? requestIdleCallback(fn, { timeout: 800 }) : setTimeout(fn, 60); };
+        const arm = () => { ev.forEach(n => addEventListener(n, go, { passive: true })); setTimeout(go, wait); };
+        document.readyState === 'complete' ? arm() : addEventListener('load', arm, { once: true });
+    };
+    const slowNet = /(^|-)(2g|3g)$/.test((navigator.connection && navigator.connection.effectiveType) || '');
+
     /* ── Hero technician: swap the still for the waving loop after load ──
        Transparent WebM where the browser can show its alpha channel;
        animated WebP on Safari/iOS (WebKit drops WebM transparency and would
@@ -133,7 +157,7 @@
                 anim.src = techImg.dataset.anim;
             }
         };
-        if (document.readyState === 'complete') startTech(); else window.addEventListener('load', startTech, { once: true });
+        settle(startTech, 1200);
     }
 
     /* ── 3D layer ──
@@ -163,7 +187,7 @@
     const art = document.querySelector('.hero-art');
     if (art && hero && !calm) {
         const turn = () => { const v = new URL(document.querySelector('script[src*="/assets/js/site.js"]').src).search; import('/assets/js/3d/hero3d.js' + v).then(m => m.default(art, v)).catch(() => {}); };
-        if ('IntersectionObserver' in window) { if (document.readyState === 'complete') turn(); else window.addEventListener('load', turn, { once: true }); }
+        if ('IntersectionObserver' in window && !slowNet) settle(() => setTimeout(turn, 900), 3500);      // ~450 KB: after the technician, never on slow mobile data
         const set = (x, y) => { art.style.setProperty('--px', x.toFixed(3)); art.style.setProperty('--py', y.toFixed(3)); };
         if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
             hero.addEventListener('pointermove', e => set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });

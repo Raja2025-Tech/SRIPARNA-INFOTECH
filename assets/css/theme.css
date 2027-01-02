@@ -1824,3 +1824,31 @@ html:lang(bn) .eyebrow, html:lang(bn) .c-tag, [lang="bn"] .eyebrow { letter-spac
     .page-hero.has-3d .hero-3d img { animation:none; }
     .art-dev, .tilt:hover .c-3d { transform:none; }
 }
+
+
+/* =========================================================
+   CALL BAR -- phones only (see _includes/site-footer.html)
+========================================================= */
+.call-bar { display:none; }
+@media (max-width:760px) {
+    .call-bar {
+        position:fixed; left:0; right:0; bottom:0; z-index:900; display:grid; grid-template-columns:1.35fr 1fr; gap:10px;
+        padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); border-top:1px solid var(--border);
+        box-shadow:0 -8px 24px rgba(15,23,42,.10); transition:transform .3s var(--smooth), visibility .3s;
+    }
+    .call-bar.off { transform:translateY(110%); visibility:hidden; }
+    .call-bar a { display:flex; align-items:center; justify-content:center; gap:10px; min-height:50px; border-radius:14px; color:#fff; font:700 1.02rem/1 var(--f-body); text-decoration:none; }
+    .call-bar a:active { filter:brightness(.92); }
+    .cb-call { background:var(--primary); }
+    .cb-wa { background:#0B7A4B; }
+    .call-bar ~ .floating-wa { display:none; }
+    body:has(.call-bar) footer { padding-bottom:104px; }
+    body:has(.call-bar) .story:not(.is-flat) .story-pin { padding-bottom:92px; }
+    .story-step-text { padding-right:0; }
+}
+
+/* Links to single-problem pages inside a service card */
+.c-sub { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 18px; }
+.timeline-list li > i { flex:none; }
+.c-sub a { padding:9px 14px; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--t200, var(--t100)); font-size:.86rem; font-weight:600; text-decoration:none; transition:border-color .3s, color .3s; }
+.c-sub a:hover { border-color:var(--primary); color:var(--primary); }

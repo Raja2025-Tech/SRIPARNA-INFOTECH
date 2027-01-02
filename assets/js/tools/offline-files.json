@@ -16,7 +16,7 @@ sitemap: false
 /digital-tools
 {%- for c in site.data.tool_cats %}|/{{ c.slug }}{% endfor -%}
 {%- for p in site.pages -%}{%- if p.layout == "tool" -%}|{{ p.url | remove: ".html" }}{%- endif -%}{%- endfor -%}
-|/assets/css/tools.css|/assets/css/theme.css|/assets/css/icons.css|/assets/js/site.js
+|/assets/css/tools.css|/assets/css/theme.css|/assets/css/icons.css|/assets/css/icons-tools.css|/assets/js/site.js
 {%- for f in site.static_files -%}
 {%- if f.path contains "/assets/js/tools/" and f.extname == ".js" -%}|{{ f.path }}{%- endif -%}
 {%- if f.path contains "/assets/vendor/" -%}{%- unless f.path contains "/three/" or f.path contains "/selfie/" or f.path contains "/ocr/" -%}

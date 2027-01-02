@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<!-- Layout for one-problem service pages (laptop screen, no power, SSD, CCTV
+     repair). The page is front matter only:
+       title, description, wa_msg, permalink-free file at the root
+       h1, eyebrow, subtitle, img (name in assets/img/3d/), img_w, img_h
+       parent / parent_name   the main service page (breadcrumb)
+       signs_title, signs:    [{icon, t, d}]   what the customer sees
+       checks_title, checks_intro, checks: [text]   safe things to try first
+       steps:                 [{t, d}]         how the job goes
+       faqs:                  [{q, a}]         visible text and JSON-LD
+       related:               [{url, t, d}]
+     Write only what the business has confirmed: no prices, no repair times. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include head-assets.html %}
+    {%- assign url = "https://sriparnainfotech.com" | append: page.url | remove: ".html" %}
+    <title>{{ page.title | escape }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <link rel="canonical" href="{{ url }}">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="https://sriparnainfotech.com/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title | escape }}">
+    <meta name="twitter:description" content="{{ page.description | escape }}">
+    <meta name="twitter:image" content="https://sriparnainfotech.com/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include schema-business.html %},
+    {
+      "@type": "Service",
+      "@id": "{{ url }}#service",
+      "name": {{ page.h1 | jsonify }},
+      "serviceType": {{ page.service_type | default: page.h1 | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": "{{ url }}",
+      "provider": {"@id": "https://sriparnainfotech.com/#business"},
+      "areaServed": [
+        {"@type": "Place", "name": "Barasat"},
+        {"@type": "Place", "name": "Nabapally"},
+        {"@type": "Place", "name": "Madhyamgram"},
+        {"@type": "Place", "name": "New Barrackpore"},
+        {"@type": "Place", "name": "Kolkata"}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sriparnainfotech.com/"},
+        {"@type": "ListItem", "position": 2, "name": {{ page.parent_name | jsonify }}, "item": "https://sriparnainfotech.com{{ page.parent }}"},
+        {"@type": "ListItem", "position": 3, "name": {{ page.h1 | jsonify }}, "item": "{{ url }}"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ url }}#faq",
+      "mainEntity": [
+        {%- for f in page.faqs %}
+        {"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+{% include ambient.html %}
+
+{% include site-nav.html %}
+
+<main id="main-content">
+
+    <section class="page-hero has-3d">
+        <div class="container">
+            <div class="hero-3d" aria-hidden="true"><img src="/assets/img/3d/{{ page.img }}.webp" srcset="/assets/img/3d/{{ page.img }}-s.webp 300w, /assets/img/3d/{{ page.img }}.webp 560w" sizes="(max-width:980px) 150px, 400px" width="{{ page.img_w }}" height="{{ page.img_h }}" alt="" decoding="async"></div>
+            <div class="hero-3d-text">
+            <p class="eyebrow">{{ page.eyebrow }}</p>
+            <h1>{{ page.h1 | escape }}</h1>
+            <p class="subtitle">{{ page.subtitle }}</p>
+            <div class="hero-buttons">
+                <a href="tel:+917003872122" class="btn btn-primary" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Service Page Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call +91 70038 72122</a>
+                <a href="{% include wa-url.html %}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Service Page WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send a Photo on WhatsApp</a>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="signs">
+        <div class="container">
+            <div class="section-header centered reveal"><h2 id="signs" class="section-title">{{ page.signs_title }}</h2></div>
+            <div class="card-grid">
+                {%- for s in page.signs %}
+                {%- assign c = forloop.index0 | modulo: 4 %}
+                <article class="glass {% if c == 1 %}vio {% elsif c == 2 %}em {% elsif c == 3 %}amb {% endif %}reveal">
+                    <div class="c-icon {% if c == 0 %}i-sky{% elsif c == 1 %}i-vio{% elsif c == 2 %}i-em{% else %}i-amb{% endif %}" aria-hidden="true"><i class="fa-solid fa-{{ s.icon }}"></i></div>
+                    <h3 class="c-title">{{ s.t }}</h3>
+                    <p class="c-desc">{{ s.d }}</p>
+                </article>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="checks">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <h2 id="checks" class="section-title">{{ page.checks_title }}</h2>
+                <p class="section-lede">{{ page.checks_intro }}</p>
+            </div>
+            <ul class="timeline-list" style="max-width:720px; margin-left:auto; margin-right:auto;">
+                {%- for c in page.checks %}
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><div>{{ c }}</div></li>
+                {%- endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="how">
+        <div class="container">
+            <div class="section-header centered reveal"><h2 id="how" class="section-title">How We Do It</h2></div>
+            <ul class="timeline-list" style="max-width:720px; margin-left:auto; margin-right:auto;">
+                {%- for s in page.steps %}
+                <li><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><div><strong>{{ forloop.index }}. {{ s.t }}</strong> — {{ s.d }}</div></li>
+                {%- endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="faq">
+        <div class="container">
+            <div class="section-header centered reveal"><h2 id="faq" class="section-title">Frequently Asked Questions</h2></div>
+            <div class="faq-list">
+                {%- for f in page.faqs %}
+                <details class="faq-item"><summary class="faq-q">{{ f.q }}</summary><div class="faq-a">{{ f.a }}</div></details>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="related">
+        <div class="container">
+            <div class="section-header centered reveal"><h2 id="related" class="section-title">Related Services</h2></div>
+            <div class="card-grid">
+                {%- for r in page.related %}
+                <article class="glass reveal"><h3 class="c-title">{{ r.t }}</h3><p class="c-desc">{{ r.d }}</p><a href="{{ r.url }}" class="c-link cl-sky">{{ r.t }} <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></article>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% include call-cta.html %}
+
+</main>
+
+{% include site-footer.html %}
+
+<script src="/assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+</body>
+</html>

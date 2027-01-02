@@ -27,10 +27,14 @@
         <div>
             <div class="foot-h">Services</div>
             <ul class="foot-links">
-                <li><a href="/computer-laptop-service">Computer &amp; Laptop Service</a></li>
+                <li><a href="/computer-laptop-service">Laptop &amp; Computer Repair</a></li>
+                <li><a href="/laptop-screen-replacement">Laptop Screen Replacement</a></li>
+                <li><a href="/laptop-not-turning-on">Laptop Not Turning On</a></li>
+                <li><a href="/laptop-ssd-ram-upgrade">SSD &amp; RAM Upgrade</a></li>
                 <li><a href="/cctv-installation">CCTV Installation</a></li>
-                <li><a href="/printer-service">Printer Maintenance &amp; Toner</a></li>
-                <li><a href="/mobile-service">Mobile Hardware Service</a></li>
+                <li><a href="/cctv-repair">CCTV Camera Repair</a></li>
+                <li><a href="/printer-service">Printer Repair &amp; Toner</a></li>
+                <li><a href="/mobile-service">Mobile Repair</a></li>
                 <li><a href="/amc-annual-maintenance">Annual Maintenance (AMC)</a></li>
                 <li><a href="/website-design">Website Design</a></li>
                 <li><a href="/bn/laptop-cctv-service-barasat" lang="bn" hreflang="bn">বাংলায়: ল্যাপটপ ও CCTV সার্ভিস</a></li>
@@ -56,7 +60,7 @@
             <div class="foot-h">Contact</div>
             <address class="foot-contact">
                 <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="https://maps.app.goo.gl/eRVSJfrWnwZAcfqP7" target="_blank" rel="noopener noreferrer">05 No, Suryasenpally, Shastriji Road, Nabapally, Barasat, Kolkata-700126</a></p>
-                <p><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+917003872122">+91 70038 72122</a></p>
+                <p><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+917003872122" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Footer Call','value':1});">+91 70038 72122</a></p>
                 <p><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:support@sriparnainfotech.com">support@sriparnainfotech.com</a></p>
                 <p><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon – Sun, 8:00 AM – 10:00 PM</span></p>
             </address>
@@ -86,6 +90,21 @@
         <strong>Disclaimer:</strong> Independent local service centre for on-site hardware work. <strong>We do not provide remote technical support.</strong> Not affiliated with, endorsed by, or authorized by Microsoft, Apple, Dell, HP, Lenovo or any other OEM. Trademarks belong to their owners and are used for reference only.
     </div>
 </footer>
+
+{% comment %}
+  Phones: a Call | WhatsApp bar fixed to the bottom of every business page,
+  because most enquiries are phone calls. site.js hides it while the page's
+  own Call button is on screen and while someone types in the form. Not on
+  the free tools (visitors there come from everywhere, and tools need the
+  space) or on /info (already a contact card). Where the bar is shown, the
+  round WhatsApp button below is hidden on phones.
+{% endcomment %}
+{%- unless page.layout == "tool" or page.layout == "tool-category" or page.app == "tools" or page.url contains "/info" %}
+<div class="call-bar" id="callBar">
+    <a href="tel:+917003872122" class="cb-call" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Call Bar Call','value':1});"><i class="fa-solid fa-phone" aria-hidden="true"></i> {% if page.lang == "bn" %}কল করুন{% else %}Call Now{% endif %}</a>
+    <a href="{% include wa-url.html %}" class="cb-wa" target="_blank" rel="noopener noreferrer" onclick="gtag('event','generate_lead',{'event_category':'Contact','event_label':'Call Bar WhatsApp','value':1});"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+</div>
+{%- endunless %}
 
 {% comment %}
   Floating WhatsApp button: every page, including the homepage.

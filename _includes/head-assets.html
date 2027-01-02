@@ -40,9 +40,12 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-var.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-var.woff2" crossorigin>
-<link rel="preconnect" href="https://www.googletagmanager.com">
 
 <link rel="stylesheet" href="/assets/css/theme.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 <link rel="stylesheet" href="/assets/css/icons.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/css/icons.css"></noscript>
+{%- if page.layout == "tool" or page.layout == "tool-category" or page.app == "tools" or page.layout == "article" or page.url contains "/tech-tips" or page.url contains "/bn/" %}
+<link rel="stylesheet" href="/assets/css/icons-tools.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/css/icons-tools.css"></noscript>
+{%- endif %}
 {% include analytics.html %}
