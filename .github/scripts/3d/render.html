@@ -10,7 +10,7 @@ window.shot = (name, w, h, pose) => {
     r.setSize(w, h, false); const s = new T.Scene(), cam = new T.PerspectiveCamera(30, w / h, 0.1, 60); light(T, s, r);
     let g, v;
     if (name === 'laptop') { const l = makeLaptop(T, { logo, plain: pose.plain }); l.parts.setScreen(pose.fix); l.parts.pose(pose); g = l.root; v = pose.view; s.add(g); g.position.y = pose.y || 0; } else { g = device(T, name); v = g.userData.view; s.add(g); }
-    const ry = v[0] + (pose && pose.turn || 0), rx = v[1], d = v[2]; cam.position.set(Math.sin(ry) * Math.cos(rx) * d, Math.sin(rx) * d, Math.cos(ry) * Math.cos(rx) * d); cam.lookAt(0, pose && pose.ty || 0, 0);
+    const ry = v[0] + (pose && pose.turn || 0), rx = v[1], d = v[2] * (pose && pose.back || 1); cam.position.set(Math.sin(ry) * Math.cos(rx) * d, Math.sin(rx) * d, Math.cos(ry) * Math.cos(rx) * d); cam.lookAt(0, pose && pose.ty || 0, 0);
     r.render(s, cam); const out = r.domElement.toDataURL('image/png'); s.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return out;
 };
 window.ready = true;

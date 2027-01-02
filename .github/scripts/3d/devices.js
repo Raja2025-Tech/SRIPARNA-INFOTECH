@@ -35,6 +35,24 @@ export function device(T, name) {
         const s = add(new T.PlaneGeometry(0.5, 0.2), glow(0x2f8bff), 0.78, 0.51, 0.925); add(new T.CircleGeometry(0.05, 24), glow(0x00e676), 0.35, 0.51, 0.926);
         g.position.y = -0.25; g.userData.view = [0.62, 0.42, 6.6];
     }
+    if (name === 'smartphone') {   // one phone for the hero
+        const frame = std(0x2a3550, 0.16, 0.95), body = rb(1.24, 2.56, 0.17, 0.08); add(body, frame, 0, 0, 0);
+        add(rb(0.03, 0.34, 0.06, 0.012), steel, 0.625, 0.45, 0); add(rb(0.03, 0.22, 0.06, 0.012), steel, -0.625, 0.62, 0); add(rb(0.03, 0.22, 0.06, 0.012), steel, -0.625, 0.33, 0);
+        const t = canvasTex(T, 600, 1270, (c, w, h) => {
+            c.clearRect(0, 0, w, h); c.beginPath(); c.roundRect(0, 0, w, h, 70); c.fillStyle = '#04060d'; c.fill(); c.beginPath(); c.roundRect(16, 16, w - 32, h - 32, 58); c.clip();
+            const q = c.createLinearGradient(0, 0, w, h); q.addColorStop(0, '#0b3fe0'); q.addColorStop(.5, '#2f7bff'); q.addColorStop(1, '#8a5cff'); c.fillStyle = q; c.fillRect(0, 0, w, h);
+            [[.8, .18, .8, 'rgba(0,229,255,.75)'], [.1, .75, .7, 'rgba(255,120,210,.5)']].forEach(k => { const o = c.createRadialGradient(w * k[0], h * k[1], 0, w * k[0], h * k[1], w * k[2]); o.addColorStop(0, k[3]); o.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = o; c.fillRect(0, 0, w, h); });
+            c.fillStyle = '#04060d'; c.beginPath(); c.roundRect(w / 2 - 78, 40, 156, 42, 21); c.fill();
+            c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `800 168px ${F}`; c.fillText('10:08', w / 2, 350);
+            c.fillStyle = 'rgba(255,255,255,.24)'; c.beginPath(); c.roundRect(52, 440, w - 104, 190, 44); c.fill();
+            c.strokeStyle = '#fff'; c.lineWidth = 16; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(106, 540); c.lineTo(134, 568); c.lineTo(188, 506); c.stroke(); c.fillStyle = '#fff'; c.fillRect(240, 500, 250, 22); c.globalAlpha = .7; c.fillRect(240, 548, 170, 18); c.globalAlpha = 1;
+            ['#fff', '#00e5ff', '#ffd166', '#5cf2a5', '#ff8ac6', '#fff', '#9fc4ff', '#ffb37a'].forEach((k, i) => { c.fillStyle = k; c.beginPath(); c.roundRect(58 + (i % 4) * 126, 800 + (i >> 2) * 150, 106, 106, 30); c.fill(); });
+            c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.roundRect(w / 2 - 90, h - 58, 180, 12, 6); c.fill();
+        });
+        add(new T.PlaneGeometry(1.18, 2.5), new T.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }), 0, 0, 0.0865);
+        const gm = new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, roughness: 0.02, clearcoat: 1, depthWrite: false }); add(new T.PlaneGeometry(1.18, 2.5), gm, 0, 0, 0.0875);
+        g.rotation.z = 0.14; g.userData.view = [-0.38, 0.08, 6.2];
+    }
     if (name === 'phone') {
         const one = (x, z, ry, cols) => {
             const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = ry; g.add(p); add(rb(1.2, 2.45, 0.15, 0.07), steel, 0, 0, 0, p).material = std(0x1b2437, 0.2, 0.9);

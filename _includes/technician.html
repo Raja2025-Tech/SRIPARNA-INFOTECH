@@ -1,5 +1,5 @@
 <!-- Homepage hero art: the 3D technician character waving "Hello!" in front
-     of an arched studio panel, with three devices around him (styles: "HERO ART" in theme.css).
+     of an arched studio panel, with four devices around him (styles: "HERO ART" in theme.css).
 
      The character comes from the owner's own rendered clip, cut out from its
      background. The loop is edited from that clip at its full frame rate,
@@ -7,10 +7,10 @@
      wave, lower it (the raise played backwards), blink, idle. The cut inside
      the wave joins two frames with the same pose and motion direction.
      Three files in assets/img/:
-       technician-poster.webp  still idle frame (~23 KB), what the HTML loads
+       technician-poster.webp  still idle frame (~25 KB), what the HTML loads
                                and the loop's first frame, so the swap is invisible
-       technician-wave.webm    transparent VP9 loop (~440 KB) for Chrome/Firefox/Edge
-       technician-wave.webp    animated WebP loop (~560 KB, half the frames) for
+       technician-wave.webm    transparent VP9 loop (~600 KB) for Chrome/Firefox/Edge
+       technician-wave.webp    animated WebP loop (~900 KB, half the frames) for
                                Safari / iOS, which cannot show transparency in WebM
      The ?v= build stamp makes returning visitors get re-edited files at once.
      site.js swaps the still for the right animation after the page has
@@ -22,14 +22,15 @@
     <div class="art-orbit" aria-hidden="true"><i></i></div>
     <div class="art-panel" aria-hidden="true"></div>
 
-    <img class="tech-media" src="/assets/img/technician-poster.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" width="466" height="600" alt=""
+    <img class="tech-media" src="/assets/img/technician-poster.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" width="556" height="696" alt=""
          decoding="async"
          data-webm="/assets/img/technician-wave.webm?v={{ site.time | date: '%Y%m%d%H%M%S' }}"
          data-anim="/assets/img/technician-wave.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 
     <!-- devices: 3D stills; assets/js/3d/hero3d.js makes them turn -->
-    <span class="art-dev f-laptop" aria-hidden="true"><img src="/assets/img/3d/hero-laptop.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-laptop-turn.webp" width="300" height="266" alt="" decoding="async" fetchpriority="low"></span>
-    <span class="art-dev f-cctv" aria-hidden="true"><img src="/assets/img/3d/hero-cctv.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-cctv-turn.webp" width="300" height="208" alt="" decoding="async" fetchpriority="low"></span>
-    <span class="art-dev f-tower" aria-hidden="true"><img src="/assets/img/3d/hero-tower.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-tower-turn.webp" width="252" height="300" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-dev f-laptop" aria-hidden="true"><img src="/assets/img/3d/hero-laptop.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-laptop-turn.avif" width="300" height="239" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-dev f-cctv" aria-hidden="true"><img src="/assets/img/3d/hero-cctv.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-cctv-turn.avif" width="300" height="199" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-dev f-tower" aria-hidden="true"><img src="/assets/img/3d/hero-tower.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-tower-turn.avif" width="252" height="300" alt="" decoding="async" fetchpriority="low"></span>
+    <span class="art-dev f-phone" aria-hidden="true"><img src="/assets/img/3d/hero-smartphone.webp?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-turn="/assets/img/3d/hero-smartphone-turn.avif" width="173" height="300" alt="" decoding="async" fetchpriority="low"></span>
     <span class="art-bubble" aria-hidden="true">Hello!</span>
 </div>

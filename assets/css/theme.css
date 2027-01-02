@@ -1477,7 +1477,7 @@ a.svc:hover {
 /* =========================================================
    HERO ART (homepage) -- _includes/technician.html
    3D technician character waving "Hello!" in front of an arched studio
-   panel, with three turning devices around him. Two-column hero from 981px up (text left, art
+   panel, with four turning devices around him. Two-column hero from 981px up (text left, art
    right); single centred column below that, art under the CTAs.
    The art box has a fixed aspect ratio, so it reserves its space
    before paint (no layout shift).
@@ -1488,7 +1488,7 @@ a.svc:hover {
 }
 .tech-media {
     position:absolute; left:42%; bottom:0; height:95%; width:auto; max-width:none;
-    aspect-ratio:544 / 700; translate:-50% 0; object-fit:contain;
+    aspect-ratio:556 / 696; translate:-50% 0; object-fit:contain;
 }
 /* Arched studio backdrop: he stands in it, his head rises above the edge. */
 .art-panel {
@@ -1527,18 +1527,25 @@ a.svc:hover {
 .art-dev img, .art-dev canvas { display:block; width:100%; height:auto; animation:artFloat 9s ease-in-out infinite; }
 .f-laptop { width:40%; right:-17%; top:27%; --z:14; animation-delay:.1s; }
 .f-cctv   { width:37%; left:-16%; top:66%;  --z:20; animation-delay:.22s; }
+.f-phone  { width:19%; left:-5%; top:3%; --z:28; animation-delay:.46s; }
 .f-tower  { width:31%; right:-13%; bottom:-3%; --z:10; animation-delay:.34s; }
 .f-cctv img, .f-cctv canvas { animation-delay:-3s; }
+.f-phone img, .f-phone canvas { animation-delay:-6s; }
 .f-tower img, .f-tower canvas { animation:none; }                 /* it stands on the floor */
 
 .art-bubble {
     position:absolute; left:73%; top:7%; z-index:2;
-    padding:10px 20px; border-radius:20px 20px 20px 5px;
-    background:#fff; border:1px solid var(--border);
-    box-shadow:0 14px 30px -8px rgba(15,23,42,0.25);
+    padding:10px 20px; border-radius:20px;
+    background:#fff; filter:drop-shadow(0 10px 14px rgba(15,23,42,0.2));
     font-family:var(--f-disp); font-weight:800; font-size:1.15rem; color:var(--t100);
-    transform-origin:0 100%; animation:bubbleIn .6s var(--spring) .7s both;
+    transform-origin:0 100%; animation:bubbleIn .6s var(--spring) .7s backwards;
+    transition:opacity .25s, scale .45s var(--spring);
 }
+.art-bubble::after { /* tail */
+    content:''; position:absolute; left:10px; bottom:-9px; width:18px; height:16px; background:#fff;
+    clip-path:path('M0 0 H18 C12 4 6 10 0 16 C3 10 3 5 0 0 Z');
+}
+.art-bubble.off { opacity:0; scale:.5; }   /* site.js: shown while he waves */
 @keyframes devIn    { from { opacity:0; translate:0 36px; scale:.86; } }
 @keyframes bubbleIn { from { opacity:0; scale:.4; } }
 @keyframes artSweep { 0%, 55% { transform:translateX(-160%) rotate(14deg); } 90%, 100% { transform:translateX(420%) rotate(14deg); } }
