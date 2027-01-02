@@ -120,7 +120,7 @@
                     techImg.replaceWith(v);
                     /* "Hello!" shows while his hand is up */
                     const hi = document.querySelector('.art-bubble');
-                    if (hi) v.addEventListener('timeupdate', () => hi.classList.toggle('off', v.currentTime < 1 || v.currentTime > 4.9));
+                    if (hi) v.addEventListener('timeupdate', () => hi.classList.toggle('off', v.currentTime < 1 || v.currentTime > 5.5));
                     v.play().catch(() => {});
                     if ('IntersectionObserver' in window) {
                         new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
